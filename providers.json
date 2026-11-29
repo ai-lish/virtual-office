@@ -1,35 +1,35 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-11-29T07:00:00.000Z",
+  "generated_at": "2026-11-29T10:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-11-29T05:11:02Z",
+      "observed_at": "2026-11-29T08:22:11Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 2,
           "windows": {
             "five_hour": 0,
-            "seven_day": 100
+            "seven_day": 0
           },
           "resets_at": {
-            "five_hour": "2026-11-29T10:11:02Z",
-            "seven_day": "2026-11-29T06:07:55Z"
+            "five_hour": "2026-11-29T11:13:56Z",
+            "seven_day": "2026-12-06T06:13:56Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": true,
-              "manual": false,
-              "pre_reset_peak_pct": 0,
-              "pre_reset_observed_at": "2026-11-28T22:48:18Z"
-            },
-            "seven_day": {
               "detected": false,
               "manual": false,
               "pre_reset_peak_pct": null,
               "pre_reset_observed_at": null
+            },
+            "seven_day": {
+              "detected": true,
+              "manual": false,
+              "pre_reset_peak_pct": 100,
+              "pre_reset_observed_at": "2026-11-27T18:02:27Z"
             }
           }
         }
@@ -137,7 +137,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-11-29T07:05:43Z",
+      "observed_at": "2026-11-29T09:26:53Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -187,7 +187,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-11-29T06:17:32Z",
+      "observed_at": "2026-11-29T09:28:17Z",
       "buckets": [
         {
           "bucket": "third-party-models",
@@ -230,13 +230,13 @@
     {
       "id": "grok-bot",
       "label": "Grok Bot",
-      "observed_at": "2026-11-29T04:22:59Z",
+      "observed_at": "2026-11-29T10:22:12Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 53.7
+            "seven_day": 63.3
           },
           "resets_at": {
             "seven_day": "2026-11-30T11:44:00Z"
