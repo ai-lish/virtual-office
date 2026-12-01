@@ -153,6 +153,7 @@
     [data-provider="chatgpt"] { --provider:var(--p-chatgpt); }
     [data-provider="claude"] { --provider:var(--p-claude); }
     [data-provider="claude-2"] { --provider:var(--p-claude); }
+    [data-provider="claude-pc"] { --provider:var(--p-claude); }
     [data-provider="gemini"] { --provider:var(--p-gemini); }
     [data-provider="minimax"] { --provider:var(--p-minimax); }
     [data-provider="copilot"] { --provider:var(--p-copilot); }
@@ -219,7 +220,7 @@
       <div class="panel table-wrap"><table id="antigravity-records"></table></div>
     </section>
   </main>
-  <footer>Build 2026-12-01T00:00:00.000Z · 只含百分比、窗口重設時間、reset 標記、reset 前峰值及手動 reset 餘額</footer>
+  <footer>Build 2026-12-01T05:00:00.000Z · 只含百分比、窗口重設時間、reset 標記、reset 前峰值及手動 reset 餘額</footer>
   <div class="tooltip" id="tooltip" hidden></div>
   <script>
     'use strict';
@@ -567,6 +568,7 @@
         { id: 'chatgpt', label: 'ChatGPT' },
         { id: 'claude', label: 'Claude' },
         { id: 'claude-2', label: 'Claude（帳號 2）' },
+        { id: 'claude-pc', label: 'Claude（PC 帳號）' },
         { id: 'gemini', label: 'Gemini' },
         { id: 'minimax', label: 'MiniMax' },
         { id: 'copilot', label: 'GitHub Copilot' },
