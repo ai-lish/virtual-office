@@ -455,6 +455,35 @@ function addClaude2Projection(providers) {
   providers.providers.push({ id: 'claude-2', label: 'Claude（帳號 2）', observed_at: null, buckets: [] });
 }
 
+function addClaudePcProjection(providers, history, label = 'Claude（PC 帳號）') {
+  providers.providers = providers.providers.filter((provider) => provider.id !== 'claude-pc');
+  history.records = history.records.filter((record) => record.provider !== 'claude-pc');
+  const observedAt = '2026-12-01T03:00:00Z';
+  const marker = { detected: false, manual: false, pre_reset_peak_pct: null, pre_reset_observed_at: null };
+  providers.providers.push({
+    id: 'claude-pc',
+    label,
+    observed_at: observedAt,
+    buckets: [{
+      bucket: 'account',
+      manual_resets_remaining: null,
+      windows: { five_hour: 42, seven_day: 17 },
+      resets_at: { five_hour: '2026-12-01T05:30:00Z', seven_day: '2026-12-04T01:00:00Z' },
+      reset_markers: { five_hour: { ...marker }, seven_day: { ...marker } }
+    }]
+  });
+  history.records.push({
+    provider: 'claude-pc',
+    bucket: 'account',
+    period: 'native',
+    observed_at: observedAt,
+    windows: { five_hour: 42, seven_day: 17 },
+    resets_at: { five_hour: '2026-12-01T05:30:00Z', seven_day: '2026-12-04T01:00:00Z' },
+    reset_markers: { five_hour: { ...marker }, seven_day: { ...marker } },
+    manual_resets_remaining: null
+  });
+}
+
 function grokBotProjection() {
   const providers = projectProvidersV2(legacyProviders);
   const history = projectHistoryV2(legacyHistory);
@@ -463,6 +492,33 @@ function grokBotProjection() {
   addGrokBotProjection(providers, history);
   return { providers, history };
 }
+
+test('accepts the nine-provider deployment with Claude PC', async () => {
+  const { providers, history } = grokBotProjection();
+  addClaudePcProjection(providers, history);
+  assert.deepEqual(providers.providers.map((provider) => provider.id).sort(), [
+    'antigravity', 'chatgpt', 'claude', 'claude-2', 'claude-pc', 'copilot', 'gemini', 'grok-bot', 'minimax'
+  ]);
+  const result = await runGuard({ providers, history });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('keeps the current eight-provider deployment valid before Claude PC is published', async () => {
+  const { providers, history } = grokBotProjection();
+  assert.equal(providers.providers.some((provider) => provider.id === 'claude-pc'), false);
+  assert.equal(history.records.some((record) => record.provider === 'claude-pc'), false);
+  assert.equal(providers.providers.length, 8);
+  const result = await runGuard({ providers, history });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('rejects a relabelled Claude PC provider', async () => {
+  const { providers, history } = grokBotProjection();
+  addClaudePcProjection(providers, history, 'Claude（帳號 3）');
+  const result = await runGuard({ providers, history });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /providers\.json contains an unknown, relabelled or duplicate provider/);
+});
 
 test('accepts all eight providers with one-decimal Grok Bot windows and reset peaks', async () => {
   const { providers, history } = grokBotProjection();
