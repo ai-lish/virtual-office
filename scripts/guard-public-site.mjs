@@ -71,6 +71,7 @@ const PUBLIC_PROVIDERS = new Map([
   ['chatgpt', 'ChatGPT'],
   ['claude', 'Claude'],
   ['claude-2', 'Claude（帳號 2）'],
+  ['claude-pc', 'Claude（PC 帳號）'],
   ['gemini', 'Gemini'],
   ['minimax', 'MiniMax'],
   ['copilot', 'GitHub Copilot'],
@@ -78,6 +79,10 @@ const PUBLIC_PROVIDERS = new Map([
   ['grok-bot', 'Grok Bot']
 ]);
 const FRACTIONAL_PERCENT_PROVIDERS = new Set(['antigravity', 'grok-bot']);
+// Keep the exact current deployment valid until private #102 publishes Claude PC.
+const CLAUDE_PC_DEPLOYMENT_PROVIDER_IDS = new Set([
+  'chatgpt', 'claude', 'claude-2', 'gemini', 'minimax', 'copilot', 'antigravity', 'grok-bot'
+]);
 // Keep the exact current deployment valid until private feat/grok-bot-quota publishes Grok Bot.
 const CLAUDE_2_DEPLOYMENT_PROVIDER_IDS = new Set([
   'chatgpt', 'claude', 'claude-2', 'gemini', 'minimax', 'copilot', 'antigravity'
@@ -88,8 +93,8 @@ const ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS = new Set([
 // Keep the exact current deployment valid until private #38 publishes Antigravity.
 const LEGACY_PUBLIC_PROVIDER_IDS = new Set(['chatgpt', 'claude', 'gemini', 'minimax', 'copilot']);
 const APPROVED_PROVIDER_SETS = [
-  new Set(PUBLIC_PROVIDERS.keys()), CLAUDE_2_DEPLOYMENT_PROVIDER_IDS, ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS,
-  LEGACY_PUBLIC_PROVIDER_IDS
+  new Set(PUBLIC_PROVIDERS.keys()), CLAUDE_PC_DEPLOYMENT_PROVIDER_IDS, CLAUDE_2_DEPLOYMENT_PROVIDER_IDS,
+  ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS, LEGACY_PUBLIC_PROVIDER_IDS
 ];
 const PUBLIC_WINDOWS = new Set(['five_hour', 'seven_day', 'monthly']);
 const BUCKET_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._ *-]{0,63}$/;
