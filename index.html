@@ -268,7 +268,7 @@ footer span { font-family:var(--mono);}
 <span class="metric-label">本月用量</span>
 <div class="metric-bar" role="meter" aria-label="GitHub Actions 本月預算用量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="3"><div class="metric-fill" style="width:3%"></div></div>
 <strong class="metric-value">3%</strong>
-<span class="usage-window-meta">已用 75 / 3,000 分鐘 · 下月 2027-01-01 重設</span>
+<span class="usage-window-meta">已用 79 / 3,000 分鐘 · 下月 2027-01-01 重設</span>
 </div></div>
 <div class="usage-card-time">資料時間 · 2026-12-03 · 估算</div>
 </article></div>
@@ -285,28 +285,34 @@ footer span { font-family:var(--mono);}
 <div class="section-head">
 <div>
 <h2 class="section-title" id="projects-title"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>AI-Lish Projects</h2>
-<p class="section-desc">共 35 個公開 project 及 GAS 工具，按最近更新排列。</p>
+<p class="section-desc">共 36 個公開 project 及 GAS 工具，按最近更新排列。</p>
 </div>
 </div>
 <div class="project-tools">
 <label for="project-search">搵 project</label>
 <div class="search-field">
 <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
-<input id="project-search" type="search" data-total="35" placeholder="輸入名稱，例如 平方包" aria-describedby="project-results">
+<input id="project-search" type="search" data-total="36" placeholder="輸入名稱，例如 平方包" aria-describedby="project-results">
 </div>
-<span id="project-results" role="status" aria-live="polite">顯示全部 35 個</span>
+<span id="project-results" role="status" aria-live="polite">顯示全部 36 個</span>
 </div>
 <div class="project-filters" role="group" aria-label="分類篩選">
-<button type="button" class="filter-chip" data-filter="all" aria-pressed="true">全部<span class="filter-count">35</span></button>
+<button type="button" class="filter-chip" data-filter="all" aria-pressed="true">全部<span class="filter-count">36</span></button>
 <button type="button" class="filter-chip" data-filter="ai-learning" aria-pressed="false">ai-learning<span class="filter-count">12</span></button>
 <button type="button" class="filter-chip" data-filter="tools" aria-pressed="false">小工具<span class="filter-count">6</span></button>
 <button type="button" class="filter-chip" data-filter="admin" aria-pressed="false">行政工作<span class="filter-count">6</span></button>
-<button type="button" class="filter-chip" data-filter="gas" aria-pressed="false">GAS / Automation<span class="filter-count">9</span></button>
+<button type="button" class="filter-chip" data-filter="gas" aria-pressed="false">GAS / Automation<span class="filter-count">10</span></button>
 <button type="button" class="filter-chip" data-filter="virtual-office" aria-pressed="false">virtual-office<span class="filter-count">1</span></button>
 <button type="button" class="filter-chip" data-filter="preschool" aria-pressed="false">preschool<span class="filter-count">1</span></button>
 </div>
 <p class="gas-note" data-gas-note>資料根據 Google Drive 的 GAS project registry 及已核實 README 整理；按需要保留 Web App link，部分 project 需要 Google 登入。頁面不公開 Drive／Script ID、access 設定或原始程式碼。</p>
 <div class="project-grid">
+<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/a/macros/gc.hebron.edu.hk/s/AKfycbxCwIMeAdvpUhDwzv4o6gvIu5abxdCG0YoPti_Qdzazaz3UQ9yEGRXx5WIEwhJw1qBmDQ/exec" target="_blank" rel="noreferrer">
+<div class="project-card-head"><span class="project-tile" aria-hidden="true">學</span><div class="project-card-title"><h3>學生對分入口</h3><span class="project-category">GAS / Automation</span></div></div>
+<p class="gas-project-summary">學生以學校帳戶查看自己的評核分數、總表結果及能力圖</p>
+<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-12-03">更新 2026-12-03</time></div>
+<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+</a>
 <a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/ai-learning/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">少</span><div class="project-card-title"><h3>少康教學網站</h3><span class="project-category">ai-learning</span></div></div>
 <div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-12-03">更新 2026-12-03</time></div>
@@ -324,7 +330,7 @@ footer span { font-family:var(--mono);}
 </a>
 <a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbwE9osPDTtY8I9lSXCKzby4b7xmu_mV10VV45jsIM9n9ISMr1iCNuXJ8shxt3evyw/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>Mark sheet</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">試卷評核、分數總表及核對；頁首可開手機工作台；學生對分入口製作中</p>
+<p class="gas-project-summary">試卷評核、分數總表及核對；頁首可開手機工作台；學生對分入口已上線</p>
 <div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-11-27">更新 2026-11-27</time></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
@@ -528,7 +534,7 @@ footer span { font-family:var(--mono);}
 </section>
 </div>
 </main>
-<footer>Build-time sanitized deployment · <span>2026-12-03T08:00:00.000Z</span></footer>
+<footer>Build-time sanitized deployment · <span>2026-12-03T09:00:00.000Z</span></footer>
 
 <script>
 'use strict';
