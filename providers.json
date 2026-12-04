@@ -1,21 +1,21 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-04T08:00:00.000Z",
+  "generated_at": "2026-12-04T11:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-04T08:13:55Z",
+      "observed_at": "2026-12-04T10:18:28Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 2,
           "windows": {
-            "five_hour": 53,
-            "seven_day": 19
+            "five_hour": 9,
+            "seven_day": 21
           },
           "resets_at": {
-            "five_hour": "2026-12-04T09:00:37Z",
+            "five_hour": "2026-12-04T14:09:02Z",
             "seven_day": "2026-12-10T08:45:44Z"
           },
           "reset_markers": {
@@ -38,17 +38,17 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-04T08:14:22Z",
+      "observed_at": "2026-12-04T10:18:37Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 98,
-            "seven_day": 83
+            "five_hour": 18,
+            "seven_day": 85
           },
           "resets_at": {
-            "five_hour": "2026-12-04T08:50:00Z",
+            "five_hour": "2026-12-04T14:00:00Z",
             "seven_day": "2026-12-07T18:00:00Z"
           },
           "reset_markers": {
