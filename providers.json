@@ -1,11 +1,11 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-04T20:00:00.000Z",
+  "generated_at": "2026-12-05T00:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-04T17:36:39Z",
+      "observed_at": "2026-12-04T23:51:25Z",
       "buckets": [
         {
           "bucket": "account",
@@ -15,15 +15,15 @@
             "seven_day": 23
           },
           "resets_at": {
-            "five_hour": "2026-12-04T21:18:19Z",
+            "five_hour": "2026-12-05T02:47:37Z",
             "seven_day": "2026-12-10T08:45:44Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 0,
+              "pre_reset_observed_at": "2026-12-04T14:29:39Z"
             },
             "seven_day": {
               "detected": false,
@@ -38,7 +38,7 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-04T17:37:15Z",
+      "observed_at": "2026-12-04T23:51:58Z",
       "buckets": [
         {
           "bucket": "account",
@@ -110,7 +110,7 @@
     {
       "id": "gemini",
       "label": "Gemini",
-      "observed_at": "2026-12-04T17:37:01Z",
+      "observed_at": "2026-12-04T23:51:44Z",
       "buckets": [
         {
           "bucket": "account",
@@ -120,15 +120,15 @@
             "seven_day": 1
           },
           "resets_at": {
-            "five_hour": "2026-12-04T18:22:00Z",
+            "five_hour": "2026-12-05T04:22:00Z",
             "seven_day": "2026-12-08T04:22:00Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 0,
+              "pre_reset_observed_at": "2026-12-04T20:44:52Z"
             },
             "seven_day": {
               "detected": false,
@@ -143,7 +143,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-04T18:54:22Z",
+      "observed_at": "2026-12-04T23:52:06Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -152,7 +152,7 @@
             "five_hour": 0
           },
           "resets_at": {
-            "five_hour": "2026-12-04T20:00:00Z"
+            "five_hour": "2026-12-05T00:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
