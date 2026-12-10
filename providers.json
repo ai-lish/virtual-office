@@ -1,6 +1,6 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-10T03:00:00.000Z",
+  "generated_at": "2026-12-10T05:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
@@ -143,7 +143,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-10T01:29:19Z",
+      "observed_at": "2026-12-10T05:37:32Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -152,14 +152,14 @@
             "five_hour": 0
           },
           "resets_at": {
-            "five_hour": "2026-12-10T05:00:00Z"
+            "five_hour": "2026-12-10T10:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
               "detected": true,
               "manual": false,
               "pre_reset_peak_pct": 0,
-              "pre_reset_observed_at": "2026-12-09T22:20:25Z"
+              "pre_reset_observed_at": "2026-12-10T01:29:19Z"
             }
           }
         }
