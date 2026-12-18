@@ -1,11 +1,11 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-18T19:00:00.000Z",
+  "generated_at": "2026-12-18T21:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-18T19:35:56Z",
+      "observed_at": "2026-12-18T20:38:05Z",
       "buckets": [
         {
           "bucket": "account",
@@ -15,7 +15,7 @@
             "seven_day": 8
           },
           "resets_at": {
-            "five_hour": "2026-12-18T20:49:49Z",
+            "five_hour": "2026-12-18T20:49:50Z",
             "seven_day": "2026-12-23T19:30:01Z"
           },
           "reset_markers": {
@@ -193,7 +193,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-18T19:36:37Z",
+      "observed_at": "2026-12-18T20:38:33Z",
       "buckets": [
         {
           "bucket": "third-party-models",
