@@ -1,6 +1,6 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-19T04:00:00.000Z",
+  "generated_at": "2026-12-19T06:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
@@ -38,7 +38,7 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-19T01:49:27Z",
+      "observed_at": "2026-12-19T04:55:52Z",
       "buckets": [
         {
           "bucket": "account",
@@ -193,7 +193,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-19T03:54:29Z",
+      "observed_at": "2026-12-19T05:57:42Z",
       "buckets": [
         {
           "bucket": "third-party-models",
