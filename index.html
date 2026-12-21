@@ -1055,7 +1055,7 @@ window.addEventListener('offline', updateOnline);
 updateOnline();
 load();
 })({ PROVIDERS, WINDOW_LABELS, bucketName, el, clamp, formatPct, hkt,
-disabled: ["claude-2","grok-bot"], actions: {"minutes":385,"used_pct":13,"source":"estimate","observed_at":"2026-12-21T18:28:48Z","resets_at":"2027-01-01T00:00:00Z"},
+disabled: ["claude-2","grok-bot"], actions: {"minutes":385,"used_pct":13,"source":"estimate","observed_at":"2026-12-21T19:32:14Z","resets_at":"2027-01-01T00:00:00Z"},
 homeUsageState: function homeUsageState(observed, rows, now) {
 const age = now - Date.parse(observed);
 const ttl = Math.min(...rows.map((r) => ({ five_hour: 6, seven_day: 24, monthly: 36 })[r.key] * 3600000));
