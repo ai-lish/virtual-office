@@ -345,11 +345,15 @@ const missing = [...expected].filter((file) => !actual.has(file));
 if (extra.length || missing.length) throw new Error(`public output differs from exact allowlist; extra=${extra.join(',')} missing=${missing.join(',')}`);
 
 for (const file of files) {
-  if (forbiddenName.test(file.relative)) throw new Error(`forbidden public filename: ${file.relative}`);
+  if (file.relative !== 'usage/index.html' && forbiddenName.test(file.relative)) throw new Error(`forbidden public filename: ${file.relative}`);
   if (file.relative === 'pedagogy/pedagogy.json' && file.size > MAX_PEDAGOGY_JSON_BYTES) {
     throw new Error(`pedagogy/pedagogy.json exceeds the ${MAX_PEDAGOGY_JSON_BYTES}-byte limit`);
   }
   const content = (await readFile(file.full)).toString('utf8');
+  if (file.relative === 'usage/index.html' &&
+      (PEDAGOGY_PRIVATE_PATTERN.test(content) || /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?:\/home\/|\/private\/tmp\/|~\/)/i.test(content))) {
+    throw new Error('usage/index.html contains private operational content');
+  }
   if (forbiddenContent.some((pattern) => pattern.test(content))) throw new Error(`forbidden credential/backend reference in public output: ${file.relative}`);
   if (file.relative !== 'pedagogy/pedagogy.json' && identifierQueryPattern.test(content)) {
     throw new Error(`identifier-like query parameter in public output: ${file.relative}`);
