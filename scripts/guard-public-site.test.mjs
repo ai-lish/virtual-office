@@ -7,9 +7,12 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const publicFiles = ['index.html', 'history.html', 'providers.json', 'history.json', 'robots.txt', 'status.json', 'pedagogy/index.html', 'pedagogy/pedagogy.json'];
+const publicFiles = ['index.html', 'history.html', 'providers.json', 'history.json', 'robots.txt', 'status.json', 'usage/index.html', 'pedagogy/index.html', 'pedagogy/pedagogy.json'];
 const legacyProviders = JSON.parse(await readFile(path.join(repoRoot, 'providers.json'), 'utf8'));
+// Keep historical fixtures independent of the currently deployed PC provider.
+legacyProviders.providers = legacyProviders.providers.filter((provider) => provider.id !== 'claude-pc');
 const legacyHistory = JSON.parse(await readFile(path.join(repoRoot, 'history.json'), 'utf8'));
+legacyHistory.records = legacyHistory.records.filter((record) => record.provider !== 'claude-pc');
 
 function projectProvidersV2(source) {
   return {
@@ -159,7 +162,7 @@ async function runGuard({ providers = legacyProviders, history = legacyHistory, 
 test('builds and guards the nested pedagogy page and JSON from the exact allowlist', async () => {
   const result = await runGuard();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /Public-site guard passed \(9 exact files\)/);
+  assert.match(result.stdout, /Public-site guard passed \(10 exact files\)/);
   const page = await readFile(path.join(repoRoot, 'pedagogy/index.html'), 'utf8');
   assert.match(page, /if\(item\.action\)addField\(card,'這一步要做甚麼',item\.action\)/);
 });
@@ -714,4 +717,42 @@ test('rejects invalid reset metadata types, ranges and timestamps', async () => 
   };
   result = await runGuard({ providers: projectProvidersV2(legacyProviders), history: invalidPeakRange });
   assert.notEqual(result.status, 0);
+});
+
+test('accepts only the exact usage page and rejects similar filenames', async () => {
+  assert.equal((await runGuard()).status, 0);
+  for (const name of ['usage.json', 'usage/other.html', 'pedagogy/usage.html']) {
+    // An additional allowlist entry must not bypass the filename guard.
+    const tempRoot = await mkdtemp(path.join(os.tmpdir(), 'public-name-test-'));
+    try {
+      await copyFile(path.join(repoRoot, 'publish.allowlist.json'), path.join(tempRoot, 'publish.allowlist.json'));
+      const manifest = JSON.parse(await readFile(path.join(tempRoot, 'publish.allowlist.json'), 'utf8'));
+      manifest.entries.push({ source: name, destination: name });
+      await writeFile(path.join(tempRoot, 'publish.allowlist.json'), JSON.stringify(manifest));
+      await mkdir(path.join(tempRoot, 'scripts'));
+      await copyFile(path.join(repoRoot, 'scripts/guard-public-site.mjs'), path.join(tempRoot, 'scripts/guard-public-site.mjs'));
+      await copyFile(path.join(repoRoot, 'scripts/build-public-site.mjs'), path.join(tempRoot, 'scripts/build-public-site.mjs'));
+      for (const file of [...publicFiles, name]) {
+        const dest = path.join(tempRoot, file);
+        await mkdir(path.dirname(dest), { recursive: true });
+        await writeFile(dest, file === name ? 'test' : await readFile(path.join(repoRoot, file)));
+      }
+      assert.equal(spawnSync(process.execPath, ['scripts/build-public-site.mjs'], { cwd: tempRoot }).status, 0);
+      const guard = spawnSync(process.execPath, ['scripts/guard-public-site.mjs'], { cwd: tempRoot, encoding: 'utf8' });
+      assert.notEqual(guard.status, 0);
+      assert.match(guard.stderr, /forbidden public filename/);
+    } finally { await rm(tempRoot, { recursive: true, force: true }); }
+  }
+});
+
+test('rejects unsafe content in the usage page', async () => {
+  for (const [text, error] of [
+    ['https://example.invalid/page', /external host/],
+    ['person@example.com', /private operational content/],
+    ['/Users/example/private', /private operational content/]
+  ]) {
+    const result = await runGuard({ overrides: { 'usage/index.html': text } });
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, error);
+  }
 });
