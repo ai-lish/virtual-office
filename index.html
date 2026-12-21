@@ -127,6 +127,24 @@ main > section { display:flex;flex-direction:column;gap:14px;min-width:0;scroll-
 .filter-count { font-family:var(--mono);font-size:.76rem;font-weight:400;font-variant-numeric:tabular-nums;}
 .gas-note { margin:0;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);color:var(--dim);font-size:.8rem;line-height:1.6;}
 .project-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:12px;}
+.project-entry { position:relative;min-width:0;}
+.project-entry > .project-card { padding-right:74px;}
+.project-entry[hidden] { display:none;}
+.project-intro-trigger { position:absolute;z-index:1;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:64px;min-height:44px;padding:0 8px;border:1px solid var(--edge-control);border-radius:10px;background:var(--card);color:var(--accent);font:inherit;font-size:.72rem;cursor:pointer;}
+.project-intro-trigger:hover { background:var(--surface-2);}
+.project-intro-trigger:focus-visible, .project-intro-close:focus-visible { outline:2px solid var(--blue);outline-offset:2px;}
+.project-intro-dialog { width:min(560px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:80vh;overflow:auto;margin:auto;padding:20px;border:1px solid var(--line-2);border-radius:16px;background:var(--card);color:var(--text);box-shadow:0 24px 80px var(--shadow);}
+.project-intro-dialog::backdrop { background:var(--shadow);}
+.project-intro-dialog-head { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
+.project-intro-dialog-title { min-width:0;margin:0;font-size:1.1rem;line-height:1.4;overflow-wrap:anywhere;}
+.project-intro-close { flex:none;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--edge-control);border-radius:10px;background:transparent;color:var(--text);font:inherit;cursor:pointer;}
+.project-intro-dialog-content { min-width:0;}
+.project-intro-usage { margin:16px 0 8px;color:var(--ink-soft);line-height:1.6;}
+.project-intro-details { margin:0;padding-left:1.25rem;color:var(--ink-soft);line-height:1.6;}
+.project-intro-details li { padding:3px 0;overflow-wrap:anywhere;}
+.project-intro-links { display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.project-intro-links a { display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;color:var(--accent);text-decoration:none;overflow-wrap:anywhere;}
+.project-intro-links a:hover { background:var(--surface-2);text-decoration:underline;}
 [data-category="ai-learning"] { --cat:var(--c-ai-learning);}
 [data-category="tools"] { --cat:var(--c-tools);}
 [data-category="admin"] { --cat:var(--c-admin);}
@@ -144,6 +162,7 @@ main > section { display:flex;flex-direction:column;gap:14px;min-width:0;scroll-
 .project-category { color:var(--cat);font-size:.74rem;}
 .gas-project-summary { margin:0;color:var(--ink-soft);font-size:.8rem;line-height:1.6;}
 .project-card-meta { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:auto;}
+.project-card-meta small { flex-basis:100%;min-width:0;color:var(--ink-soft);font-size:.8rem;line-height:1.5;overflow-wrap:anywhere;}
 .project-status, .gas-private-label { padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:600;}
 .status-active { background:var(--green-wash);color:var(--mint);}
 .status-pending { background:var(--amber-wash);color:var(--amber);}
@@ -268,7 +287,7 @@ footer span { font-family:var(--mono);}
 <span class="metric-label">本月用量</span>
 <div class="metric-bar" role="meter" aria-label="GitHub Actions 本月預算用量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="13"><div class="metric-fill" style="width:13%"></div></div>
 <strong class="metric-value">13%</strong>
-<span class="usage-window-meta">已用 375 / 3,000 分鐘 · 下月 2027-01-01 重設</span>
+<span class="usage-window-meta">已用 376 / 3,000 分鐘 · 下月 2027-01-01 重設</span>
 </div></div>
 <div class="usage-card-time">資料時間 · 2026-12-21 · 估算</div>
 </article></div>
@@ -286,6 +305,7 @@ footer span { font-family:var(--mono);}
 <div>
 <h2 class="section-title" id="projects-title"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>AI-Lish Projects</h2>
 <p class="section-desc">共 36 個公開 project 及 GAS 工具，按最近更新排列。</p>
+<p class="about-description"><a href="/virtual-office/usage/">📖 使用簡介</a></p>
 </div>
 </div>
 <div class="project-tools">
@@ -307,196 +327,484 @@ footer span { font-family:var(--mono);}
 </div>
 <p class="gas-note" data-gas-note>資料根據 Google Drive 的 GAS project registry 及已核實 README 整理；按需要保留 Web App link，部分 project 需要 Google 登入。頁面不公開 Drive／Script ID、access 設定或原始程式碼。</p>
 <div class="project-grid">
-<a class="project-card project-link" data-project-card data-category="virtual-office" href="https://ai-lish.github.io/virtual-office/" target="_blank" rel="noreferrer">
+<div class="project-entry" data-project-card data-category="virtual-office" data-project-id="virtual-office">
+<a class="project-card project-link" data-category="virtual-office" href="https://ai-lish.github.io/virtual-office/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">虛</span><div class="project-card-title"><h3>虛擬辦公室</h3><span class="project-category">virtual-office</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-12-21">更新 2026-12-21</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-12-21">更新 2026-12-21</time><small>搜尋或篩選公開專案。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/ai-learning/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-virtual-office" aria-label="查閱 虛擬辦公室 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-virtual-office">
+<p class="project-intro-usage">搜尋或篩選公開專案。</p>
+<ul class="project-intro-details"><li>適用對象：想查找 AI-Lish 公開專案入口的訪客。</li><li>開始：用搜尋框輸入名稱，或按分類篩選。</li><li>功能：提供專案、GAS 入口、AI 用量及 Skills 用途索引。</li><li>注意：只顯示頁面列出的公開入口及摘要。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#virtual-office">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="ai-learning">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/ai-learning/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">少</span><div class="project-card-title"><h3>少康教學網站</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-12-20">更新 2026-12-20</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-12-20">更新 2026-12-20</time><small>選年級或課題瀏覽數學內容。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/a/macros/gc.hebron.edu.hk/s/AKfycbxCwIMeAdvpUhDwzv4o6gvIu5abxdCG0YoPti_Qdzazaz3UQ9yEGRXx5WIEwhJw1qBmDQ/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-ai-learning" aria-label="查閱 少康教學網站 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-ai-learning">
+<p class="project-intro-usage">選年級或課題瀏覽數學內容。</p>
+<ul class="project-intro-details"><li>適用對象：按年級瀏覽數學學習內容的訪客。</li><li>開始：選擇中一至中六或 M2。</li><li>功能：按課題瀏覽互動材料，亦可開啟考試專區。</li><li>注意：材料依頁面分類提供。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#ai-learning">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-student-portal">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-student-portal" href="https://script.google.com/a/macros/gc.hebron.edu.hk/s/AKfycbxCwIMeAdvpUhDwzv4o6gvIu5abxdCG0YoPti_Qdzazaz3UQ9yEGRXx5WIEwhJw1qBmDQ/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">學</span><div class="project-card-title"><h3>學生對分入口</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">學生以學校帳戶查看自己的評核分數、總表結果及能力圖</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-12-03">更新 2026-12-03</time></div>
+<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-12-03">更新 2026-12-03</time><small>登入後查看自己的評核結果。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="tools" href="https://ai-lish.github.io/local-tools/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-student-portal" aria-label="查閱 學生對分入口 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-student-portal">
+<p class="project-intro-usage">登入後查看自己的評核結果。</p>
+<ul class="project-intro-details"><li>適用對象：有權限使用入口的學生。</li><li>開始：開啟入口並使用學校帳戶登入。</li><li>功能：查看自己的評核分數、總表結果及能力圖。</li><li>注意：只查看自己獲授權的資料。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-student-portal">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="tools" data-project-id="local-tools">
+<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/local-tools/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">L</span><div class="project-card-title"><h3>Local Tools</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-27">更新 2026-11-27</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-27">更新 2026-11-27</time><small>按分類開啟公開工具。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbwE9osPDTtY8I9lSXCKzby4b7xmu_mV10VV45jsIM9n9ISMr1iCNuXJ8shxt3evyw/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-local-tools" aria-label="查閱 Local Tools 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-local-tools">
+<p class="project-intro-usage">按分類開啟公開工具。</p>
+<ul class="project-intro-details"><li>適用對象：尋找公開工具入口的訪客。</li><li>開始：按用途瀏覽列表並開啟所需工具。</li><li>功能：入口涵蓋行政、數學文件、圖片及 PDF 工具。</li><li>注意：每個工具各有自己的使用指示。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#local-tools">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-mark-sheet">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-mark-sheet" href="https://script.google.com/macros/s/AKfycbwE9osPDTtY8I9lSXCKzby4b7xmu_mV10VV45jsIM9n9ISMr1iCNuXJ8shxt3evyw/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>Mark sheet</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">試卷評核、分數總表及核對；頁首可開手機工作台；學生對分入口已上線</p>
-<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-11-27">更新 2026-11-27</time></div>
+<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-11-27">更新 2026-11-27</time><small>使用說明整理中</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="admin" href="https://ai-lish.github.io/zach-ai-blog/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-mark-sheet" aria-label="查閱 Mark sheet 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-mark-sheet">
+<p class="project-intro-usage">使用說明整理中</p>
+<ul class="project-intro-details"><li>適用對象：目前首頁標示只限本人。</li><li>開始：此項目沒有公開 Web App 連結。</li><li>功能摘要：試卷評核、選擇題計分及作答分析。</li><li>注意：學生對分入口已上線；本頁不含個人資料。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-mark-sheet">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="admin" data-project-id="zach-ai-blog">
+<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/zach-ai-blog/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">Z</span><div class="project-card-title"><h3>Zach AI Blog</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-15">更新 2026-11-15</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-15">更新 2026-11-15</time><small>按分類閱讀 AI 及教學文章。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="preschool" href="https://ai-lish.github.io/preschool/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-zach-ai-blog" aria-label="查閱 Zach AI Blog 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-zach-ai-blog">
+<p class="project-intro-usage">按分類閱讀 AI 及教學文章。</p>
+<ul class="project-intro-details"><li>適用對象：想閱讀 AI、教學及工具工作流程的訪客。</li><li>開始：按實際發展階段選擇文章分類。</li><li>功能：文章記錄工具及工作流程的發展內容。</li><li>注意：文章是經驗記錄，不是所有工具的操作手冊。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#zach-ai-blog">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="preschool" data-project-id="preschool">
+<a class="project-card project-link" data-category="preschool" href="https://ai-lish.github.io/preschool/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">晞</span><div class="project-card-title"><h3>晞霖學習網站</h3><span class="project-category">preschool</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-10">更新 2026-11-10</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-10">更新 2026-11-10</time><small>使用說明整理中</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://math-lish.github.io/tcg-games/conan/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-preschool" aria-label="查閱 晞霖學習網站 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-preschool">
+<p class="project-intro-usage">使用說明整理中</p>
+<ul class="project-intro-details"><li>適用對象：幼兒學習中心頁面的訪客。</li><li>開始：開啟頁面查看目前提供的入口。</li><li>現況：公開頁未提供足夠操作步驟。</li><li>更多使用說明整理中。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#preschool">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="conan">
+<a class="project-card project-link" data-category="ai-learning" href="https://math-lish.github.io/tcg-games/conan/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">C</span><div class="project-card-title"><h3>Conan TCG</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-02">更新 2026-11-02</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-02">更新 2026-11-02</time><small>使用說明整理中</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://math-lish.github.io/tcg-games/digimon/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-conan" aria-label="查閱 Conan TCG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-conan">
+<p class="project-intro-usage">使用說明整理中</p>
+<ul class="project-intro-details"><li>適用對象：希望瀏覽卡牌案件內容的訪客。</li><li>開始：開啟頁面查看目前進度標示。</li><li>現況：公開頁顯示案件正在整理。</li><li>更多操作說明整理中。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#conan">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="digimon">
+<a class="project-card project-link" data-category="ai-learning" href="https://math-lish.github.io/tcg-games/digimon/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">D</span><div class="project-card-title"><h3>Digimon TCG</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-02">更新 2026-11-02</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-02">更新 2026-11-02</time><small>選套牌練習卡牌對戰。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbzOzQYcrg8JK3VPN_hHYX1O8UVqHuHmrPVjuCaDP5KMjFf4c4GQk6S8Y807B1IIJQtx/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-digimon" aria-label="查閱 Digimon TCG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-digimon">
+<p class="project-intro-usage">選套牌練習卡牌對戰。</p>
+<ul class="project-intro-details"><li>適用對象：想練習卡牌對戰的玩家。</li><li>開始：從頁面套牌清單選擇一副。</li><li>功能：在練習場熟習卡牌對戰。</li><li>注意：套牌選項以頁面當前清單為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#digimon">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-exam-duty">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-exam-duty" href="https://script.google.com/macros/s/AKfycbzOzQYcrg8JK3VPN_hHYX1O8UVqHuHmrPVjuCaDP5KMjFf4c4GQk6S8Y807B1IIJQtx/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">測</span><div class="project-card-title"><h3>測考工友樓層當值</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">考試期間工友當值、午膳及清潔安排（唯讀檢視）</p>
-<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-10-30">更新 2026-10-30</time></div>
+<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-10-30">更新 2026-10-30</time><small>以唯讀頁查看樓層安排。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/Nine-Math-Art/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-exam-duty" aria-label="查閱 測考工友樓層當值 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-exam-duty">
+<p class="project-intro-usage">以唯讀頁查看樓層安排。</p>
+<ul class="project-intro-details"><li>適用對象：目前首頁標示只限本人。</li><li>開始：由首頁對應項目卡開啟入口並核對權限。</li><li>功能：考試期間當值、午膳及清潔安排的唯讀檢視。</li><li>注意：不在本簡介列出任何人員資料。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-exam-duty">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="Nine-Math-Art">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/Nine-Math-Art/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">長</span><div class="project-card-title"><h3>長安倉曹見習錄</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-10-26">更新 2026-10-26</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-10-26">更新 2026-10-26</time><small>選活動體驗長安數學。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/square-bun/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Nine-Math-Art" aria-label="查閱 長安倉曹見習錄 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-Nine-Math-Art">
+<p class="project-intro-usage">選活動體驗長安數學。</p>
+<ul class="project-intro-details"><li>適用對象：想體驗長安背景數學活動的訪客。</li><li>開始：從主頁選擇一項活動或任務。</li><li>功能：頁面列有地圖、日課、丈田、民訟及圖鑑。</li><li>注意：頁面提供進度匯入及匯出按鈕。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#Nine-Math-Art">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="square-bun">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/square-bun/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">平</span><div class="project-card-title"><h3>平方包</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-10-17">更新 2026-10-17</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-10-17">更新 2026-10-17</time><small>先讀玩法再開始平方挑戰。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbzlZRSL88kmPzGhqyrtWPCijGB5I3DFoY75LGcqXn3-dsuBc-5TH84Fa7Jh813kg70Vfg/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-square-bun" aria-label="查閱 平方包 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-square-bun">
+<p class="project-intro-usage">先讀玩法再開始平方挑戰。</p>
+<ul class="project-intro-details"><li>適用對象：想練習平方心算的訪客。</li><li>開始：先閱讀頁面的「點玩？」說明。</li><li>功能：以卡牌遊戲形式練習平方心算。</li><li>注意：按遊戲頁面當前規則進行。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#square-bun">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-bridge">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-bridge" href="https://script.google.com/macros/s/AKfycbzlZRSL88kmPzGhqyrtWPCijGB5I3DFoY75LGcqXn3-dsuBc-5TH84Fa7Jh813kg70Vfg/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">B</span><div class="project-card-title"><h3>Bridge－推送維護員</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">GAS source 檔案同步及維護流程</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time></div>
+<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time><small>登入後查看 source 維護流程。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<article class="project-card gas-card" data-project-card data-category="gas">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-bridge" aria-label="查閱 Bridge－推送維護員 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-bridge">
+<p class="project-intro-usage">登入後查看 source 維護流程。</p>
+<ul class="project-intro-details"><li>適用對象：有權限維護相關 GAS source 的使用者。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：GAS source 檔案同步及維護流程。</li><li>注意：首頁標示需登入；權限以頁面提示為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-bridge">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-test-retest">
+<article class="project-card gas-card" data-category="gas" id="gas-test-retest">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">T</span><div class="project-card-title"><h3>Test&amp;ReTest</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">比較四種 PDF 輸出路線，檢視版面與公式呈現</p>
-<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time></div>
+<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time><small>使用說明整理中</small></div>
 <span class="project-open no-public-link">未有公開連結</span>
 </article>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbwcbCr2-lxvvmbOVyfBlSFChi3dsyZGfChFKftktley0CfwMdr4gJO5DKVNh3LlC2aC/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-test-retest" aria-label="查閱 Test&amp;ReTest 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-test-retest">
+<p class="project-intro-usage">使用說明整理中</p>
+<ul class="project-intro-details"><li>適用對象：目前首頁標示只限本人。</li><li>開始：此項目沒有公開 Web App 連結。</li><li>功能摘要：比較 PDF 輸出路線的版面及公式呈現。</li><li>注意：詳細操作方式未由公開來源核實。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-test-retest">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-work-assistant">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-work-assistant" href="https://script.google.com/macros/s/AKfycbwcbCr2-lxvvmbOVyfBlSFChi3dsyZGfChFKftktley0CfwMdr4gJO5DKVNh3LlC2aC/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">工</span><div class="project-card-title"><h3>工作小助理</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">校務資料、課表及工作流程自動化</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time></div>
+<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time><small>登入後使用校務及課表工具。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbyTJFzLqhPegxQvfdsAgcUR1Pi_nPzXhUDoJWigqCTo8ZORcr0YJJNu181-HAsbqoow/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-work-assistant" aria-label="查閱 工作小助理 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-work-assistant">
+<p class="project-intro-usage">登入後使用校務及課表工具。</p>
+<ul class="project-intro-details"><li>適用對象：有權限使用該 Web App 的使用者。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：校務資料、課表及工作流程自動化。</li><li>注意：首頁標示需登入；權限以頁面提示為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-work-assistant">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-my-bible">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-my-bible" href="https://script.google.com/macros/s/AKfycbyTJFzLqhPegxQvfdsAgcUR1Pi_nPzXhUDoJWigqCTo8ZORcr0YJJNu181-HAsbqoow/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>My-Bible</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">聖經／詩歌閱讀及音訊進度同步</p>
-<div class="project-card-meta"><span class="gas-private-label">可能公開</span><time class="project-date" datetime="2026-10-14">更新 2026-10-14</time></div>
+<div class="project-card-meta"><span class="gas-private-label">可能公開</span><time class="project-date" datetime="2026-10-14">更新 2026-10-14</time><small>閱讀聖經或詩歌並同步進度。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbw0Ph51isF6wsF3fpLZyfJnPGXRMq4EshWuLztScQlLBQQo-ndlsafyqPKdlOZEjgdrhg/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-my-bible" aria-label="查閱 My-Bible 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-my-bible">
+<p class="project-intro-usage">閱讀聖經或詩歌並同步進度。</p>
+<ul class="project-intro-details"><li>適用對象：想閱讀聖經或詩歌的使用者。</li><li>開始：開啟首頁項目卡，按頁面提示選擇內容。</li><li>功能：聖經／詩歌閱讀及音訊進度同步。</li><li>注意：首頁標示可能公開；登入要求以頁面為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-my-bible">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-hkdse">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-hkdse" href="https://script.google.com/macros/s/AKfycbw0Ph51isF6wsF3fpLZyfJnPGXRMq4EshWuLztScQlLBQQo-ndlsafyqPKdlOZEjgdrhg/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">H</span><div class="project-card-title"><h3>HKDSE</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">題目、答案及教學輸出工具</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-07">更新 2026-10-07</time></div>
+<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-07">更新 2026-10-07</time><small>登入後使用題目及教學輸出。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbYtbFkNftCiw67O6T_mS05iyqfPCt44pEl702656EYw0m97xSbZr8QmF1kVlTXZQUs/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-hkdse" aria-label="查閱 HKDSE 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-hkdse">
+<p class="project-intro-usage">登入後使用題目及教學輸出。</p>
+<ul class="project-intro-details"><li>適用對象：有權限使用題目及教學輸出工具的人士。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：提供題目、答案及教學輸出工具。</li><li>注意：首頁標示需登入；只使用獲准的公開內容。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-hkdse">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-preschool-arrangement">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-preschool-arrangement" href="https://script.google.com/macros/s/AKfycbYtbFkNftCiw67O6T_mS05iyqfPCt44pEl702656EYw0m97xSbZr8QmF1kVlTXZQUs/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">幼</span><div class="project-card-title"><h3>幼兒學校安排</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">每週課程排程、通告及 Calendar 匯入／匯出</p>
-<div class="project-card-meta"><span class="gas-private-label">權限未核實</span><time class="project-date" datetime="2026-10-04">更新 2026-10-04</time></div>
+<div class="project-card-meta"><span class="gas-private-label">權限未核實</span><time class="project-date" datetime="2026-10-04">更新 2026-10-04</time><small>查看排程及日曆匯出入口。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/Assessments/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-preschool-arrangement" aria-label="查閱 幼兒學校安排 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-preschool-arrangement">
+<p class="project-intro-usage">查看排程及日曆匯出入口。</p>
+<ul class="project-intro-details"><li>適用對象：有權限查閱相關安排的使用者。</li><li>開始：先開啟首頁項目卡確認頁面權限。</li><li>功能：每週課程排程、通告及日曆匯入／匯出。</li><li>注意：首頁標示權限未核實；不要輸入未獲准資料。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-preschool-arrangement">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="Assessments">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/Assessments/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">A</span><div class="project-card-title"><h3>Assessments 測考工具</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-28">更新 2026-09-28</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-28">更新 2026-09-28</time><small>選題型使用測考練習工具。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="tools" href="https://ai-lish.github.io/My-Japan/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Assessments" aria-label="查閱 Assessments 測考工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-Assessments">
+<p class="project-intro-usage">選題型使用測考練習工具。</p>
+<ul class="project-intro-details"><li>適用對象：教師及使用公開測考練習的人士。</li><li>開始：選擇練習示例、題型或考試工具入口。</li><li>功能：涵蓋短答練習及考試相關工具。</li><li>注意：只依公開頁列出的入口使用。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#Assessments">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="tools" data-project-id="My-Japan">
+<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/My-Japan/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>My-Japan PWA</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-27">更新 2026-09-27</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-27">更新 2026-09-27</time><small>從主頁開啟日語學習功能。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="tools" href="https://ai-lish.github.io/pdf-splitter/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-My-Japan" aria-label="查閱 My-Japan PWA 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-My-Japan">
+<p class="project-intro-usage">從主頁開啟日語學習功能。</p>
+<ul class="project-intro-details"><li>適用對象：想使用日語學習及生活功能的訪客。</li><li>開始：從主頁選擇學習或背字卡等入口。</li><li>功能：頁面列有筆記、小寵物、扭蛋及實用網站。</li><li>注意：公開頁標示為 prototype demo，線上模式為模擬。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#My-Japan">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="tools" data-project-id="pdf-splitter">
+<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/pdf-splitter/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">P</span><div class="project-card-title"><h3>PDF 分割工具</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-13">更新 2026-09-13</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-13">更新 2026-09-13</time><small>載入 PDF 後選處理功能。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card gas-card project-link" data-project-card data-category="gas" href="https://script.google.com/macros/s/AKfycbxNdGdAEG_Hyl4bRpKz6k49nqAh50V_y3lx2ML31eDWj0u_swGJ2IgaOHmhQL8eII7O-A/exec" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-pdf-splitter" aria-label="查閱 PDF 分割工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-pdf-splitter">
+<p class="project-intro-usage">載入 PDF 後選處理功能。</p>
+<ul class="project-intro-details"><li>適用對象：需要處理 PDF 檔案的使用者。</li><li>開始：載入 PDF，再選擇要使用的工具。</li><li>功能：頁面列出分割、加密、解密、浮水印及提取。</li><li>注意：按頁面提示選擇要處理的 PDF。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#pdf-splitter">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="gas" data-project-id="gas-gas-ai">
+<a class="project-card gas-card project-link" data-category="gas" id="gas-gas-ai" href="https://script.google.com/macros/s/AKfycbxNdGdAEG_Hyl4bRpKz6k49nqAh50V_y3lx2ML31eDWj0u_swGJ2IgaOHmhQL8eII7O-A/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">G</span><div class="project-card-title"><h3>GAS-AI 工具專案</h3><span class="project-category">GAS / Automation</span></div></div>
 <p class="gas-project-summary">Stable Diffusion／MiniMax H3 本機教學及提示語工作台</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-09-06">更新 2026-09-06</time></div>
+<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-09-06">更新 2026-09-06</time><small>登入後查看本機模型工作台。</small></div>
 <span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="admin" href="https://ai-lish.github.io/homework-duty-system/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-gas-ai" aria-label="查閱 GAS-AI 工具專案 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-gas-gas-ai">
+<p class="project-intro-usage">登入後查看本機模型工作台。</p>
+<ul class="project-intro-details"><li>適用對象：有權限查閱相關工具教學的使用者。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：本機模型教學及提示語工作台。</li><li>注意：首頁標示需登入；功能以頁面當前內容為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-gas-ai">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="admin" data-project-id="homework-duty-system">
+<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/homework-duty-system/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">欠</span><div class="project-card-title"><h3>欠交功課系統</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-pending">待開始</span><time class="project-date" datetime="2026-09-02">更新 2026-09-02</time></div>
+<div class="project-card-meta"><span class="project-status status-pending">待開始</span><time class="project-date" datetime="2026-09-02">更新 2026-09-02</time><small>使用說明整理中</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="tools" href="https://ai-lish.github.io/photo-merge/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-homework-duty-system" aria-label="查閱 欠交功課系統 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-homework-duty-system">
+<p class="project-intro-usage">使用說明整理中</p>
+<ul class="project-intro-details"><li>適用對象：需要使用排程介面的訪客。</li><li>開始：先查看公開頁的欄位要求。</li><li>功能：頁面提供輸入資料及生成編排的介面。</li><li>注意：本簡介不列輸入例子或任何人員資料。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#homework-duty-system">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="tools" data-project-id="photo-merge">
+<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/photo-merge/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">相</span><div class="project-card-title"><h3>相片合併工具</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-14">更新 2026-07-14</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-14">更新 2026-07-14</time><small>選相片製作拼貼或並排圖。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="tools" href="https://ai-lish.github.io/minimax-workshop/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-photo-merge" aria-label="查閱 相片合併工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-photo-merge">
+<p class="project-intro-usage">選相片製作拼貼或並排圖。</p>
+<ul class="project-intro-details"><li>適用對象：需要合併或比較相片的使用者。</li><li>開始：選擇相片，再挑選拼貼、疊圖或並排。</li><li>功能：可調整欄數、間距及背景色。</li><li>注意：欄數、間距及背景以頁面選項為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#photo-merge">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="tools" data-project-id="minimax-workshop">
+<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/minimax-workshop/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>MiniMax 工作坊</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-11">更新 2026-07-11</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-11">更新 2026-07-11</time><small>描述需求並生成提示語。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="admin" href="https://ai-lish.github.io/cloudsams-tools/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-minimax-workshop" aria-label="查閱 MiniMax 工作坊 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-minimax-workshop">
+<p class="project-intro-usage">描述需求並生成提示語。</p>
+<ul class="project-intro-details"><li>適用對象：想整理提示語或探索工作台工具的訪客。</li><li>開始：在描述欄輸入需求，再使用提示語助手。</li><li>功能：頁面提供提示語助手及 MCP 搜尋指南。</li><li>注意：保存選項分為長期、本次瀏覽或不保存。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#minimax-workshop">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="admin" data-project-id="cloudsams-tools">
+<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/cloudsams-tools/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">C</span><div class="project-card-title"><h3>CloudSAMS 行政小工具</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-02">更新 2026-07-02</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-02">更新 2026-07-02</time><small>先看 Quickstart 再選 CLI 工具。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="tools" href="https://ai-lish.github.io/image-upscaler/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-cloudsams-tools" aria-label="查閱 CloudSAMS 行政小工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-cloudsams-tools">
+<p class="project-intro-usage">先看 Quickstart 再選 CLI 工具。</p>
+<ul class="project-intro-details"><li>適用對象：需要查看 CloudSAMS 行政小工具的使用者。</li><li>開始：先閱讀公開頁的工具清單及 Quickstart。</li><li>功能：公開頁列出 PDF 分割及檔案整理工具。</li><li>注意：執行前按 README 核對依賴及輸入格式。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#cloudsams-tools">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="tools" data-project-id="image-upscaler">
+<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/image-upscaler/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">圖</span><div class="project-card-title"><h3>圖片像素提升</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-06-06">更新 2026-06-06</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-06-06">更新 2026-06-06</time><small>選圖片及倍數後開始放大。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/math-week-2026/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-image-upscaler" aria-label="查閱 圖片像素提升 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-image-upscaler">
+<p class="project-intro-usage">選圖片及倍數後開始放大。</p>
+<ul class="project-intro-details"><li>適用對象：需要放大點陣圖片的使用者。</li><li>開始：選擇圖片，再設定放大比例及重採樣演算法。</li><li>功能：支援多種放大比例及演算法選項。</li><li>注意：完成後檢查輸出圖片是否符合用途。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#image-upscaler">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="math-week-2026">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/math-week-2026/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">數</span><div class="project-card-title"><h3>數學週 2026</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-06-04">更新 2026-06-04</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-06-04">更新 2026-06-04</time><small>選週次查閱數學週活動。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/math-rpg/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-week-2026" aria-label="查閱 數學週 2026 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-math-week-2026">
+<p class="project-intro-usage">選週次查閱數學週活動。</p>
+<ul class="project-intro-details"><li>適用對象：查閱數學週活動資料的訪客。</li><li>開始：選擇階段、週次或活動入口。</li><li>功能：頁面列有活動日程及活動內容。</li><li>注意：頁面內容屬 2026 年活動資訊。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#math-week-2026">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="math-rpg">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/math-rpg/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>Math RPG</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-12">更新 2026-05-12</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-12">更新 2026-05-12</time><small>使用說明整理中</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/bingfo/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-rpg" aria-label="查閱 Math RPG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-math-rpg">
+<p class="project-intro-usage">使用說明整理中</p>
+<ul class="project-intro-details"><li>適用對象：想了解 Math RPG 的訪客。</li><li>開始：公開頁目前只顯示登入入口。</li><li>現況：未能從公開頁確認遊戲操作流程。</li><li>更多使用說明整理中。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#math-rpg">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="bingfo">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/bingfo/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">冰</span><div class="project-card-title"><h3>冰火大戰</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-10">更新 2026-05-10</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-10">更新 2026-05-10</time><small>選試玩再挑難度。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/fun-math/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-bingfo" aria-label="查閱 冰火大戰 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-bingfo">
+<p class="project-intro-usage">選試玩再挑難度。</p>
+<ul class="project-intro-details"><li>適用對象：想了解或試玩冰火大戰的訪客。</li><li>開始：先看簡介，再選擇試玩入口。</li><li>功能：頁面提供不同難度、策略及教學區。</li><li>注意：按頁面內的玩法指示操作。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#bingfo">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="fun-math">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/fun-math/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">趣</span><div class="project-card-title"><h3>趣味數學題</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-06">更新 2026-05-06</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-06">更新 2026-05-06</time><small>作答後按需看提示或答案。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/calculator-race/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-fun-math" aria-label="查閱 趣味數學題 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-fun-math">
+<p class="project-intro-usage">作答後按需看提示或答案。</p>
+<ul class="project-intro-details"><li>適用對象：想練習趣味數學題的訪客。</li><li>開始：先嘗試作答，再按需要查看提示。</li><li>功能：頁面提供提示、揭曉答案及完成確認。</li><li>注意：建議先自行思考，再查看答案。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#fun-math">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="calculator-race">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/calculator-race/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">6</span><div class="project-card-title"><h3>60秒計算機大賽</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-02">更新 2026-05-02</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-02">更新 2026-05-02</time><small>選難度後開始計算挑戰。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="ai-learning" href="https://ai-lish.github.io/math-rpg-godot/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-calculator-race" aria-label="查閱 60秒計算機大賽 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-calculator-race">
+<p class="project-intro-usage">選難度後開始計算挑戰。</p>
+<ul class="project-intro-details"><li>適用對象：想進行限時計算練習的訪客。</li><li>開始：選擇難度或混合題型，再按開始挑戰。</li><li>功能：頁面提供計算輸入介面及排行榜。</li><li>注意：提交前檢查答案及頁面顯示。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#calculator-race">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="ai-learning" data-project-id="math-rpg-godot">
+<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/math-rpg-godot/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>Math RPG (Godot 4)</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-04-22">更新 2026-04-22</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-04-22">更新 2026-04-22</time><small>使用說明整理中</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="admin" href="https://ai-lish.github.io/Song-of-Songs/index.html" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-rpg-godot" aria-label="查閱 Math RPG (Godot 4) 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-math-rpg-godot">
+<p class="project-intro-usage">使用說明整理中</p>
+<ul class="project-intro-details"><li>適用對象：想了解 Math RPG Godot 4 的訪客。</li><li>開始：開啟公開頁查看目前提供的內容。</li><li>現況：公開頁未提供足夠操作步驟。</li><li>更多使用說明整理中。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#math-rpg-godot">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="admin" data-project-id="Song-of-Songs">
+<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/Song-of-Songs/index.html" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">S</span><div class="project-card-title"><h3>Song-of-Songs</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-04-12">更新 2026-04-12</time></div>
+<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-04-12">更新 2026-04-12</time><small>從清單選歌查看歌曲索引。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="admin" href="https://ai-lish.github.io/lsc-ole-s1-2026/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Song-of-Songs" aria-label="查閱 Song-of-Songs 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-Song-of-Songs">
+<p class="project-intro-usage">從清單選歌查看歌曲索引。</p>
+<ul class="project-intro-details"><li>適用對象：想查閱《雅歌》歌曲項目的訪客。</li><li>開始：從歌曲清單選擇項目查看。</li><li>功能：公開頁提供歌曲索引。</li><li>注意：曲目及播放方式以頁面現有內容為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#Song-of-Songs">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="admin" data-project-id="lsc-ole-s1-2026">
+<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/lsc-ole-s1-2026/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">全</span><div class="project-card-title"><h3>全方位學習日</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-completed">已完成</span><time class="project-date" datetime="2026-04-07">更新 2026-04-07</time></div>
+<div class="project-card-meta"><span class="project-status status-completed">已完成</span><time class="project-date" datetime="2026-04-07">更新 2026-04-07</time><small>查閱活動安排及戶外學習內容。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
-<a class="project-card project-link" data-project-card data-category="admin" href="https://ai-lish.github.io/teacher-dev-day/" target="_blank" rel="noreferrer">
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-lsc-ole-s1-2026" aria-label="查閱 全方位學習日 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-lsc-ole-s1-2026">
+<p class="project-intro-usage">查閱活動安排及戶外學習內容。</p>
+<ul class="project-intro-details"><li>適用對象：查閱該活動公開資料的訪客。</li><li>開始：從活動資料或時間安排部分開始查看。</li><li>功能：頁面提供活動資料、時間及活動內容。</li><li>注意：此頁描述特定活動，日期以頁面為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#lsc-ole-s1-2026">全部使用簡介</a></div>
+</template>
+</div>
+<div class="project-entry" data-project-card data-category="admin" data-project-id="teacher-dev-day">
+<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/teacher-dev-day/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">教</span><div class="project-card-title"><h3>教師發展日</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-completed">已完成</span><time class="project-date" datetime="2026-03-15">更新 2026-03-15</time></div>
+<div class="project-card-meta"><span class="project-status status-completed">已完成</span><time class="project-date" datetime="2026-03-15">更新 2026-03-15</time><small>按語言選擇教學遊戲。</small></div>
 <span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
 </a>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-teacher-dev-day" aria-label="查閱 教師發展日 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<template id="project-intro-template-teacher-dev-day">
+<p class="project-intro-usage">按語言選擇教學遊戲。</p>
+<ul class="project-intro-details"><li>適用對象：查閱教師發展日教學遊戲的訪客。</li><li>開始：從中文或英文遊戲分類選擇。</li><li>功能：頁面列有教師培訓工作坊及教學遊戲。</li><li>注意：活動內容以公開遊戲庫為準。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#teacher-dev-day">全部使用簡介</a></div>
+</template>
+</div>
 </div>
 </section>
 
@@ -534,7 +842,11 @@ footer span { font-family:var(--mono);}
 </section>
 </div>
 </main>
-<footer>Build-time sanitized deployment · <span>2026-12-21T14:00:00.000Z</span></footer>
+<dialog class="project-intro-dialog" id="project-intro-dialog" aria-labelledby="project-intro-dialog-title">
+<div class="project-intro-dialog-head"><h2 class="project-intro-dialog-title" id="project-intro-dialog-title">使用簡介</h2><button type="button" class="project-intro-close" data-project-intro-close aria-label="關閉使用簡介" autofocus>關閉</button></div>
+<div class="project-intro-dialog-content" id="project-intro-dialog-content"></div>
+</dialog>
+<footer>Build-time sanitized deployment · <span>2026-12-21T15:00:00.000Z</span></footer>
 
 <script>
 'use strict';
@@ -752,6 +1064,54 @@ chip.addEventListener('click', () => { filter = chip.dataset.filter; update(); }
 }
 input.addEventListener('input', update);
 update();
+})();
+</script>
+<script>
+(() => {
+const dialog = document.getElementById('project-intro-dialog');
+const title = document.getElementById('project-intro-dialog-title');
+const content = document.getElementById('project-intro-dialog-content');
+const closeButton = document.querySelector('[data-project-intro-close]');
+const triggers = [...document.querySelectorAll('[data-project-intro-trigger]')];
+if (!dialog || !title || !content || !closeButton || typeof dialog.showModal !== 'function') return;
+let opener = null;
+const restoreFocus = () => {
+const previousOpener = opener;
+opener = null;
+for (const trigger of triggers) trigger.setAttribute('aria-expanded', 'false');
+if (previousOpener?.isConnected) previousOpener.focus();
+};
+for (const trigger of triggers) {
+trigger.addEventListener('click', () => {
+if (dialog.open) {
+if (opener === trigger) dialog.close();
+return;
+}
+const entry = trigger.closest('.project-entry');
+const template = document.getElementById(trigger.dataset.templateId);
+const card = entry?.querySelector('.project-card');
+if (!entry || !template || !card) return;
+content.replaceChildren(template.content.cloneNode(true));
+title.textContent = card.querySelector('h3')?.textContent || '使用簡介';
+const projectLink = content.querySelector('[data-project-intro-open]');
+if (card.matches('a[href]')) {
+projectLink.href = card.getAttribute('href');
+projectLink.target = card.getAttribute('target') || '';
+projectLink.rel = card.getAttribute('rel') || '';
+} else {
+projectLink.href = '/virtual-office/#' + encodeURIComponent(entry.dataset.projectId);
+projectLink.textContent = '查看項目卡（未有公開連結）';
+}
+opener = trigger;
+trigger.setAttribute('aria-expanded', 'true');
+dialog.showModal();
+});
+}
+closeButton.addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => {
+if (event.target === dialog) dialog.close();
+});
+dialog.addEventListener('close', restoreFocus);
 })();
 </script>
 <script>
