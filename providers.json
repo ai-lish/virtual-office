@@ -1,6 +1,6 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-21T04:00:00.000Z",
+  "generated_at": "2026-12-21T05:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
@@ -38,14 +38,14 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-21T03:36:36Z",
+      "observed_at": "2026-12-21T04:38:24Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 24,
-            "seven_day": 77
+            "five_hour": 62,
+            "seven_day": 82
           },
           "resets_at": {
             "five_hour": "2026-12-21T07:30:00Z",
@@ -143,23 +143,23 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-21T02:33:51Z",
+      "observed_at": "2026-12-21T05:14:35Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 0
+            "five_hour": 1
           },
           "resets_at": {
-            "five_hour": "2026-12-21T05:00:00Z"
+            "five_hour": "2026-12-21T10:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
               "detected": true,
               "manual": false,
               "pre_reset_peak_pct": 0,
-              "pre_reset_observed_at": "2026-12-20T20:20:05Z"
+              "pre_reset_observed_at": "2026-12-21T02:33:51Z"
             }
           }
         }
@@ -193,16 +193,16 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-21T03:36:56Z",
+      "observed_at": "2026-12-21T04:38:50Z",
       "buckets": [
         {
           "bucket": "third-party-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 0
+            "seven_day": 16.8
           },
           "resets_at": {
-            "seven_day": null
+            "seven_day": "2026-12-28T03:55:41Z"
           },
           "reset_markers": {
             "seven_day": {
@@ -217,7 +217,7 @@
           "bucket": "gemini-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 21.2
+            "seven_day": 28.4
           },
           "resets_at": {
             "seven_day": "2026-12-24T15:37:05Z"
