@@ -97,13 +97,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible {
 .brand-mark { display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid var(--blue-edge);border-radius:10px;background:var(--surface-2);color:var(--accent);}
 .brand-mark .ico { width:22px;height:22px;}
 .brand h1 { margin:0;font-size:1.05rem;font-weight:650;line-height:1.25;}
-.brand p { margin:0;color:var(--dim);font-size:.75rem;line-height:1.4;}
 .page-nav { display:flex;flex:1 1 auto;flex-wrap:wrap;justify-content:center;gap:2px 4px;}
 .page-nav a { display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink-soft);font-size:.88rem;text-decoration:none;}
 .page-nav a:hover { background:var(--surface-2);color:var(--text);}
 .header-actions { display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;}
-.status-pill { display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:1px solid var(--green-edge);border-radius:999px;background:var(--green-wash);color:var(--mint);font-size:.78rem;}
-.status-pill::before { content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--green);}
 .theme-toggle { display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--edge-control);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-size:.78rem;cursor:pointer;}
 .theme-toggle:hover { background:var(--surface-2);}
 main { width:min(1080px,100%);margin:0 auto;padding:28px 16px 48px;display:flex;flex-direction:column;gap:40px;}
@@ -112,7 +109,6 @@ main > section { display:flex;flex-direction:column;gap:14px;min-width:0;scroll-
 .section-head > div { flex:1 1 360px;min-width:0;}
 .section-title { display:flex;align-items:center;gap:10px;margin:0;font-size:1.2rem;font-weight:650;line-height:1.3;}
 .section-title .ico { width:20px;height:20px;color:var(--accent);}
-.section-desc { margin:6px 0 0;color:var(--dim);font-size:.84rem;line-height:1.6;}
 .project-tools { display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
 .project-tools label { color:var(--ink-soft);font-size:.84rem;}
 .search-field { position:relative;flex:1 1 240px;max-width:380px;}
@@ -125,7 +121,6 @@ main > section { display:flex;flex-direction:column;gap:14px;min-width:0;scroll-
 .filter-chip:hover { background:var(--surface-2);}
 .filter-chip[aria-pressed="true"] { border-color:var(--accent);background:var(--accent);color:var(--on-accent);font-weight:650;}
 .filter-count { font-family:var(--mono);font-size:.76rem;font-weight:400;font-variant-numeric:tabular-nums;}
-.gas-note { margin:0;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);color:var(--dim);font-size:.8rem;line-height:1.6;}
 .project-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:12px;}
 .project-entry { position:relative;min-width:0;}
 .project-entry > .project-card { padding-right:74px;}
@@ -160,41 +155,12 @@ main > section { display:flex;flex-direction:column;gap:14px;min-width:0;scroll-
 .project-card-title { min-width:0;}
 .project-card h3 { margin:0;font-size:.95rem;font-weight:650;line-height:1.35;overflow-wrap:anywhere;}
 .project-category { color:var(--cat);font-size:.74rem;}
-.gas-project-summary { margin:0;color:var(--ink-soft);font-size:.8rem;line-height:1.6;}
 .project-card-meta { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:auto;}
-.project-card-meta small { flex-basis:100%;min-width:0;color:var(--ink-soft);font-size:.8rem;line-height:1.5;overflow-wrap:anywhere;}
 .project-status, .gas-private-label { padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:600;}
-.status-active { background:var(--green-wash);color:var(--mint);}
-.status-pending { background:var(--amber-wash);color:var(--amber);}
-.status-completed { background:var(--surface-2);color:var(--dim);}
-.gas-private-label { background:var(--surface-2);color:var(--ink-soft);}
 .project-date { color:var(--dim);font-family:var(--mono);font-size:.72rem;font-variant-numeric:tabular-nums;}
-.project-open { display:flex;align-items:center;gap:6px;padding-top:12px;border-top:1px solid var(--line);color:var(--accent);font-size:.8rem;font-weight:600;}
-.no-public-link { color:var(--dim);font-weight:400;}
-.info-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start;}
-.info-card { display:flex;flex-direction:column;gap:12px;min-width:0;padding:20px;border:1px solid var(--line-2);border-radius:14px;background:var(--card);scroll-margin-top:16px;}
-.info-card ul { margin:0;padding:0;list-style:none;}
-.about-description { margin:0;color:var(--ink-soft);font-size:.84rem;line-height:1.65;}
-.sub-title { margin:4px 0 0;font-size:.88rem;font-weight:650;}
 .skill-list li { display:grid;grid-template-columns:9rem minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.84rem;line-height:1.55;}
 .skill-list li:first-child { padding-top:0;border-top:0;}
 .skill-list strong { color:var(--text);font-family:var(--mono);font-size:.8rem;font-weight:600;overflow-wrap:anywhere;}
-.status-list li { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);}
-.status-list li:first-child { padding-top:0;border-top:0;}
-.svc-name { display:block;font-size:.84rem;font-weight:650;}
-.svc-desc { display:block;color:var(--dim);font-size:.78rem;line-height:1.55;}
-.tag { flex:none;margin-top:2px;padding:2px 8px;border-radius:6px;background:var(--surface-2);background:color-mix(in srgb,var(--tag) 14%,transparent);color:var(--tag);font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.06em;}
-.tag-online { --tag:var(--mint);}
-.tag-protected { --tag:var(--c-admin);}
-.tag-guarded { --tag:var(--accent);}
-.scope { border-top:1px solid var(--line);}
-.scope summary { display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;cursor:pointer;list-style:none;font-size:.88rem;font-weight:650;}
-.scope summary::-webkit-details-marker { display:none;}
-.scope summary::after { content:"";width:8px;height:8px;margin-right:4px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .2s ease;}
-.scope[open] summary::after { transform:rotate(-135deg);}
-.scope-count { margin-left:auto;color:var(--dim);font-family:var(--mono);font-size:.74rem;font-weight:400;}
-.scope li { display:flex;gap:8px;padding:4px 0;color:var(--ink-soft);font-size:.8rem;line-height:1.55;}
-.scope li::before { content:"✓";color:var(--accent);}
 footer { padding:12px 16px 32px;color:var(--ink-footer);text-align:center;font-size:.72rem;}
 footer span { font-family:var(--mono);}
 .usage-body { display:flex;flex-direction:column;gap:12px;}
@@ -239,101 +205,178 @@ footer span { font-family:var(--mono);}
 [data-provider="copilot"] { --provider:var(--p-copilot);}
 [data-provider="antigravity"] { --provider:var(--p-antigravity);}
 [data-provider="grok-bot"] { --provider:var(--p-grok-bot);}
-@media(max-width:1040px) { .page-nav { order:3;flex-basis:100%;justify-content:flex-start;margin-inline:-12px;} }
-@media(min-width:1041px) { .site-header { position:sticky;top:0;z-index:5;} main > section { scroll-margin-top:80px;} }
-@media(max-width:760px) { .usage-grid { grid-template-columns:repeat(2,minmax(0,1fr));} }
-@media(max-width:400px) { .info-grid { grid-template-columns:minmax(0,1fr);} .skill-list li { grid-template-columns:minmax(0,1fr);} }
+@media(max-width:400px) { .skill-list li { grid-template-columns:minmax(0,1fr);} }
+main { width:min(1200px,100%);padding:12px 16px 32px;gap:22px;}
+main > section { gap:8px;}
+.site-header { flex-wrap:nowrap;padding:4px 16px;min-height:48px;gap:8px;}
+.brand { gap:8px;}
+.brand-mark { width:34px;height:34px;font-weight:700;}
+.brand h1 { white-space:nowrap;font-size:1rem;}
+.header-actions { flex-wrap:nowrap;}
+.page-nav { flex-wrap:nowrap;}
+.home-summary { border:1px solid var(--line-2);background:var(--card);border-radius:10px;padding:7px 10px;font-size:.85rem;}
+.home-legend,.home-offline { margin:0;color:var(--dim);font-size:12px;line-height:20px;}
+.home-usage-grid { display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.home-usage-card { display:flex;flex-direction:column;min-width:0;text-align:left;padding:8px;border:1px solid var(--line-2);border-radius:10px;background:var(--card);color:var(--text);font:inherit;cursor:pointer;}
+.home-usage-head { display:flex;align-items:center;gap:4px;min-width:0;font-size:15px;line-height:20px;}
+.home-usage-head strong { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.home-usage-head small { color:var(--dim);font-size:12px;white-space:nowrap;}
+.card-chevron { margin-left:auto;color:var(--dim);}
+.home-window { display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px;font-size:13px;line-height:19px;}
+.home-window b { font-size:15px;font-variant-numeric:tabular-nums;}
+.home-window small { font-size:12px;color:var(--dim);white-space:nowrap;}
+.home-meter { display:block;position:relative;height:4px;border-radius:4px;background:var(--line-2);margin:1px 0 4px;overflow:hidden;}
+.home-meter::after { content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,var(--card) 50%,var(--card) calc(50% + 1px),transparent calc(50% + 1px),transparent 80%,var(--card) 80%,var(--card) calc(80% + 1px),transparent calc(80% + 1px));}
+.home-meter span { display:block;height:100%;}
+.level-low { background:var(--meter-low);}
+.level-mid { background:var(--meter-mid);}
+.level-high { background:var(--meter-high);}
+small.level-mid,small.level-high { background:none;color:var(--amber);}
+.slightly-old { color:var(--dim);}
+#usage-collapsed summary { cursor:pointer;color:var(--dim);font-size:13px;min-height:44px;list-style:none;display:flex;align-items:center;gap:8px;}
+.usage-mini { margin:2px 0;color:var(--dim);font-size:13px;}
+.home-skeleton { min-height:94px;border-radius:10px;background:var(--surface-2);animation:home-pulse 1s ease-in-out infinite alternate;}
+@keyframes home-pulse { to { opacity:.55;} }
+.project-grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.project-tile { width:40px;height:40px;}
+.project-card h3 { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px;}
+.project-card-meta small,.project-open,.gas-project-summary,.gas-note { display:none;}
+.project-status,.gas-private-label { font-size:12px;}
+.project-intro-trigger { top:10px;right:4px;width:44px;min-width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--accent);}
+.project-intro-trigger svg { width:20px;height:20px;}
+.project-tools { gap:6px;}
+.project-tools input { font-size:16px;}
+.project-filters { flex-wrap:nowrap;overflow-x:auto;max-width:100%;}
+.project-filters > * { flex:none;}
+#recent-projects { display:flex;align-items:center;gap:8px;flex:0 0 100%;min-width:0;max-width:100%;min-height:36px;overflow-x:auto;font-size:13px;}
+#recent-projects > * { flex:none;white-space:nowrap;}
+#recent-projects a { color:var(--accent);white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;border:1px solid var(--line-2);border-radius:18px;padding:0 10px;}
+#project-empty button { min-height:44px;}
+.home-more { color:var(--text);}
+.home-more summary { cursor:pointer;min-height:44px;}
+@media(min-width:640px) { .site-header { position:sticky;top:0;z-index:5;} .project-grid { grid-template-columns:repeat(2,minmax(0,1fr));} .home-usage-grid { grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media(min-width:1024px) { .project-grid { grid-template-columns:repeat(3,minmax(0,1fr));} .home-usage-grid { grid-template-columns:repeat(5,minmax(0,1fr));} }
+@media(min-width:1280px) { .project-grid { grid-template-columns:repeat(4,minmax(0,1fr));} .home-usage-grid { grid-template-columns:repeat(6,minmax(0,1fr));} }
+@media(max-width:639px) {
+.site-header { position:static;}
+.page-nav,.header-time { display:none;}
+.home-usage-grid { grid-template-columns:repeat(2,minmax(0,1fr));}
+.project-grid { grid-template-columns:minmax(0,1fr);}
+.project-card { flex-direction:row;}
+.project-intro-dialog { margin:auto auto 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;}
+.project-intro-dialog::before { content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--dim);margin:0 auto 12px;}
+}
+@media(max-width:359px) { .home-usage-grid { grid-template-columns:minmax(0,1fr);} }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important;} }
+.mobile-project-link { display:none;color:var(--accent);font-size:13px;white-space:nowrap;}
+.header-time { color:var(--dim);font-size:12px;white-space:nowrap;}
+.project-entry > .project-card { padding:8px 52px 8px 8px;min-height:64px;gap:0;justify-content:center;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:8px;align-content:center;}
+.project-card-head { display:contents;}
+.project-card-head .project-tile { grid-column:1;grid-row:1 / 3;}
+.project-card-title { grid-column:2;grid-row:1;}
+.project-card-title .project-category { display:none;}
+.project-card-meta { grid-column:2;grid-row:2;margin:0;justify-content:flex-start;gap:4px;flex-wrap:nowrap;min-width:0;}
+.project-status { background:var(--surface-2);color:var(--dim);padding:1px 5px;}
+.home-usage-card:focus-visible,.project-intro-trigger:focus-visible { outline:2px solid var(--accent);outline-offset:2px;}
+#usage-help { display:inline-grid;vertical-align:middle;place-items:center;padding:0;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--line-2);border-radius:50%;width:44px;height:44px;min-width:44px;}
+.usage-detail-line { color:var(--text);font-size:15px;}
+@media(max-width:639px) {
+.mobile-project-link { display:inline;margin-left:auto;}
+.header-actions { margin-left:0;}
+.site-header .theme-toggle { padding:0 8px;}
+}
+.section-head > div { flex:none;}
+
+.home-window > span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+small.level-high { color:var(--meter-high);}
+.project-card-meta .project-date { font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.project-card-meta .project-status { flex:none;}
+:root {
+--bg:#0e1116;--bar:#0e1116;--card:#161b22;--surface-usage:#161b22;
+--text:#dce2e9;--dim:#9aa5b1;--line-2:#2a323d;--accent:#6ca8ff;
+--meter-low:#6ca8ff;--meter-mid:#f2b544;--meter-high:#ff8a7a;
+}
+:root[data-mode="light"] {
+--bg:#eef1f5;--bar:#eef1f5;--card:#ffffff;--surface-usage:#ffffff;
+--text:#16202c;--dim:#4a5668;--line-2:#cbd3dd;--accent:#1f6fb2;
+--meter-low:#1f6fb2;--meter-mid:#b26a00;--meter-high:#c62f1e;
+}
+@media(prefers-color-scheme:light) {
+:root[data-mode="auto"] {
+--bg:#eef1f5;--bar:#eef1f5;--card:#ffffff;--surface-usage:#ffffff;
+--text:#16202c;--dim:#4a5668;--line-2:#cbd3dd;--accent:#1f6fb2;
+--meter-low:#1f6fb2;--meter-mid:#b26a00;--meter-high:#c62f1e;
+}
+}
+
+#recent-projects[hidden] { display:none;}
+#recent-projects a::before { content:attr(data-initial);display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--surface-2);margin-right:5px;}
+.home-legend { white-space:nowrap;overflow-x:auto;}
+@media(min-width:640px) { .summary-time { display:none;} }
+.home-legend i { display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;}
+.legend-low { background:var(--meter-low);}
+.legend-mid { background:var(--meter-mid);}
+.legend-high { background:var(--meter-high);}
+.window-reset,.window-reset b { color:var(--dim);font-size:12px;}
+#usage-collapsed summary::-webkit-details-marker { display:none;}
+#usage-collapsed summary::after { content:"▸";}
+#usage-collapsed[open] summary::after { content:"▾";}
+
 </style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
-<symbol id="i-building" viewBox="0 0 24 24"><path d="M5 21V4.5a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5V21"/><path d="M14 10h4.5a.5.5 0 0 1 .5.5V21"/><path d="M3 21h18"/><path d="M8.5 8h2M8.5 12h2M8.5 16h2"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/><path d="M3 20h18"/></symbol>
 <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
 <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-<symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
 </defs></svg>
 <header class="site-header">
-<div class="brand">
-<span class="brand-mark" aria-hidden="true"><svg class="ico"><use href="#i-building"/></svg></span>
-<div><h1>虛擬辦公室</h1><p>AI-Lish 公開入口 · AI 使用量、project 及服務狀態</p></div>
-</div>
-<nav class="page-nav" aria-label="頁內導覽">
-<a href="#usage">AI 使用量</a>
-<a href="#projects">Projects</a>
-<a href="#skills">Skills</a>
-<a href="#about">關於</a>
-</nav>
-<div class="header-actions"><span class="status-pill">全部服務正常</span><button type="button" class="theme-toggle" id="theme-toggle" aria-label="日夜模式：目前自動，下一步日間"><svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" style="fill:currentColor"/></svg><svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="theme-label">自動</span></button></div>
+<div class="brand"><span class="brand-mark" aria-hidden="true">VO</span><h1>Virtual Office</h1></div>
+<a class="mobile-project-link" href="#projects">Projects↓</a>
+<nav class="page-nav" aria-label="頁內導覽"><a href="#usage">用量</a><a href="#projects">Projects</a><a href="#more">更多</a></nav>
+<div class="header-actions"><span class="header-time" id="header-time"></span><button type="button" class="theme-toggle" id="theme-toggle" aria-label="日夜模式：目前自動，下一步日間"><svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" style="fill:currentColor"/></svg><svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="theme-label">自動</span></button></div>
 </header>
 <main>
 
 <section id="usage" aria-labelledby="usage-title">
-<div class="section-head">
-<div>
-<h2 class="section-title" id="usage-title"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>AI 使用量</h2>
-<p class="usage-note">每個 AI 顯示最後一次讀數；超過服務時限會標示「已過期」及距今時間，數值仍保留供參考。公開資料只含百分比、時間及 reset 摘要，不含帳戶、token 或原始回應。Copilot 係月度配額；Grok Bot 係每週配額，由 Grok Bot 讀取用量頁後記錄。</p>
+<div class="home-summary" id="usage-summary" role="status">正在載入用量…</div>
+<p id="offline-note" class="home-offline" hidden>目前離線，顯示本機可用資料。</p>
+<div class="section-head"><h2 class="section-title" id="usage-title">AI 用量</h2>
+<div><a class="usage-link" href="history.html">歷史</a> <button type="button" class="usage-link" id="usage-help">？</button></div>
 </div>
-<a class="usage-link" href="history.html">查看 5 小時使用歷史及分析<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-</div>
-<div class="usage-body" aria-live="polite">
-<p id="usage-alert" class="usage-alert" hidden></p>
-<div id="usage-cards" class="usage-grid"><p class="usage-card-empty">正在載入…</p></div>
-<div class="usage-grid actions-usage-grid"><article class="usage-card actions-usage-card" data-provider="github-actions" style="--provider:var(--blue)">
-<div class="usage-card-head"><div class="usage-card-title"><span class="usage-dot"></span><span class="usage-card-name">GitHub Actions</span></div><span class="usage-card-age">估算</span></div>
-<div class="usage-card-body"><div class="metric-row">
-<span class="metric-label">本月用量</span>
-<div class="metric-bar" role="meter" aria-label="GitHub Actions 本月預算用量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="13"><div class="metric-fill" style="width:13%"></div></div>
-<strong class="metric-value">13%</strong>
-<span class="usage-window-meta">已用 376 / 3,000 分鐘 · 下月 2027-01-01 重設</span>
-</div></div>
-<div class="usage-card-time">資料時間 · 2026-12-21 · 估算</div>
-</article></div>
-</div>
-<ul class="usage-legend" aria-label="用量條顏色圖例">
-<li><i></i>低於 50%</li>
-<li><i class="lg-mid"></i>50–79%</li>
-<li><i class="lg-high"></i>80% 或以上</li>
-<li>Copilot 係月度配額</li>
-</ul>
+<p class="home-legend"><i class="legend-low"></i> &lt;50% 正常 · <i class="legend-mid"></i> 50–79% 留意 · <i class="legend-high"></i> ≥80% 高 · ↻ 距重設</p>
+<div id="usage-cards" class="home-usage-grid"></div>
+<details id="usage-collapsed" hidden><summary></summary><div id="usage-mini"></div></details>
 </section>
-
 <section id="projects" aria-labelledby="projects-title">
-<div class="section-head">
-<div>
-<h2 class="section-title" id="projects-title"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg>AI-Lish Projects</h2>
-<p class="section-desc">共 36 個公開 project 及 GAS 工具，按最近更新排列。</p>
-<p class="about-description"><a href="/virtual-office/usage/">📖 使用簡介</a></p>
-</div>
-</div>
+<h2 class="section-title" id="projects-title">Projects <span>36</span></h2>
 <div class="project-tools">
 <label for="project-search">搵 project</label>
-<div class="search-field">
-<svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
-<input id="project-search" type="search" data-total="36" placeholder="輸入名稱，例如 平方包" aria-describedby="project-results">
+<div class="search-field"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+<input id="project-search" type="search" data-total="36" placeholder="輸入名稱" aria-describedby="project-results">
 </div>
-<span id="project-results" role="status" aria-live="polite">顯示全部 36 個</span>
+<div id="recent-projects" aria-label="最近使用 3 個"></div>
+<span id="project-results" role="status" aria-live="polite">共 36 個</span>
 </div>
-<div class="project-filters" role="group" aria-label="分類篩選">
-<button type="button" class="filter-chip" data-filter="all" aria-pressed="true">全部<span class="filter-count">36</span></button>
+<div class="project-filters" role="group" aria-label="分類篩選"><button type="button" class="filter-chip" data-filter="all" aria-pressed="true">全部<span class="filter-count">36</span></button>
 <button type="button" class="filter-chip" data-filter="ai-learning" aria-pressed="false">ai-learning<span class="filter-count">12</span></button>
 <button type="button" class="filter-chip" data-filter="tools" aria-pressed="false">小工具<span class="filter-count">6</span></button>
 <button type="button" class="filter-chip" data-filter="admin" aria-pressed="false">行政工作<span class="filter-count">6</span></button>
 <button type="button" class="filter-chip" data-filter="gas" aria-pressed="false">GAS / Automation<span class="filter-count">10</span></button>
 <button type="button" class="filter-chip" data-filter="virtual-office" aria-pressed="false">virtual-office<span class="filter-count">1</span></button>
-<button type="button" class="filter-chip" data-filter="preschool" aria-pressed="false">preschool<span class="filter-count">1</span></button>
-</div>
-<p class="gas-note" data-gas-note>資料根據 Google Drive 的 GAS project registry 及已核實 README 整理；按需要保留 Web App link，部分 project 需要 Google 登入。頁面不公開 Drive／Script ID、access 設定或原始程式碼。</p>
+<button type="button" class="filter-chip" data-filter="preschool" aria-pressed="false">preschool<span class="filter-count">1</span></button></div>
+<div id="project-empty" hidden><span></span> <button id="clear-search" type="button">清除搜尋</button>
+<button id="clear-filter" type="button">清除分類</button></div>
 <div class="project-grid">
 <div class="project-entry" data-project-card data-category="virtual-office" data-project-id="virtual-office">
-<a class="project-card project-link" data-category="virtual-office" href="https://ai-lish.github.io/virtual-office/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="virtual-office" id="virtual-office" href="https://ai-lish.github.io/virtual-office/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">虛</span><div class="project-card-title"><h3>虛擬辦公室</h3><span class="project-category">virtual-office</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-12-21">更新 2026-12-21</time><small>搜尋或篩選公開專案。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">virtual-office · 12-21</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-virtual-office" aria-label="查閱 虛擬辦公室 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-virtual-office" aria-label="查閱 虛擬辦公室 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-virtual-office">
 <p class="project-intro-usage">搜尋或篩選公開專案。</p>
 <ul class="project-intro-details"><li>適用對象：想查找 AI-Lish 公開專案入口的訪客。</li><li>開始：用搜尋框輸入名稱，或按分類篩選。</li><li>功能：提供專案、GAS 入口、AI 用量及 Skills 用途索引。</li><li>注意：只顯示頁面列出的公開入口及摘要。</li></ul>
@@ -341,12 +384,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="ai-learning">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/ai-learning/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="ai-learning" href="https://ai-lish.github.io/ai-learning/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">少</span><div class="project-card-title"><h3>少康教學網站</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-12-20">更新 2026-12-20</time><small>選年級或課題瀏覽數學內容。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 12-20</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-ai-learning" aria-label="查閱 少康教學網站 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-ai-learning" aria-label="查閱 少康教學網站 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-ai-learning">
 <p class="project-intro-usage">選年級或課題瀏覽數學內容。</p>
 <ul class="project-intro-details"><li>適用對象：按年級瀏覽數學學習內容的訪客。</li><li>開始：選擇中一至中六或 M2。</li><li>功能：按課題瀏覽互動材料，亦可開啟考試專區。</li><li>注意：材料依頁面分類提供。</li></ul>
@@ -354,26 +397,25 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-student-portal">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-student-portal" href="https://script.google.com/a/macros/gc.hebron.edu.hk/s/AKfycbxCwIMeAdvpUhDwzv4o6gvIu5abxdCG0YoPti_Qdzazaz3UQ9yEGRXx5WIEwhJw1qBmDQ/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-student-portal" href="https://script.google.com/a/macros/gc.hebron.edu.hk/s/AKfycbxCwIMeAdvpUhDwzv4o6gvIu5abxdCG0YoPti_Qdzazaz3UQ9yEGRXx5WIEwhJw1qBmDQ/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">學</span><div class="project-card-title"><h3>學生對分入口</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">學生以學校帳戶查看自己的評核分數、總表結果及能力圖</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-12-03">更新 2026-12-03</time><small>登入後查看自己的評核結果。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 12-03</span>
+<span class="project-status">需登入</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-student-portal" aria-label="查閱 學生對分入口 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-student-portal" aria-label="查閱 學生對分入口 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-student-portal">
-<p class="project-intro-usage">登入後查看自己的評核結果。</p>
+<p class="project-intro-usage">登入後查看自己的評核結果。</p><p>學生以學校帳戶查看自己的評核分數、總表結果及能力圖 · 需登入</p>
 <ul class="project-intro-details"><li>適用對象：有權限使用入口的學生。</li><li>開始：開啟入口並使用學校帳戶登入。</li><li>功能：查看自己的評核分數、總表結果及能力圖。</li><li>注意：只查看自己獲授權的資料。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-student-portal">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="tools" data-project-id="local-tools">
-<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/local-tools/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="tools" id="local-tools" href="https://ai-lish.github.io/local-tools/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">L</span><div class="project-card-title"><h3>Local Tools</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-27">更新 2026-11-27</time><small>按分類開啟公開工具。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">小工具 · 11-27</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-local-tools" aria-label="查閱 Local Tools 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-local-tools" aria-label="查閱 Local Tools 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-local-tools">
 <p class="project-intro-usage">按分類開啟公開工具。</p>
 <ul class="project-intro-details"><li>適用對象：尋找公開工具入口的訪客。</li><li>開始：按用途瀏覽列表並開啟所需工具。</li><li>功能：入口涵蓋行政、數學文件、圖片及 PDF 工具。</li><li>注意：每個工具各有自己的使用指示。</li></ul>
@@ -381,26 +423,25 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-mark-sheet">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-mark-sheet" href="https://script.google.com/macros/s/AKfycbwE9osPDTtY8I9lSXCKzby4b7xmu_mV10VV45jsIM9n9ISMr1iCNuXJ8shxt3evyw/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-mark-sheet" href="https://script.google.com/macros/s/AKfycbwE9osPDTtY8I9lSXCKzby4b7xmu_mV10VV45jsIM9n9ISMr1iCNuXJ8shxt3evyw/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>Mark sheet</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">試卷評核、分數總表及核對；頁首可開手機工作台；學生對分入口已上線</p>
-<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-11-27">更新 2026-11-27</time><small>使用說明整理中</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 11-27</span>
+<span class="project-status">只限本人</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-mark-sheet" aria-label="查閱 Mark sheet 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-mark-sheet" aria-label="查閱 Mark sheet 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-mark-sheet">
-<p class="project-intro-usage">使用說明整理中</p>
+<p class="project-intro-usage">使用說明整理中</p><p>試卷評核、分數總表及核對；頁首可開手機工作台；學生對分入口已上線 · 只限本人</p>
 <ul class="project-intro-details"><li>適用對象：目前首頁標示只限本人。</li><li>開始：此項目沒有公開 Web App 連結。</li><li>功能摘要：試卷評核、選擇題計分及作答分析。</li><li>注意：學生對分入口已上線；本頁不含個人資料。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-mark-sheet">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="admin" data-project-id="zach-ai-blog">
-<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/zach-ai-blog/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="admin" id="zach-ai-blog" href="https://ai-lish.github.io/zach-ai-blog/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">Z</span><div class="project-card-title"><h3>Zach AI Blog</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-15">更新 2026-11-15</time><small>按分類閱讀 AI 及教學文章。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">行政工作 · 11-15</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-zach-ai-blog" aria-label="查閱 Zach AI Blog 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-zach-ai-blog" aria-label="查閱 Zach AI Blog 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-zach-ai-blog">
 <p class="project-intro-usage">按分類閱讀 AI 及教學文章。</p>
 <ul class="project-intro-details"><li>適用對象：想閱讀 AI、教學及工具工作流程的訪客。</li><li>開始：按實際發展階段選擇文章分類。</li><li>功能：文章記錄工具及工作流程的發展內容。</li><li>注意：文章是經驗記錄，不是所有工具的操作手冊。</li></ul>
@@ -408,12 +449,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="preschool" data-project-id="preschool">
-<a class="project-card project-link" data-category="preschool" href="https://ai-lish.github.io/preschool/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="preschool" id="preschool" href="https://ai-lish.github.io/preschool/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">晞</span><div class="project-card-title"><h3>晞霖學習網站</h3><span class="project-category">preschool</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-10">更新 2026-11-10</time><small>使用說明整理中</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">preschool · 11-10</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-preschool" aria-label="查閱 晞霖學習網站 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-preschool" aria-label="查閱 晞霖學習網站 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-preschool">
 <p class="project-intro-usage">使用說明整理中</p>
 <ul class="project-intro-details"><li>適用對象：幼兒學習中心頁面的訪客。</li><li>開始：開啟頁面查看目前提供的入口。</li><li>現況：公開頁未提供足夠操作步驟。</li><li>更多使用說明整理中。</li></ul>
@@ -421,12 +462,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="conan">
-<a class="project-card project-link" data-category="ai-learning" href="https://math-lish.github.io/tcg-games/conan/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="conan" href="https://math-lish.github.io/tcg-games/conan/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">C</span><div class="project-card-title"><h3>Conan TCG</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-02">更新 2026-11-02</time><small>使用說明整理中</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 11-02</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-conan" aria-label="查閱 Conan TCG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-conan" aria-label="查閱 Conan TCG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-conan">
 <p class="project-intro-usage">使用說明整理中</p>
 <ul class="project-intro-details"><li>適用對象：希望瀏覽卡牌案件內容的訪客。</li><li>開始：開啟頁面查看目前進度標示。</li><li>現況：公開頁顯示案件正在整理。</li><li>更多操作說明整理中。</li></ul>
@@ -434,12 +475,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="digimon">
-<a class="project-card project-link" data-category="ai-learning" href="https://math-lish.github.io/tcg-games/digimon/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="digimon" href="https://math-lish.github.io/tcg-games/digimon/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">D</span><div class="project-card-title"><h3>Digimon TCG</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-11-02">更新 2026-11-02</time><small>選套牌練習卡牌對戰。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 11-02</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-digimon" aria-label="查閱 Digimon TCG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-digimon" aria-label="查閱 Digimon TCG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-digimon">
 <p class="project-intro-usage">選套牌練習卡牌對戰。</p>
 <ul class="project-intro-details"><li>適用對象：想練習卡牌對戰的玩家。</li><li>開始：從頁面套牌清單選擇一副。</li><li>功能：在練習場熟習卡牌對戰。</li><li>注意：套牌選項以頁面當前清單為準。</li></ul>
@@ -447,26 +488,25 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-exam-duty">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-exam-duty" href="https://script.google.com/macros/s/AKfycbzOzQYcrg8JK3VPN_hHYX1O8UVqHuHmrPVjuCaDP5KMjFf4c4GQk6S8Y807B1IIJQtx/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-exam-duty" href="https://script.google.com/macros/s/AKfycbzOzQYcrg8JK3VPN_hHYX1O8UVqHuHmrPVjuCaDP5KMjFf4c4GQk6S8Y807B1IIJQtx/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">測</span><div class="project-card-title"><h3>測考工友樓層當值</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">考試期間工友當值、午膳及清潔安排（唯讀檢視）</p>
-<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-10-30">更新 2026-10-30</time><small>以唯讀頁查看樓層安排。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 10-30</span>
+<span class="project-status">只限本人</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-exam-duty" aria-label="查閱 測考工友樓層當值 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-exam-duty" aria-label="查閱 測考工友樓層當值 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-exam-duty">
-<p class="project-intro-usage">以唯讀頁查看樓層安排。</p>
+<p class="project-intro-usage">以唯讀頁查看樓層安排。</p><p>考試期間工友當值、午膳及清潔安排（唯讀檢視） · 只限本人</p>
 <ul class="project-intro-details"><li>適用對象：目前首頁標示只限本人。</li><li>開始：由首頁對應項目卡開啟入口並核對權限。</li><li>功能：考試期間當值、午膳及清潔安排的唯讀檢視。</li><li>注意：不在本簡介列出任何人員資料。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-exam-duty">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="Nine-Math-Art">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/Nine-Math-Art/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="Nine-Math-Art" href="https://ai-lish.github.io/Nine-Math-Art/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">長</span><div class="project-card-title"><h3>長安倉曹見習錄</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-10-26">更新 2026-10-26</time><small>選活動體驗長安數學。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 10-26</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Nine-Math-Art" aria-label="查閱 長安倉曹見習錄 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Nine-Math-Art" aria-label="查閱 長安倉曹見習錄 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-Nine-Math-Art">
 <p class="project-intro-usage">選活動體驗長安數學。</p>
 <ul class="project-intro-details"><li>適用對象：想體驗長安背景數學活動的訪客。</li><li>開始：從主頁選擇一項活動或任務。</li><li>功能：頁面列有地圖、日課、丈田、民訟及圖鑑。</li><li>注意：頁面提供進度匯入及匯出按鈕。</li></ul>
@@ -474,12 +514,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="square-bun">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/square-bun/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="square-bun" href="https://ai-lish.github.io/square-bun/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">平</span><div class="project-card-title"><h3>平方包</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-10-17">更新 2026-10-17</time><small>先讀玩法再開始平方挑戰。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 10-17</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-square-bun" aria-label="查閱 平方包 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-square-bun" aria-label="查閱 平方包 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-square-bun">
 <p class="project-intro-usage">先讀玩法再開始平方挑戰。</p>
 <ul class="project-intro-details"><li>適用對象：想練習平方心算的訪客。</li><li>開始：先閱讀頁面的「點玩？」說明。</li><li>功能：以卡牌遊戲形式練習平方心算。</li><li>注意：按遊戲頁面當前規則進行。</li></ul>
@@ -487,15 +527,14 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-bridge">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-bridge" href="https://script.google.com/macros/s/AKfycbzlZRSL88kmPzGhqyrtWPCijGB5I3DFoY75LGcqXn3-dsuBc-5TH84Fa7Jh813kg70Vfg/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-bridge" href="https://script.google.com/macros/s/AKfycbzlZRSL88kmPzGhqyrtWPCijGB5I3DFoY75LGcqXn3-dsuBc-5TH84Fa7Jh813kg70Vfg/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">B</span><div class="project-card-title"><h3>Bridge－推送維護員</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">GAS source 檔案同步及維護流程</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time><small>登入後查看 source 維護流程。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 10-16</span>
+<span class="project-status">需登入</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-bridge" aria-label="查閱 Bridge－推送維護員 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-bridge" aria-label="查閱 Bridge－推送維護員 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-bridge">
-<p class="project-intro-usage">登入後查看 source 維護流程。</p>
+<p class="project-intro-usage">登入後查看 source 維護流程。</p><p>GAS source 檔案同步及維護流程 · 需登入</p>
 <ul class="project-intro-details"><li>適用對象：有權限維護相關 GAS source 的使用者。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：GAS source 檔案同步及維護流程。</li><li>注意：首頁標示需登入；權限以頁面提示為準。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-bridge">全部使用簡介</a></div>
 </template>
@@ -503,80 +542,75 @@ footer span { font-family:var(--mono);}
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-test-retest">
 <article class="project-card gas-card" data-category="gas" id="gas-test-retest">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">T</span><div class="project-card-title"><h3>Test&amp;ReTest</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">比較四種 PDF 輸出路線，檢視版面與公式呈現</p>
-<div class="project-card-meta"><span class="gas-private-label">只限本人</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time><small>使用說明整理中</small></div>
-<span class="project-open no-public-link">未有公開連結</span>
+<div class="project-card-meta"><span class="project-date">GAS · 10-16</span>
+<span class="project-status">只限本人</span></div>
 </article>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-test-retest" aria-label="查閱 Test&amp;ReTest 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-test-retest" aria-label="查閱 Test&amp;ReTest 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-test-retest">
-<p class="project-intro-usage">使用說明整理中</p>
+<p class="project-intro-usage">使用說明整理中</p><p>比較四種 PDF 輸出路線，檢視版面與公式呈現 · 只限本人</p>
 <ul class="project-intro-details"><li>適用對象：目前首頁標示只限本人。</li><li>開始：此項目沒有公開 Web App 連結。</li><li>功能摘要：比較 PDF 輸出路線的版面及公式呈現。</li><li>注意：詳細操作方式未由公開來源核實。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-test-retest">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-work-assistant">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-work-assistant" href="https://script.google.com/macros/s/AKfycbwcbCr2-lxvvmbOVyfBlSFChi3dsyZGfChFKftktley0CfwMdr4gJO5DKVNh3LlC2aC/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-work-assistant" href="https://script.google.com/macros/s/AKfycbwcbCr2-lxvvmbOVyfBlSFChi3dsyZGfChFKftktley0CfwMdr4gJO5DKVNh3LlC2aC/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">工</span><div class="project-card-title"><h3>工作小助理</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">校務資料、課表及工作流程自動化</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-16">更新 2026-10-16</time><small>登入後使用校務及課表工具。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 10-16</span>
+<span class="project-status">需登入</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-work-assistant" aria-label="查閱 工作小助理 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-work-assistant" aria-label="查閱 工作小助理 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-work-assistant">
-<p class="project-intro-usage">登入後使用校務及課表工具。</p>
+<p class="project-intro-usage">登入後使用校務及課表工具。</p><p>校務資料、課表及工作流程自動化 · 需登入</p>
 <ul class="project-intro-details"><li>適用對象：有權限使用該 Web App 的使用者。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：校務資料、課表及工作流程自動化。</li><li>注意：首頁標示需登入；權限以頁面提示為準。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-work-assistant">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-my-bible">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-my-bible" href="https://script.google.com/macros/s/AKfycbyTJFzLqhPegxQvfdsAgcUR1Pi_nPzXhUDoJWigqCTo8ZORcr0YJJNu181-HAsbqoow/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-my-bible" href="https://script.google.com/macros/s/AKfycbyTJFzLqhPegxQvfdsAgcUR1Pi_nPzXhUDoJWigqCTo8ZORcr0YJJNu181-HAsbqoow/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>My-Bible</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">聖經／詩歌閱讀及音訊進度同步</p>
-<div class="project-card-meta"><span class="gas-private-label">可能公開</span><time class="project-date" datetime="2026-10-14">更新 2026-10-14</time><small>閱讀聖經或詩歌並同步進度。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 10-14</span>
+<span class="project-status">可能公開</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-my-bible" aria-label="查閱 My-Bible 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-my-bible" aria-label="查閱 My-Bible 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-my-bible">
-<p class="project-intro-usage">閱讀聖經或詩歌並同步進度。</p>
+<p class="project-intro-usage">閱讀聖經或詩歌並同步進度。</p><p>聖經／詩歌閱讀及音訊進度同步 · 可能公開</p>
 <ul class="project-intro-details"><li>適用對象：想閱讀聖經或詩歌的使用者。</li><li>開始：開啟首頁項目卡，按頁面提示選擇內容。</li><li>功能：聖經／詩歌閱讀及音訊進度同步。</li><li>注意：首頁標示可能公開；登入要求以頁面為準。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-my-bible">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-hkdse">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-hkdse" href="https://script.google.com/macros/s/AKfycbw0Ph51isF6wsF3fpLZyfJnPGXRMq4EshWuLztScQlLBQQo-ndlsafyqPKdlOZEjgdrhg/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-hkdse" href="https://script.google.com/macros/s/AKfycbw0Ph51isF6wsF3fpLZyfJnPGXRMq4EshWuLztScQlLBQQo-ndlsafyqPKdlOZEjgdrhg/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">H</span><div class="project-card-title"><h3>HKDSE</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">題目、答案及教學輸出工具</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-10-07">更新 2026-10-07</time><small>登入後使用題目及教學輸出。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 10-07</span>
+<span class="project-status">需登入</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-hkdse" aria-label="查閱 HKDSE 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-hkdse" aria-label="查閱 HKDSE 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-hkdse">
-<p class="project-intro-usage">登入後使用題目及教學輸出。</p>
+<p class="project-intro-usage">登入後使用題目及教學輸出。</p><p>題目、答案及教學輸出工具 · 需登入</p>
 <ul class="project-intro-details"><li>適用對象：有權限使用題目及教學輸出工具的人士。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：提供題目、答案及教學輸出工具。</li><li>注意：首頁標示需登入；只使用獲准的公開內容。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-hkdse">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-preschool-arrangement">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-preschool-arrangement" href="https://script.google.com/macros/s/AKfycbYtbFkNftCiw67O6T_mS05iyqfPCt44pEl702656EYw0m97xSbZr8QmF1kVlTXZQUs/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-preschool-arrangement" href="https://script.google.com/macros/s/AKfycbYtbFkNftCiw67O6T_mS05iyqfPCt44pEl702656EYw0m97xSbZr8QmF1kVlTXZQUs/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">幼</span><div class="project-card-title"><h3>幼兒學校安排</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">每週課程排程、通告及 Calendar 匯入／匯出</p>
-<div class="project-card-meta"><span class="gas-private-label">權限未核實</span><time class="project-date" datetime="2026-10-04">更新 2026-10-04</time><small>查看排程及日曆匯出入口。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 10-04</span>
+<span class="project-status">權限未核實</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-preschool-arrangement" aria-label="查閱 幼兒學校安排 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-preschool-arrangement" aria-label="查閱 幼兒學校安排 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-preschool-arrangement">
-<p class="project-intro-usage">查看排程及日曆匯出入口。</p>
+<p class="project-intro-usage">查看排程及日曆匯出入口。</p><p>每週課程排程、通告及 Calendar 匯入／匯出 · 權限未核實</p>
 <ul class="project-intro-details"><li>適用對象：有權限查閱相關安排的使用者。</li><li>開始：先開啟首頁項目卡確認頁面權限。</li><li>功能：每週課程排程、通告及日曆匯入／匯出。</li><li>注意：首頁標示權限未核實；不要輸入未獲准資料。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-preschool-arrangement">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="Assessments">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/Assessments/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="Assessments" href="https://ai-lish.github.io/Assessments/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">A</span><div class="project-card-title"><h3>Assessments 測考工具</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-28">更新 2026-09-28</time><small>選題型使用測考練習工具。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 09-28</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Assessments" aria-label="查閱 Assessments 測考工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Assessments" aria-label="查閱 Assessments 測考工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-Assessments">
 <p class="project-intro-usage">選題型使用測考練習工具。</p>
 <ul class="project-intro-details"><li>適用對象：教師及使用公開測考練習的人士。</li><li>開始：選擇練習示例、題型或考試工具入口。</li><li>功能：涵蓋短答練習及考試相關工具。</li><li>注意：只依公開頁列出的入口使用。</li></ul>
@@ -584,12 +618,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="tools" data-project-id="My-Japan">
-<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/My-Japan/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="tools" id="My-Japan" href="https://ai-lish.github.io/My-Japan/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>My-Japan PWA</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-27">更新 2026-09-27</time><small>從主頁開啟日語學習功能。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">小工具 · 09-27</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-My-Japan" aria-label="查閱 My-Japan PWA 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-My-Japan" aria-label="查閱 My-Japan PWA 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-My-Japan">
 <p class="project-intro-usage">從主頁開啟日語學習功能。</p>
 <ul class="project-intro-details"><li>適用對象：想使用日語學習及生活功能的訪客。</li><li>開始：從主頁選擇學習或背字卡等入口。</li><li>功能：頁面列有筆記、小寵物、扭蛋及實用網站。</li><li>注意：公開頁標示為 prototype demo，線上模式為模擬。</li></ul>
@@ -597,12 +631,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="tools" data-project-id="pdf-splitter">
-<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/pdf-splitter/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="tools" id="pdf-splitter" href="https://ai-lish.github.io/pdf-splitter/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">P</span><div class="project-card-title"><h3>PDF 分割工具</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-09-13">更新 2026-09-13</time><small>載入 PDF 後選處理功能。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">小工具 · 09-13</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-pdf-splitter" aria-label="查閱 PDF 分割工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-pdf-splitter" aria-label="查閱 PDF 分割工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-pdf-splitter">
 <p class="project-intro-usage">載入 PDF 後選處理功能。</p>
 <ul class="project-intro-details"><li>適用對象：需要處理 PDF 檔案的使用者。</li><li>開始：載入 PDF，再選擇要使用的工具。</li><li>功能：頁面列出分割、加密、解密、浮水印及提取。</li><li>注意：按頁面提示選擇要處理的 PDF。</li></ul>
@@ -610,26 +644,25 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-gas-ai">
-<a class="project-card gas-card project-link" data-category="gas" id="gas-gas-ai" href="https://script.google.com/macros/s/AKfycbxNdGdAEG_Hyl4bRpKz6k49nqAh50V_y3lx2ML31eDWj0u_swGJ2IgaOHmhQL8eII7O-A/exec" target="_blank" rel="noreferrer">
+<a class="project-card gas-card" data-category="gas" id="gas-gas-ai" href="https://script.google.com/macros/s/AKfycbxNdGdAEG_Hyl4bRpKz6k49nqAh50V_y3lx2ML31eDWj0u_swGJ2IgaOHmhQL8eII7O-A/exec" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">G</span><div class="project-card-title"><h3>GAS-AI 工具專案</h3><span class="project-category">GAS / Automation</span></div></div>
-<p class="gas-project-summary">Stable Diffusion／MiniMax H3 本機教學及提示語工作台</p>
-<div class="project-card-meta"><span class="gas-private-label">需登入</span><time class="project-date" datetime="2026-09-06">更新 2026-09-06</time><small>登入後查看本機模型工作台。</small></div>
-<span class="project-open">開啟 GAS Web App<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">GAS · 09-06</span>
+<span class="project-status">需登入</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-gas-ai" aria-label="查閱 GAS-AI 工具專案 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-gas-gas-ai" aria-label="查閱 GAS-AI 工具專案 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-gas-gas-ai">
-<p class="project-intro-usage">登入後查看本機模型工作台。</p>
+<p class="project-intro-usage">登入後查看本機模型工作台。</p><p>Stable Diffusion／MiniMax H3 本機教學及提示語工作台 · 需登入</p>
 <ul class="project-intro-details"><li>適用對象：有權限查閱相關工具教學的使用者。</li><li>開始：開啟首頁項目卡並按頁面登入提示操作。</li><li>功能：本機模型教學及提示語工作台。</li><li>注意：首頁標示需登入；功能以頁面當前內容為準。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#gas-gas-ai">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="admin" data-project-id="homework-duty-system">
-<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/homework-duty-system/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="admin" id="homework-duty-system" href="https://ai-lish.github.io/homework-duty-system/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">欠</span><div class="project-card-title"><h3>欠交功課系統</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-pending">待開始</span><time class="project-date" datetime="2026-09-02">更新 2026-09-02</time><small>使用說明整理中</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">行政工作 · 09-02</span>
+<span class="project-status">待開始</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-homework-duty-system" aria-label="查閱 欠交功課系統 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-homework-duty-system" aria-label="查閱 欠交功課系統 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-homework-duty-system">
 <p class="project-intro-usage">使用說明整理中</p>
 <ul class="project-intro-details"><li>適用對象：需要使用排程介面的訪客。</li><li>開始：先查看公開頁的欄位要求。</li><li>功能：頁面提供輸入資料及生成編排的介面。</li><li>注意：本簡介不列輸入例子或任何人員資料。</li></ul>
@@ -637,12 +670,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="tools" data-project-id="photo-merge">
-<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/photo-merge/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="tools" id="photo-merge" href="https://ai-lish.github.io/photo-merge/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">相</span><div class="project-card-title"><h3>相片合併工具</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-14">更新 2026-07-14</time><small>選相片製作拼貼或並排圖。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">小工具 · 07-14</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-photo-merge" aria-label="查閱 相片合併工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-photo-merge" aria-label="查閱 相片合併工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-photo-merge">
 <p class="project-intro-usage">選相片製作拼貼或並排圖。</p>
 <ul class="project-intro-details"><li>適用對象：需要合併或比較相片的使用者。</li><li>開始：選擇相片，再挑選拼貼、疊圖或並排。</li><li>功能：可調整欄數、間距及背景色。</li><li>注意：欄數、間距及背景以頁面選項為準。</li></ul>
@@ -650,12 +683,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="tools" data-project-id="minimax-workshop">
-<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/minimax-workshop/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="tools" id="minimax-workshop" href="https://ai-lish.github.io/minimax-workshop/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>MiniMax 工作坊</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-11">更新 2026-07-11</time><small>描述需求並生成提示語。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">小工具 · 07-11</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-minimax-workshop" aria-label="查閱 MiniMax 工作坊 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-minimax-workshop" aria-label="查閱 MiniMax 工作坊 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-minimax-workshop">
 <p class="project-intro-usage">描述需求並生成提示語。</p>
 <ul class="project-intro-details"><li>適用對象：想整理提示語或探索工作台工具的訪客。</li><li>開始：在描述欄輸入需求，再使用提示語助手。</li><li>功能：頁面提供提示語助手及 MCP 搜尋指南。</li><li>注意：保存選項分為長期、本次瀏覽或不保存。</li></ul>
@@ -663,12 +696,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="admin" data-project-id="cloudsams-tools">
-<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/cloudsams-tools/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="admin" id="cloudsams-tools" href="https://ai-lish.github.io/cloudsams-tools/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">C</span><div class="project-card-title"><h3>CloudSAMS 行政小工具</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-07-02">更新 2026-07-02</time><small>先看 Quickstart 再選 CLI 工具。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">行政工作 · 07-02</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-cloudsams-tools" aria-label="查閱 CloudSAMS 行政小工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-cloudsams-tools" aria-label="查閱 CloudSAMS 行政小工具 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-cloudsams-tools">
 <p class="project-intro-usage">先看 Quickstart 再選 CLI 工具。</p>
 <ul class="project-intro-details"><li>適用對象：需要查看 CloudSAMS 行政小工具的使用者。</li><li>開始：先閱讀公開頁的工具清單及 Quickstart。</li><li>功能：公開頁列出 PDF 分割及檔案整理工具。</li><li>注意：執行前按 README 核對依賴及輸入格式。</li></ul>
@@ -676,12 +709,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="tools" data-project-id="image-upscaler">
-<a class="project-card project-link" data-category="tools" href="https://ai-lish.github.io/image-upscaler/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="tools" id="image-upscaler" href="https://ai-lish.github.io/image-upscaler/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">圖</span><div class="project-card-title"><h3>圖片像素提升</h3><span class="project-category">小工具</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-06-06">更新 2026-06-06</time><small>選圖片及倍數後開始放大。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">小工具 · 06-06</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-image-upscaler" aria-label="查閱 圖片像素提升 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-image-upscaler" aria-label="查閱 圖片像素提升 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-image-upscaler">
 <p class="project-intro-usage">選圖片及倍數後開始放大。</p>
 <ul class="project-intro-details"><li>適用對象：需要放大點陣圖片的使用者。</li><li>開始：選擇圖片，再設定放大比例及重採樣演算法。</li><li>功能：支援多種放大比例及演算法選項。</li><li>注意：完成後檢查輸出圖片是否符合用途。</li></ul>
@@ -689,12 +722,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="math-week-2026">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/math-week-2026/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="math-week-2026" href="https://ai-lish.github.io/math-week-2026/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">數</span><div class="project-card-title"><h3>數學週 2026</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-06-04">更新 2026-06-04</time><small>選週次查閱數學週活動。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 06-04</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-week-2026" aria-label="查閱 數學週 2026 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-week-2026" aria-label="查閱 數學週 2026 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-math-week-2026">
 <p class="project-intro-usage">選週次查閱數學週活動。</p>
 <ul class="project-intro-details"><li>適用對象：查閱數學週活動資料的訪客。</li><li>開始：選擇階段、週次或活動入口。</li><li>功能：頁面列有活動日程及活動內容。</li><li>注意：頁面內容屬 2026 年活動資訊。</li></ul>
@@ -702,12 +735,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="math-rpg">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/math-rpg/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="math-rpg" href="https://ai-lish.github.io/math-rpg/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>Math RPG</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-12">更新 2026-05-12</time><small>使用說明整理中</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 05-12</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-rpg" aria-label="查閱 Math RPG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-rpg" aria-label="查閱 Math RPG 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-math-rpg">
 <p class="project-intro-usage">使用說明整理中</p>
 <ul class="project-intro-details"><li>適用對象：想了解 Math RPG 的訪客。</li><li>開始：公開頁目前只顯示登入入口。</li><li>現況：未能從公開頁確認遊戲操作流程。</li><li>更多使用說明整理中。</li></ul>
@@ -715,12 +748,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="bingfo">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/bingfo/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="bingfo" href="https://ai-lish.github.io/bingfo/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">冰</span><div class="project-card-title"><h3>冰火大戰</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-10">更新 2026-05-10</time><small>選試玩再挑難度。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 05-10</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-bingfo" aria-label="查閱 冰火大戰 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-bingfo" aria-label="查閱 冰火大戰 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-bingfo">
 <p class="project-intro-usage">選試玩再挑難度。</p>
 <ul class="project-intro-details"><li>適用對象：想了解或試玩冰火大戰的訪客。</li><li>開始：先看簡介，再選擇試玩入口。</li><li>功能：頁面提供不同難度、策略及教學區。</li><li>注意：按頁面內的玩法指示操作。</li></ul>
@@ -728,12 +761,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="fun-math">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/fun-math/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="fun-math" href="https://ai-lish.github.io/fun-math/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">趣</span><div class="project-card-title"><h3>趣味數學題</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-06">更新 2026-05-06</time><small>作答後按需看提示或答案。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 05-06</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-fun-math" aria-label="查閱 趣味數學題 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-fun-math" aria-label="查閱 趣味數學題 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-fun-math">
 <p class="project-intro-usage">作答後按需看提示或答案。</p>
 <ul class="project-intro-details"><li>適用對象：想練習趣味數學題的訪客。</li><li>開始：先嘗試作答，再按需要查看提示。</li><li>功能：頁面提供提示、揭曉答案及完成確認。</li><li>注意：建議先自行思考，再查看答案。</li></ul>
@@ -741,12 +774,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="calculator-race">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/calculator-race/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="calculator-race" href="https://ai-lish.github.io/calculator-race/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">6</span><div class="project-card-title"><h3>60秒計算機大賽</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-05-02">更新 2026-05-02</time><small>選難度後開始計算挑戰。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 05-02</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-calculator-race" aria-label="查閱 60秒計算機大賽 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-calculator-race" aria-label="查閱 60秒計算機大賽 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-calculator-race">
 <p class="project-intro-usage">選難度後開始計算挑戰。</p>
 <ul class="project-intro-details"><li>適用對象：想進行限時計算練習的訪客。</li><li>開始：選擇難度或混合題型，再按開始挑戰。</li><li>功能：頁面提供計算輸入介面及排行榜。</li><li>注意：提交前檢查答案及頁面顯示。</li></ul>
@@ -754,12 +787,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="ai-learning" data-project-id="math-rpg-godot">
-<a class="project-card project-link" data-category="ai-learning" href="https://ai-lish.github.io/math-rpg-godot/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="ai-learning" id="math-rpg-godot" href="https://ai-lish.github.io/math-rpg-godot/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">M</span><div class="project-card-title"><h3>Math RPG (Godot 4)</h3><span class="project-category">ai-learning</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-04-22">更新 2026-04-22</time><small>使用說明整理中</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">ai-learning · 04-22</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-rpg-godot" aria-label="查閱 Math RPG (Godot 4) 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-math-rpg-godot" aria-label="查閱 Math RPG (Godot 4) 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-math-rpg-godot">
 <p class="project-intro-usage">使用說明整理中</p>
 <ul class="project-intro-details"><li>適用對象：想了解 Math RPG Godot 4 的訪客。</li><li>開始：開啟公開頁查看目前提供的內容。</li><li>現況：公開頁未提供足夠操作步驟。</li><li>更多使用說明整理中。</li></ul>
@@ -767,12 +800,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="admin" data-project-id="Song-of-Songs">
-<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/Song-of-Songs/index.html" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="admin" id="Song-of-Songs" href="https://ai-lish.github.io/Song-of-Songs/index.html" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">S</span><div class="project-card-title"><h3>Song-of-Songs</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-active">進行中</span><time class="project-date" datetime="2026-04-12">更新 2026-04-12</time><small>從清單選歌查看歌曲索引。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">行政工作 · 04-12</span>
+</div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Song-of-Songs" aria-label="查閱 Song-of-Songs 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-Song-of-Songs" aria-label="查閱 Song-of-Songs 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-Song-of-Songs">
 <p class="project-intro-usage">從清單選歌查看歌曲索引。</p>
 <ul class="project-intro-details"><li>適用對象：想查閱《雅歌》歌曲項目的訪客。</li><li>開始：從歌曲清單選擇項目查看。</li><li>功能：公開頁提供歌曲索引。</li><li>注意：曲目及播放方式以頁面現有內容為準。</li></ul>
@@ -780,12 +813,12 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="admin" data-project-id="lsc-ole-s1-2026">
-<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/lsc-ole-s1-2026/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="admin" id="lsc-ole-s1-2026" href="https://ai-lish.github.io/lsc-ole-s1-2026/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">全</span><div class="project-card-title"><h3>全方位學習日</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-completed">已完成</span><time class="project-date" datetime="2026-04-07">更新 2026-04-07</time><small>查閱活動安排及戶外學習內容。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">行政工作 · 04-07</span>
+<span class="project-status">已完成</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-lsc-ole-s1-2026" aria-label="查閱 全方位學習日 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-lsc-ole-s1-2026" aria-label="查閱 全方位學習日 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-lsc-ole-s1-2026">
 <p class="project-intro-usage">查閱活動安排及戶外學習內容。</p>
 <ul class="project-intro-details"><li>適用對象：查閱該活動公開資料的訪客。</li><li>開始：從活動資料或時間安排部分開始查看。</li><li>功能：頁面提供活動資料、時間及活動內容。</li><li>注意：此頁描述特定活動，日期以頁面為準。</li></ul>
@@ -793,118 +826,36 @@ footer span { font-family:var(--mono);}
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="admin" data-project-id="teacher-dev-day">
-<a class="project-card project-link" data-category="admin" href="https://ai-lish.github.io/teacher-dev-day/" target="_blank" rel="noreferrer">
+<a class="project-card project-link" data-category="admin" id="teacher-dev-day" href="https://ai-lish.github.io/teacher-dev-day/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">教</span><div class="project-card-title"><h3>教師發展日</h3><span class="project-category">行政工作</span></div></div>
-<div class="project-card-meta"><span class="project-status status-completed">已完成</span><time class="project-date" datetime="2026-03-15">更新 2026-03-15</time><small>按語言選擇教學遊戲。</small></div>
-<span class="project-open">開啟 project<svg class="ico" aria-hidden="true"><use href="#i-ext"/></svg></span>
+<div class="project-card-meta"><span class="project-date">行政工作 · 03-15</span>
+<span class="project-status">已完成</span></div>
 </a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-teacher-dev-day" aria-label="查閱 教師發展日 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content">📖 簡介</button>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-teacher-dev-day" aria-label="查閱 教師發展日 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
 <template id="project-intro-template-teacher-dev-day">
 <p class="project-intro-usage">按語言選擇教學遊戲。</p>
 <ul class="project-intro-details"><li>適用對象：查閱教師發展日教學遊戲的訪客。</li><li>開始：從中文或英文遊戲分類選擇。</li><li>功能：頁面列有教師培訓工作坊及教學遊戲。</li><li>注意：活動內容以公開遊戲庫為準。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#teacher-dev-day">全部使用簡介</a></div>
 </template>
-</div>
-</div>
+</div></div>
+<a class="usage-link" href="/virtual-office/usage/">📖 使用簡介</a>
 </section>
-
-<div class="info-grid">
-<section class="info-card" aria-labelledby="skills-title" id="skills">
-<h2 class="section-title" id="skills-title"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Skills 用途清單</h2>
+<section id="more" class="home-more"><details id="skills"><summary>更多 · Skills</summary>
 <ul class="skill-list"><li><strong>grill-me</strong><span>釐清新工作的目標、範圍及分工。</span></li><li><strong>class-test</strong><span>製作班測與精簡評卷參考，核對數學、配分及版面。</span></li><li><strong>manim-video</strong><span>製作與核對有來源依據的數學教學影片。</span></li><li><strong>ex-draft</strong><span>按指定學習範圍起草互動練習。</span></li><li><strong>ch-note</strong><span>按課程來源整理章節筆記。</span></li><li><strong>nse-appendix</strong><span>按課程框架製作國家安全教育附錄。</span></li></ul>
-<p class="about-description"><a href="/virtual-office/pedagogy/">📚 教學法總索引（按工作流程）</a></p>
-<p class="about-description">此處只介紹用途，不提供原文或下載檔案。</p>
+<a href="/virtual-office/pedagogy/">📚 教學法總索引（按工作流程）</a>
+</details><a href="history.html">使用歷史</a>
+<button type="button" id="about-trigger">關於此頁</button>
+<template id="about-content"><p>公開頁只顯示用量摘要及公開專案入口。</p>
+<ul><li>Virtual Office 產品介紹及公開入口</li><li>所有 public AI-Lish project 的名稱及公開連結</li><li>GAS project 的安全摘要及最近推送日期</li><li>安全部署及資料邊界狀態</li><li>自訂 Skills 的名稱及用途</li><li>只含 AI 使用百分比及收集時間，不含 raw quota response</li><li>不含 user、school 或 account data</li><li>不直接連接 private API 或 backend</li><li>每次更新均重新 build 及 guard</li></ul></template>
 </section>
-
-<section class="info-card" aria-labelledby="about-title" id="about">
-<h2 class="section-title" id="about-title"><svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>關於此頁及公開範圍</h2>
-<p class="about-description">這是 Virtual Office 的公開版入口。公開頁保留產品定位、服務狀態、所有 public AI-Lish project 入口及各 AI 的使用百分比；token、內部同步、user data 及 operational dashboard 均留在 private source。</p>
-<h3 class="sub-title" id="service-state-title">服務狀態</h3>
-<ul class="status-list" aria-labelledby="service-state-title">
-<li><span><span class="svc-name">公開網站</span><span class="svc-desc">GitHub Pages sanitized deployment 正常提供服務</span></span><span class="tag tag-online">ONLINE</span></li>
-<li><span><span class="svc-name">Private source</span><span class="svc-desc">程式、cron、同步設定及 operational data 保留於 private repository</span></span><span class="tag tag-protected">PROTECTED</span></li>
-<li><span><span class="svc-name">公開邊界</span><span class="svc-desc">public output 經 literal allowlist、guard 及 post-deploy checks</span></span><span class="tag tag-guarded">GUARDED</span></li>
-</ul>
-<details class="scope">
-<summary id="public-scope-title">公開內容<span class="scope-count">9 項</span></summary>
-<ul>
-<li>Virtual Office 產品介紹及公開入口</li>
-<li>所有 public AI-Lish project 的名稱及公開連結</li>
-<li>GAS project 的安全摘要及最近推送日期</li>
-<li>安全部署及資料邊界狀態</li>
-<li>自訂 Skills 的名稱及用途</li>
-<li>只含 AI 使用百分比及收集時間，不含 raw quota response</li>
-<li>不含 user、school 或 account data</li>
-<li>不直接連接 private API 或 backend</li>
-<li>每次更新均重新 build 及 guard</li>
-</ul>
-</details>
-</section>
-</div>
 </main>
 <dialog class="project-intro-dialog" id="project-intro-dialog" aria-labelledby="project-intro-dialog-title">
 <div class="project-intro-dialog-head"><h2 class="project-intro-dialog-title" id="project-intro-dialog-title">使用簡介</h2><button type="button" class="project-intro-close" data-project-intro-close aria-label="關閉使用簡介" autofocus>關閉</button></div>
 <div class="project-intro-dialog-content" id="project-intro-dialog-content"></div>
 </dialog>
 <footer>Build-time sanitized deployment · <span>2026-12-21T15:00:00.000Z</span></footer>
-
 <script>
-'use strict';
 
-(function installQuotaView(root, factory) {
-const api = factory();
-if (typeof module === 'object' && module.exports) module.exports = api;
-root.VirtualOfficeQuotaView = api;
-}(typeof globalThis !== 'undefined' ? globalThis : this, function createQuotaView() {
-const HKT_OFFSET_MS = 8 * 60 * 60 * 1000;
-const MINUTE_MS = 60 * 1000;
-const FIVE_HOUR_WINDOW_MS = 5 * 60 * MINUTE_MS;
-const WINDOW_END_READ_LEAD_MS = 5 * MINUTE_MS;
-const DAY_MS = 24 * 60 * MINUTE_MS;
-const WEEK_MS = 7 * DAY_MS;
-// Week charts use Monday 00:00 Hong Kong time as their alignment point.
-const WEEK_START_DAY_HKT = 1;
-const LAST_WEEK_COLOUR = 'var(--week-last)';
-const THIS_WEEK_COLOUR = 'var(--week-current)';
-
-function toEpoch(value) {
-if (value instanceof Date) return value.getTime();
-if (typeof value === 'number') return value;
-if (typeof value === 'string') return Date.parse(value);
-return NaN;
-}
-
-function formatHkt(value) {
-const epoch = toEpoch(value);
-if (!Number.isFinite(epoch)) return '時間未知';
-return new Date(epoch).toLocaleString('zh-HK', {
-timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit',
-hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-});
-}
-
-function formatAgeLabel(observedAt, now = Date.now(), staleOverride = null, freshnessMs = null) {
-const observed = toEpoch(observedAt);
-const current = toEpoch(now);
-if (!Number.isFinite(observed) || !Number.isFinite(current)) return '觀測時間未知';
-const ageMs = current - observed;
-if (ageMs < 0) return '觀測時間在未來';
-const stale = typeof staleOverride === 'boolean'
-? staleOverride
-: Number.isFinite(freshnessMs) && ageMs > freshnessMs;
-const totalMinutes = Math.floor(ageMs / MINUTE_MS);
-const hours = Math.floor(totalMinutes / 60);
-const minutes = totalMinutes % 60;
-const elapsed = hours > 0
-? `${hours} 小時${minutes ? ` ${minutes} 分鐘` : ''}前`
-: totalMinutes > 0 ? `${totalMinutes} 分鐘前` : '不足 1 分鐘前';
-return stale ? `已過期 · ${elapsed}` : `最近更新 · ${elapsed}`;
-}
-
-return Object.freeze({ formatAgeLabel, formatHkt });
-}));
-
-(() => {
 const PROVIDERS = [
 { id: 'chatgpt', label: 'ChatGPT' },
 { id: 'claude', label: 'Claude' },
@@ -958,94 +909,217 @@ annotations.push(reset);
 if (annotations.length) row.append(el('span', 'usage-window-meta', annotations.join(' · ')));
 return row;
 };
-const QuotaView = window.VirtualOfficeQuotaView;
-const DISABLED = ["claude-2","grok-bot"];
-const PROVIDER_TTL_MS = {"chatgpt":12600000,"claude":12600000,"claude-2":7200000,"claude-pc":7200000,"minimax":12600000,"gemini":86400000,"copilot":86400000,"antigravity":691200000,"grok-bot":691200000};
+const homeWindowReset = function homeWindowReset(row, now) {
+return Boolean(row.reset && Number.isFinite(Date.parse(row.reset)) && Date.parse(row.reset) <= now);
+};
+(function installHomeUsage({ PROVIDERS, WINDOW_LABELS, bucketName, el, clamp, formatPct, hkt, disabled, actions, homeUsageState, homeWindowReset, homeAgeText, homeWorst }) {
 const root = document.getElementById('usage-cards');
-const alert = document.getElementById('usage-alert');
-const render = (snapshot) => {
-const byId = new Map((snapshot?.providers || []).map((provider) => [provider.id, provider]));
-root.replaceChildren();
+const summary = document.getElementById('usage-summary');
+const collapsed = document.getElementById('usage-collapsed');
+const mini = document.getElementById('usage-mini');
+const dialog = document.getElementById('project-intro-dialog');
+const title = document.getElementById('project-intro-dialog-title');
+const content = document.getElementById('project-intro-dialog-content');
+let opener = null;
+let lastUpdated = null;
+dialog.addEventListener('close', () => {
+if (opener?.isConnected) opener.focus();
+opener = null;
+});
+function show(button, label, lines) {
+if (dialog.open) return;
+opener = button;
+title.textContent = label;
+content.replaceChildren(...lines.map((line) => el('p', 'usage-detail-line', line)));
+const link = el('a', 'usage-link', '查看使用歷史');
+link.href = 'history.html';
+content.append(link);
+dialog.showModal();
+}
+function render(snapshot) {
+const headerTime = document.getElementById('header-time');
+if (headerTime && Number.isFinite(Date.parse(snapshot.generated_at))) {
+headerTime.textContent = hkt(snapshot.generated_at, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' 更新';
+}
+lastUpdated = snapshot.generated_at;
+const now = Date.now();
+const byId = new Map((snapshot.providers || []).map((p) => [p.id, p]));
 const attention = [];
-for (const { id, label } of PROVIDERS) {
-const provider = byId.get(id);
-const disabled = DISABLED.includes(id);
-const card = el('article', 'usage-card');
+let normal = 0, missing = 0, off = 0;
+root.replaceChildren();
+mini.replaceChildren();
+for (const { id, label } of [...PROVIDERS, { id: 'github-actions', label: 'GitHub Actions' }]) {
+const p = byId.get(id);
+const isActions = id === 'github-actions';
+const buckets = isActions && actions ? [{
+windows: { monthly: actions.used_pct }, resets_at: { monthly: actions.resets_at },
+reset_markers: {}, manual_resets_remaining: null
+}] : (p?.buckets || []);
+const observed = isActions ? actions?.observed_at : p?.observed_at;
+const rows = [];
+for (const bucket of buckets) {
+for (const [key, value] of Object.entries(bucket.windows || {})) {
+if (!(key in WINDOW_LABELS) || !Number.isFinite(value)) continue;
+const group = id === 'antigravity' && buckets.length > 1
+? ({ 'gemini-models': 'Gemini', 'third-party-models': '第三方' }[bucket.bucket] || bucketName(id, bucket.bucket))
+: null;
+rows.push({ key, value, reset: bucket.resets_at?.[key], marker: bucket.reset_markers?.[key],
+manual: bucket.manual_resets_remaining,
+detailLabel: id === 'antigravity' ? ({ 'gemini-models': 'Gemini 模型', 'third-party-models': 'Claude／GPT 模型' }[bucket.bucket] || null) : null,
+label: group || (buckets.length > 1 ? bucketName(id, bucket.bucket) + ' · ' : '') + WINDOW_LABELS[key] });
+}
+}
+const state = homeUsageState(observed, rows, now);
+const expired = state === 'expired';
+const older = state === 'older';
+const isOff = disabled.includes(id);
+if (isOff || expired) {
+if (isOff) off++; else missing++;
+const line = el('p', 'usage-mini', label + ' · ' + (isOff ? '已停用' : '無最新讀數') +
+(observed && Number.isFinite(Date.parse(observed)) ? ' · ' + hkt(observed, { dateStyle: 'short', timeStyle: 'short' }) : ''));
+line.dataset.provider = id;
+mini.append(line);
+continue;
+}
+const worst = homeWorst(rows, now);
+if (worst?.value >= 50) attention.push({ label, row: worst });
+else if (worst) normal++;
+const card = el('button', 'home-usage-card' + (older ? ' slightly-old' : ''));
+card.type = 'button';
 card.dataset.provider = id;
-const head = el('div', 'usage-card-head');
-const title = el('div', 'usage-card-title');
-title.append(el('span', 'usage-dot'), el('span', 'usage-card-name', label));
-head.append(title);
-let isStale = false;
-if (disabled) {
-head.append(el('span', 'usage-card-age disabled', '已停用'));
-} else if (provider?.observed_at) {
-const ageLabel = QuotaView.formatAgeLabel(provider.observed_at, Date.now(), null, PROVIDER_TTL_MS[id]);
-isStale = ageLabel.startsWith('已過期');
-head.append(el('span', 'usage-card-age' + (isStale ? ' stale' : ''), ageLabel));
-}
-const buckets = provider?.buckets || [];
-const exhausted = [];
-for (const bucket of buckets) {
-for (const [name, value] of Object.entries(bucket.windows || {})) {
-if (value >= 100) {
-const bucketLabel = buckets.length > 1 && bucket.bucket ? bucketName(id, bucket.bucket) + ' ' : '';
-const reset = bucket.resets_at?.[name]
-? hkt(bucket.resets_at[name], { month: 'numeric', day: 'numeric' }) + ' 重設'
-: '';
-exhausted.push(bucketLabel + WINDOW_LABELS[name] + '已用盡'
-+ (reset ? '（' + reset + '）' : ''));
-}
-}
-}
-if (!disabled && (isStale || exhausted.length)) {
-attention.push(label + '：' + [...exhausted, ...(isStale ? ['讀數已過期'] : [])].join('、'));
-}
-card.classList.toggle('is-stale', isStale);
+const head = el('span', 'home-usage-head');
+head.append(el('strong', '', label));
+if (older) head.append(el('small', 'freshness-older', '稍舊'));
+if (worst?.value >= 50) head.append(el('small', worst.value >= 80 ? 'level-high' : 'level-mid', worst.value >= 80 ? '高' : '留意'));
+head.append(el('span', 'card-chevron', '›'));
 card.append(head);
-const body = el('div', 'usage-card-body');
-if (buckets.length === 0) {
-body.append(el('p', 'usage-card-empty', disabled ? '已停用，未有讀數' : '未有收集讀數'));
-} else {
-for (const bucket of buckets) {
-if (buckets.length > 1) body.append(el('div', 'usage-bucket', bucketName(id, bucket.bucket)));
-if (Number.isInteger(bucket.manual_resets_remaining)) {
-body.append(el('div', 'usage-bucket', '手動 reset 餘額 · ' + bucket.manual_resets_remaining + ' 次'));
+for (const row of rows) {
+const reset = homeWindowReset(row, now);
+const line = el('span', 'home-window' + (reset ? ' window-reset' : ''));
+line.append(el('span', '', row.label), el('b', '', reset ? '已重設 · 待更新' : formatPct(row.value) + '%'),
+el('small', '', !reset && row.reset ? '↻' + homeAgeText(Date.parse(row.reset) - now) : ''));
+const bar = el('span', 'home-meter');
+const fill = el('span', reset ? 'level-empty' : row.value >= 80 ? 'level-high' : row.value >= 50 ? 'level-mid' : 'level-low');
+fill.style.width = reset ? '0%' : clamp(row.value) + '%';
+bar.append(fill);
+card.append(line, bar);
 }
-for (const name of ['five_hour', 'seven_day', 'monthly']) {
-if (bucket.windows[name] !== undefined) {
-body.append(meter(WINDOW_LABELS[name], bucket.windows[name], bucket.resets_at[name], bucket.reset_markers[name]));
-}
-}
-}
-}
-card.append(body);
-card.append(el('div', 'usage-card-time', provider?.observed_at
-? '最後讀數 · ' + hkt(provider.observed_at, { dateStyle: 'short', timeStyle: 'short' })
-: '未有讀數'));
+if (isActions) card.append(el('small', '', (actions.source === 'estimate' ? '估算' : '賬單數據') +
+' · 剩 ' + Math.max(0, Math.ceil((Date.parse(actions.resets_at) - now) / 86400000)) + ' 日'));
+card.addEventListener('click', () => {
+const lines = rows.map((r) => (r.detailLabel || r.label) + ' · ' + (homeWindowReset(r, now) ? '已重設 · 待更新' : formatPct(r.value) + '%') +
+(r.reset ? ' · 重設 ' + hkt(r.reset, { dateStyle: 'short', timeStyle: 'short' }) : '') +
+(Number.isFinite(r.marker?.pre_reset_peak_pct) ? ' · reset 前最高 ' + r.marker.pre_reset_peak_pct + '%' : '') +
+(Number.isInteger(r.manual) ? ' · 手動 reset 餘額 ' + r.manual : ''));
+lines.push('最後讀數 · ' + hkt(observed, { dateStyle: 'short', timeStyle: 'short' }));
+if (isActions) lines.push((actions.source === 'estimate' ? '估算' : '賬單數據') + ' · 已用 ' + actions.minutes + ' / 3,000 分鐘');
+show(card, label, lines);
+});
 root.append(card);
 }
-alert.hidden = attention.length === 0;
-alert.textContent = attention.length
-? attention.length + ' 個需要留意：' + attention.join('；') + '。'
-: '';
-};
+collapsed.hidden = missing + off === 0;
+collapsed.querySelector('summary').textContent = [missing ? missing + ' 個無最新讀數' : '', off ? off + ' 個已停用' : ''].filter(Boolean).join(' · ');
+attention.sort((a, b) => b.row.value - a.row.value);
+const lead = attention[0];
+const message = lead ? lead.label + ' ' + lead.row.label + ' ' + formatPct(lead.row.value) + '% ' +
+(lead.row.value >= 80 ? '高' : '留意') : normal ? normal + ' 個 AI 正常' : '等待窗口更新';
+summary.textContent = (lead ? (lead.row.value >= 80 ? '■ ' : '▲ ') : '● ') + message +
+(lead && normal ? ' · 其餘 ' + normal + ' 個正常' : '') +
+(missing ? ' · ' + missing + ' 個無最新讀數' : '');
+if (Number.isFinite(Date.parse(snapshot.generated_at))) {
+summary.append(el('span', 'summary-time', ' · ' + hkt(snapshot.generated_at,
+{ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })));
+}
+}
+const load = () => {
+summary.textContent = '讀取用量中…';
+root.replaceChildren(...Array.from({ length: 6 }, () => el('div', 'home-skeleton')));
 fetch('providers.json?cache=' + Date.now(), { cache: 'no-store' })
-.then((response) => response.ok ? response.json() : Promise.reject(new Error('unavailable')))
-.then(render)
-.catch(() => root.replaceChildren(el('p', 'usage-card-empty', '使用量資料暫時不可用。')));
-})();
+.then((r) => r.ok ? r.json() : Promise.reject())
+.then(render).catch(() => {
+const retry = el('button', '', '重試');
+retry.type = 'button';
+retry.addEventListener('click', load);
+root.replaceChildren(el('p', '', '讀不到用量資料'), retry);
+summary.textContent = '讀不到用量資料';
+});
+};
+const offline = document.getElementById('offline-note');
+const updateOnline = () => {
+offline.hidden = navigator.onLine;
+offline.textContent = !lastUpdated ? '目前離線，未有可用資料。'
+: '目前離線，顯示 ' + hkt(lastUpdated, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' 資料';
+};
+window.addEventListener('online', updateOnline);
+window.addEventListener('offline', updateOnline);
+updateOnline();
+load();
+})({ PROVIDERS, WINDOW_LABELS, bucketName, el, clamp, formatPct, hkt,
+disabled: ["claude-2","grok-bot"], actions: {"minutes":376,"used_pct":13,"source":"estimate","observed_at":"2026-12-21T15:04:09Z","resets_at":"2027-01-01T00:00:00Z"},
+homeUsageState: function homeUsageState(observed, rows, now) {
+const age = now - Date.parse(observed);
+const ttl = Math.min(...rows.map((r) => ({ five_hour: 6, seven_day: 24, monthly: 36 })[r.key] * 3600000));
+if (!rows.length || !Number.isFinite(age) || age < 0 || age > 2 * ttl
+|| (age > ttl && rows.every((r) => homeWindowReset(r, now)))) return 'expired';
+return age > ttl ? 'older' : 'current';
+}, homeWindowReset: function homeWindowReset(row, now) {
+return Boolean(row.reset && Number.isFinite(Date.parse(row.reset)) && Date.parse(row.reset) <= now);
+},
+homeAgeText: function homeAgeText(ms) {
+if (!Number.isFinite(ms)) return '';
+const mins = Math.max(0, Math.floor(ms / 60000));
+if (mins < 60) return mins + 'm';
+if (mins >= 1440) return Math.floor(mins / 1440) + '日';
+const hours = Math.round(mins / 6) / 10;
+return hours + 'h';
+}, homeWorst: function homeWorst(rows, now) {
+return rows.filter((r) => !homeWindowReset(r, now))
+.reduce((a, b) => !a || b.value > a.value ? b : a, null);
+} });
 </script>
-<script>
-(() => {
+<script>(function installHomeProjects() {
 const input = document.getElementById('project-search');
 const count = document.getElementById('project-results');
-const total = Number(input?.dataset.total || 0);
 const cards = [...document.querySelectorAll('[data-project-card]')];
 const chips = [...document.querySelectorAll('[data-filter]')];
-const gasNote = document.querySelector('[data-gas-note]');
-let filter = 'all';
-const update = () => {
+const recent = document.getElementById('recent-projects');
+const empty = document.getElementById('project-empty');
+const key = 'vo-recent-projects';
+let filter = 'all', ids = [];
+try {
+const saved = JSON.parse(localStorage.getItem(key) || '[]');
+if (Array.isArray(saved)) ids = saved.filter((id) => typeof id === 'string').slice(0, 3);
+} catch {}
+function renderRecent() {
+const links = ids.map((id) => cards.find((c) => c.dataset.projectId === id)).filter(Boolean).map((card) => {
+const a = document.createElement('a');
+const link = card.querySelector('a.project-card');
+if (link) {
+a.href = link.href;
+a.target = link.target;
+a.rel = link.rel;
+} else {
+a.href = '#' + encodeURIComponent(card.dataset.projectId);
+}
+a.textContent = card.querySelector('h3')?.textContent || '';
+a.dataset.initial = a.textContent.slice(0, 1);
+a.addEventListener('click', () => {
+input.value = '';
+filter = 'all';
+update();
+remember(card);
+});
+return a;
+});
+recent.replaceChildren();
+recent.hidden = links.length === 0;
+if (links.length) {
+const label = document.createElement('span');
+label.textContent = '最近使用';
+recent.append(label, ...links);
+}
+}
+function update() {
 const query = input.value.trim().toLocaleLowerCase('zh-HK');
 let matched = 0;
 for (const card of cards) {
@@ -1053,19 +1127,57 @@ const name = card.querySelector('h3')?.textContent || '';
 const visible = (filter === 'all' || card.dataset.category === filter)
 && (!query || name.toLocaleLowerCase('zh-HK').includes(query));
 card.hidden = !visible;
-if (visible) matched += 1;
+if (visible) matched++;
 }
 for (const chip of chips) chip.setAttribute('aria-pressed', String(chip.dataset.filter === filter));
-if (gasNote) gasNote.hidden = filter !== 'all' && filter !== 'gas';
-count.textContent = query || filter !== 'all' ? '找到 ' + matched + ' 個' : '顯示全部 ' + total + ' 個';
-};
-for (const chip of chips) {
-chip.addEventListener('click', () => { filter = chip.dataset.filter; update(); });
+recent.style.visibility = query || filter !== 'all' ? 'hidden' : 'visible';
+count.hidden = !query && filter === 'all';
+count.textContent = query || filter !== 'all' ? '找到 ' + matched + '／共 ' + cards.length : '';
+empty.hidden = matched !== 0;
+empty.querySelector('span').textContent = '沒有符合「' + (query || '分類') + '」的 project';
 }
+for (const chip of chips) chip.addEventListener('click', () => { filter = chip.dataset.filter; update(); });
 input.addEventListener('input', update);
+document.getElementById('clear-search').addEventListener('click', () => { input.value = ''; update(); input.focus(); });
+document.getElementById('clear-filter').addEventListener('click', () => { filter = 'all'; update(); });
+function remember(card) {
+ids = [card.dataset.projectId, ...ids.filter((id) => id !== card.dataset.projectId)].slice(0, 3);
+try { localStorage.setItem(key, JSON.stringify(ids)); } catch {}
+renderRecent();
+}
+for (const card of cards) {
+card.querySelector('a.project-card')?.addEventListener('click', () => remember(card));
+}
+const dialog = document.getElementById('project-intro-dialog');
+const title = document.getElementById('project-intro-dialog-title');
+const content = document.getElementById('project-intro-dialog-content');
+let dialogOpener = null;
+function showInfo(button, label, nodes) {
+if (dialog.open) return;
+dialogOpener = button;
+title.textContent = label;
+content.replaceChildren(...nodes);
+dialog.showModal();
+}
+document.getElementById('about-trigger').addEventListener('click', (event) => {
+showInfo(event.currentTarget, '關於此頁', [document.getElementById('about-content').content.cloneNode(true)]);
+});
+document.getElementById('usage-help').addEventListener('click', (event) => {
+const p = document.createElement('p');
+p.textContent = '低於 50% 為正常，50–79% 為留意，80% 或以上為高。';
+const rules = document.createElement('p');
+rules.textContent = '5 小時、7 日及月度讀數分別以 6、24、36 小時為時限。超時為稍舊；超過兩倍，或全部窗口已重設且超時，卡片移到摺疊行。已重設窗口等待新讀數。';
+const scope = document.createElement('p');
+scope.textContent = '公開用量只含百分比、時間及重設摘要。部分 GAS 專案需登入，權限以入口提示為準。';
+showInfo(event.currentTarget, '用量說明', [p, rules, scope]);
+});
+dialog.addEventListener('close', () => {
+if (dialogOpener?.isConnected) dialogOpener.focus();
+dialogOpener = null;
+});
+renderRecent();
 update();
-})();
-</script>
+})();</script>
 <script>
 (() => {
 const dialog = document.getElementById('project-intro-dialog');
