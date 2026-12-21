@@ -534,7 +534,7 @@ footer span { font-family:var(--mono);}
 </section>
 </div>
 </main>
-<footer>Build-time sanitized deployment · <span>2026-12-21T03:00:00.000Z</span></footer>
+<footer>Build-time sanitized deployment · <span>2026-12-21T04:00:00.000Z</span></footer>
 
 <script>
 'use strict';
@@ -647,7 +647,7 @@ if (annotations.length) row.append(el('span', 'usage-window-meta', annotations.j
 return row;
 };
 const QuotaView = window.VirtualOfficeQuotaView;
-const DISABLED_PROVIDER_IDS = ["claude-2"];
+const DISABLED = ["claude-2","grok-bot"];
 const PROVIDER_TTL_MS = {"chatgpt":12600000,"claude":12600000,"claude-2":7200000,"claude-pc":7200000,"minimax":12600000,"gemini":86400000,"copilot":86400000,"antigravity":691200000,"grok-bot":691200000};
 const root = document.getElementById('usage-cards');
 const alert = document.getElementById('usage-alert');
@@ -657,7 +657,7 @@ root.replaceChildren();
 const attention = [];
 for (const { id, label } of PROVIDERS) {
 const provider = byId.get(id);
-const disabled = DISABLED_PROVIDER_IDS.includes(id);
+const disabled = DISABLED.includes(id);
 const card = el('article', 'usage-card');
 card.dataset.provider = id;
 const head = el('div', 'usage-card-head');
