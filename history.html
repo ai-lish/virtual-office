@@ -124,7 +124,7 @@
 .hist-open { fill:var(--card); stroke:var(--accent); stroke-width:1.5; }
 .hist-ring { fill:none; stroke:var(--text); stroke-width:3; pointer-events:none; }
 .hist-bar { fill:var(--dim); }
-.hist-hit { fill:var(--meter-high); stroke:var(--text); stroke-width:1; }
+.hist-hit { fill:var(--meter-high); stroke:none; }
 .hist-base { stroke:var(--dim); stroke-width:1; }
 .hist-peak { min-height:44px; font-size:.75rem; margin:2px 0; }
 .hist-detail summary,.history-main > details > summary { min-height:44px; display:list-item; align-content:center; cursor:pointer; }
@@ -236,9 +236,7 @@
       const x=position(p),y=104-p.value*.94;coords.push({x,y,p});
       const prev=previous.get(p.bucket), series=p.bucket==='gemini-models'?' hist-gemini':'';
       if(isFive) {
-        const w=Math.max(.5,Math.min(12,(width-16)/rows.length-.5));
-        graph.append(svg('rect',{x:x-w/2,y,width:w,height:Math.max(0,104-y),class:p.value===100?'hist-hit':'hist-bar'}));
-        graph.append(svg('line',{x1:x-w/2,x2:x+w/2,y1:104,y2:104,class:'hist-base'}));
+        // Draw bars after collecting coordinates, with the 100% bars last.
       } else {
         if(prev && !p.reset && p.bucket===prev.p.bucket &&
           Date.parse(p.date)-Date.parse(prev.p.date)===DAY &&
@@ -246,6 +244,11 @@
           graph.append(svg('line',{x1:prev.x,y1:prev.y,x2:x,y2:y,class:'hist-line'+series}));
         graph.append(svg('circle',{cx:x,cy:y,r:2.5,class:'hist-dot'+series}));previous.set(p.bucket,{x,y,p});
       }
+    }
+    if(isFive) for(const bar of calc.bars(coords,width)) {
+      graph.append(svg('rect',{x:bar.left,y:bar.y,width:bar.width,height:Math.max(0,104-bar.y),
+        class:bar.hit?'hist-hit':'hist-bar'}));
+      graph.append(svg('line',{x1:bar.left,x2:bar.left+bar.width,y1:104,y2:104,class:'hist-base'}));
     }
     const ring=svg('circle',{r:4,class:'hist-ring',visibility:'hidden'});graph.append(ring);
     let current=-1;
@@ -339,7 +342,7 @@
         const buckets=[...new Set(primaryRows.map(p=>p.bucket))];
         if(e.window!=='five_hour') {
           const daily=buckets.flatMap(bucket=>calc.daily(primaryRows.filter(p=>p.bucket===bucket))).sort((a,b)=>a.time-b.time);
-          plot(card,daily,'每日最高（已採樣）',false);
+          plot(card,daily,calc.chartTitle(e.window),false);
           if(buckets.length>1)card.append(el('p','hist-muted','實線：第三方 · 虛線：Gemini'));
         }
         const fiveRows=calc.points(e.rows,'five_hour');
@@ -347,7 +350,7 @@
           const w=calc.windows(fiveRows), reliable=w.length>0&&fiveRows.every(p=>p.reset);
           const useWindows=days!==0&&days<=30&&reliable;
           const bars=useWindows?w:calc.daily(fiveRows);
-          plot(card,bars,useWindows?'每 5 小時最高（已採樣）':'每日最高（已採樣）',true);
+          plot(card,bars,calc.chartTitle('five_hour',useWindows),true);
           card.append(el('p','hist-muted','底線＝有讀數'));
         }
         const detail=el('details','hist-detail');detail.append(el('summary','','卡片明細'));
@@ -511,6 +514,21 @@
       accumulating:daysList.length<7};
   }
   const hitCount = d => d.hits.length || (d.peak?.value===100 ? 1 : 0);
+  function chartTitle(window, perWindow=false) {
+    if(window==='five_hour') return '5 小時用量 · '+(perWindow?'每輪':'每日')+'最高（已採樣）';
+    if(window==='seven_day') return '7 日用量 · 每日最高（已採樣）';
+    return '每日最高（已採樣）';
+  }
+  function bars(coords, width) {
+    const normalWidth=Math.max(.5,Math.min(12,(width-16)/coords.length-.5));
+    const ordinary=[], hits=[];
+    for(const {x,y,p} of coords) {
+      const hit=p.value===100, w=hit?Math.max(4,normalWidth):normalWidth;
+      const bar={left:Math.max(0,Math.min(width-w,x-w/2)),width:w,y,hit,x};
+      (hit?hits:ordinary).push(bar);
+    }
+    return ordinary.concat(hits);
+  }
   function compare(a,b) {
     return Number(a.delay.delayed)-Number(b.delay.delayed) ||
       (a.delay.delayed && b.delay.delayed ? a.name.localeCompare(b.name,'zh-HK') :
@@ -525,9 +543,9 @@
     }
     return cells;
   }
-  return {day,midnight,median,range,points,daily,windows,delay,stats,hitCount,compare,heat};
+  return {day,midnight,median,range,points,daily,windows,delay,stats,hitCount,chartTitle,bars,compare,heat};
 })(),
-["claude-2","grok-bot"], {"used_pct":14,"observed_at":"2026-12-22T12:11:01Z"},
+["claude-2","grok-bot"], {"used_pct":14,"observed_at":"2026-12-22T14:16:10Z"},
 [{"provider":"claude","bucket":"account","effective_at":"2026-10-11T10:54:05Z"}]);
 </script><script>
     (() => {
