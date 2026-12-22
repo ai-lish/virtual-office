@@ -1,11 +1,8 @@
 <!doctype html>
-<html lang="zh-HK">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>AI 使用歷史</title>
-  <script>
+<html lang="zh-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>AI 使用歷史</title>
+<script>
     (() => {
       let mode = 'auto';
       try {
@@ -14,9 +11,7 @@
       } catch {}
       document.documentElement.dataset.mode = mode;
     })();
-  </script>
-  <style>
-
+  </script><style>
     :root {
       color-scheme:dark;
       --bg:#0e1116; --bar:#0e1116; --card:#161b22; --surface-2:#1c222b;
@@ -90,921 +85,451 @@
     :root[data-mode="light"] .ti-auto, :root[data-mode="dark"] .ti-auto { display:none; }
     :root[data-mode="light"] .ti-light, :root[data-mode="dark"] .ti-dark { display:block; }
 
-    header { position:sticky; top:0; z-index:3; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px clamp(16px,4vw,44px); background:var(--bar); border-bottom:1px solid var(--line-2); }
-    header h1 { margin:0; font-size:1.05rem; }
-    .header-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-    header a { display:inline-flex; align-items:center; min-height:44px; color:var(--blue); font-size:.8rem; text-decoration:none; }
-    .theme-toggle { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px; padding:0 12px; border:1px solid var(--edge-control); border-radius:999px; background:transparent; color:var(--text); font:inherit; font-size:.74rem; cursor:pointer; }
-    main { width:min(1080px,calc(100% - 32px)); margin:0 auto; padding:26px 0 58px; }
-    section { margin-top:28px; }
-    .section-title { display:flex; align-items:center; gap:10px; margin-bottom:12px; color:var(--dim); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; }
-    .section-title::after { content:""; height:1px; flex:1; background:var(--line); }
-    .note { margin:0 0 12px; color:var(--dim); font-size:.8rem; line-height:1.65; }
-    .panel { padding:18px; border:1px solid var(--line); border-radius:14px; background:var(--surface-panel); }
-    .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; position:sticky; top:54px; z-index:2; padding:10px 0; background:var(--surface-filter); }
-    .filters span { color:var(--dim); font-size:.76rem; margin-right:4px; }
-    .filters button, .filters select { padding:6px 12px; border:1px solid var(--edge-control); border-radius:999px; background:transparent; color:var(--text); font:inherit; font-size:.78rem; cursor:pointer; }
-    .filters button[aria-pressed="true"] { background:var(--filter-selected); border-color:var(--blue); font-weight:650; }
-    .filters select option { background:var(--card); }
-    table { width:100%; border-collapse:collapse; font-size:.82rem; }
-    th, td { padding:9px 10px; text-align:left; border-bottom:1px solid var(--line); }
-    th { color:var(--dim); font-size:.7rem; font-weight:600; letter-spacing:.04em; }
-    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-    .key { display:inline-block; width:14px; height:3px; margin-right:8px; vertical-align:middle; border-radius:2px; background:var(--provider); }
-    .table-wrap { overflow-x:auto; }
-    .table-wrap table { min-width:860px; }
-    .multiples { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
-    .multiple { padding:14px; border:1px solid var(--line); border-radius:12px; background:var(--surface-muted); }
-    .multiple h3 { display:flex; justify-content:space-between; margin:0 0 10px; font-size:.86rem; }
-    .multiple h3 small { color:var(--dim); font-weight:400; font-size:.7rem; }
-    .bars { position:relative; display:flex; align-items:flex-end; gap:2px; height:120px; border-bottom:1px solid var(--chart-baseline); background:linear-gradient(to top, transparent calc(80% - 1px), var(--chart-guide) calc(80% - 1px), var(--chart-guide) 80%, transparent 80%); }
-    .bar-hit { flex:1 1 0; min-width:3px; height:100%; display:flex; align-items:flex-end; cursor:default; outline:none; }
-    .bar { width:100%; border-radius:4px 4px 0 0; background:var(--provider); }
-    .bar-hit:hover .bar, .bar-hit:focus .bar { filter:brightness(1.35); }
-    .axis { display:flex; justify-content:space-between; margin-top:4px; color:var(--dim); font-size:.66rem; }
-    .empty { margin:0; padding:26px 0; color:var(--dim); font-size:.8rem; text-align:center; }
-    .heat { display:grid; grid-template-columns:120px repeat(24,minmax(16px,1fr)); gap:2px; min-width:620px; font-size:.68rem; }
-    .heat-label { color:var(--text); display:flex; align-items:center; }
-    .heat-hour { color:var(--dim); text-align:center; }
-    .heat-cell { height:26px; border-radius:3px; background:var(--heat-empty); outline:none; }
-    .heat-cell:hover, .heat-cell:focus { box-shadow:0 0 0 2px var(--high-ring) inset; }
-    .heat-legend { display:flex; align-items:center; gap:6px; margin-top:10px; color:var(--dim); font-size:.68rem; }
-    .heat-legend i { width:22px; height:10px; border-radius:2px; display:inline-block; }
-    .tooltip { position:fixed; z-index:10; pointer-events:none; padding:8px 10px; border:1px solid var(--tooltip-edge); border-radius:8px; background:var(--surface-tooltip); font-size:.76rem; line-height:1.5; box-shadow:0 8px 24px var(--shadow); }
-    .tooltip strong { display:block; font-size:.95rem; }
-    .tooltip span { color:var(--dim); }
-    .week-nav { display:flex; align-items:center; gap:8px; margin-bottom:10px; color:var(--dim); font-size:.78rem; }
-    .week-nav button { padding:4px 10px; border:1px solid var(--edge-control); border-radius:999px; background:transparent; color:var(--text); cursor:pointer; }
-    .weekly-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; margin-bottom:20px; }
-    .weekly-chart-card { min-width:0; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface-muted); }
-    .weekly-chart-card h3 { margin:0 0 4px; font-size:.86rem; }
-    .weekly-chart-card p { margin:0 0 4px; color:var(--dim); font-size:.68rem; }
-    .weekly-chart-card svg { display:block; width:100%; height:auto; overflow:visible; }
-    .window-table-wrap { overflow-x:auto; }
-    .window-table-wrap table { min-width:760px; }
-    .window-method { display:block; color:var(--dim); font-size:.68rem; line-height:1.4; }
-    .window-reset { display:block; color:var(--amber); font-size:.68rem; line-height:1.4; }
-    .account-boundary-row td { padding:12px 10px; color:var(--amber); font-weight:700; background:var(--amber-wash); border-top:2px dashed var(--amber); border-bottom:2px dashed var(--amber); }
-    .delta-up { color:var(--delta-up); } .delta-down { color:var(--delta-down); }
-    .record-note { display:block; margin-top:3px; color:var(--dim); font-size:.66rem; font-weight:400; line-height:1.45; text-align:left; }
-    .pager { display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-top:10px; color:var(--dim); font-size:.76rem; }
-    .pager button { padding:4px 10px; border:1px solid var(--edge-control); border-radius:999px; background:transparent; color:var(--text); cursor:pointer; }
-    footer { padding:20px 16px 34px; color:var(--ink-footer); text-align:center; font-size:.72rem; }
-    [data-provider="chatgpt"] { --provider:var(--p-chatgpt); }
-    [data-provider="claude"] { --provider:var(--p-claude); }
-    [data-provider="claude-2"] { --provider:var(--p-claude); }
-    [data-provider="claude-pc"] { --provider:var(--p-claude); }
-    [data-provider="gemini"] { --provider:var(--p-gemini); }
-    [data-provider="minimax"] { --provider:var(--p-minimax); }
-    [data-provider="copilot"] { --provider:var(--p-copilot); }
-    [data-provider="antigravity"] { --provider:var(--p-antigravity); }
-    [data-provider="grok-bot"] { --provider:var(--p-grok-bot); }
-    @media(max-width:760px) { header { flex-direction:column; align-items:flex-start; } .filters { top:84px; } }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>📈 AI 使用歷史</h1>
-    <div class="header-actions"><a href="index.html">← 返回虛擬辦公室</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="日夜模式：目前自動，下一步日間"><svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" style="fill:currentColor"/></svg><svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="theme-label">自動</span></button></div>
-  </header>
-  <main>
-    <p class="note">每次不同觀測都會保留；5 小時、7 日及月度窗口各自記錄。reset 點會標示 reset 前週期的最高使用率及其最後觀測時間。帳號分界會標示為「轉用另一帳號」；分界前後分開統計及繪線。時間以香港時間顯示。2026-08-10 或之前嘅 898 筆紀錄來自舊系統，格式只在讀取時轉換，來源歷史不改寫。</p>
-    <div class="filters" role="group" aria-label="時間範圍">
-      <span>範圍（以最新紀錄計）</span>
-      <button type="button" data-range="7">7 日</button>
-      <button type="button" data-range="30">30 日</button>
-      <button type="button" data-range="90">90 日</button>
-      <button type="button" data-range="0">全部</button>
-    </div>
+.history-header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 16px; background:var(--bar); border-bottom:1px solid var(--line-2); }
+.history-brand,.history-actions { display:flex; align-items:center; gap:8px; }
+.history-brand b { display:grid; place-items:center; width:34px; height:34px; background:var(--surface-2); border-radius:8px; }
+.history-brand h1 { font-size:1rem; margin:0; white-space:nowrap; }
+.history-actions a { color:var(--accent); text-decoration:none; white-space:nowrap; min-height:44px; display:inline-flex; align-items:center; }
+.history-actions button,.hist-range button,.hist-peak { min-height:44px; border:1px solid var(--edge-control); border-radius:999px; padding:0 12px; color:var(--text); background:var(--card); font:inherit; cursor:pointer; }
+.history-actions .ti { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; }
+.history-main { width:min(1200px,100%); padding:12px 16px 32px; margin:auto; display:grid; gap:8px; }
+.history-main > * { min-width:0; }
+.hist-range { display:flex; gap:6px; overflow-x:auto; }
+.hist-range button { flex:0 0 auto; }
+.hist-range button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+.history-main :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.hist-conclusion-button { width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; border:1px solid var(--line-2); border-left:4px solid var(--meter-high); border-radius:8px; background:var(--card); color:var(--text); font:inherit; font-weight:650; padding:6px 10px; cursor:pointer; }
+.hist-muted,.hist-chart-label,.hist-metrics,.hist-axis,.hist-note { font-variant-numeric:tabular-nums; }
+.hist-muted,.hist-chart-label,.hist-note { color:var(--dim); font-size:.78rem; margin:2px 0; }
+.hist-note { overflow-wrap:anywhere; }
+.hist-group h2 { font-size:.9rem; color:var(--dim); margin:8px 0 4px; }
+.hist-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+.hist-card { min-width:0; padding:10px; border:1px solid var(--line-2); border-radius:10px; background:var(--card); }
+.hist-card-head { display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
+.hist-card h3,.hist-pending h3 { font-size:1rem; margin:0; scroll-margin-top:72px; }
+.hist-badge { font-size:.75rem; border-radius:999px; padding:1px 8px; border:1px solid var(--line-2); }
+.hist-high { background:var(--amber-wash); color:var(--amber); font-weight:700; }
+.hist-hit-badge { background:var(--meter-high); color:var(--on-accent); border:2px solid var(--text); font-weight:700; }
+.hist-neutral { background:var(--surface-2); }
+.hist-metrics { margin:4px 0; font-weight:600; font-size:.86rem; }
+.hist-read { height:1.6em; overflow:hidden; color:var(--dim); font-size:.75rem; font-variant-numeric:tabular-nums; }
+.hist-scroll { overflow-x:auto; max-width:100%; background:linear-gradient(to right,var(--surface-2),transparent 16px); }
+.hist-scroll svg { display:block; height:120px; }
+.hist-guide { stroke:var(--dim); stroke-dasharray:4 4; stroke-width:.7; opacity:.7; }
+.hist-axis { fill:var(--dim); font-size:9px; }
+.hist-line { stroke:var(--accent); stroke-width:1.7; }
+.hist-dot { fill:var(--accent); }
+.hist-line.hist-gemini { stroke:var(--dim); stroke-dasharray:4 3; }
+.hist-dot.hist-gemini { fill:var(--dim); }
+.hist-open { fill:var(--card); stroke:var(--accent); stroke-width:1.5; }
+.hist-ring { fill:none; stroke:var(--text); stroke-width:3; pointer-events:none; }
+.hist-bar { fill:var(--dim); }
+.hist-hit { fill:var(--meter-high); stroke:var(--text); stroke-width:1; }
+.hist-base { stroke:var(--dim); stroke-width:1; }
+.hist-peak { min-height:44px; font-size:.75rem; margin:2px 0; }
+.hist-detail summary,.history-main > details > summary { min-height:44px; display:list-item; align-content:center; cursor:pointer; }
+.hist-heat { overflow-x:auto; }
+.hist-heat-row { display:grid; grid-template-columns:minmax(95px,1.7fr) repeat(8,minmax(25px,1fr)); gap:2px; align-items:center; margin:3px 0; font-size:.7rem; font-variant-numeric:tabular-nums; }
+.hist-heat-cell { text-align:center; border-radius:3px; background:var(--heat-empty); padding:3px 0; }
+.hist-pending { padding:4px; }
+@media(min-width:640px) {
+  .history-header { position:sticky; top:0; z-index:3; }
+  .hist-grid { grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr)); }
+}
 
-    <section aria-labelledby="summary-title">
-      <div class="section-title" id="summary-title">訂閱分析摘要</div>
-      <div class="panel table-wrap"><table id="summary"><caption class="note" style="text-align:left">「高用量」＝該時段用到 80% 或以上。經常高用量代表配額偏緊；長期偏低代表可以考慮降級或減少訂閱。Grok Bot 每筆每週用量讀數當作一個時段，按觀測時間統計。</caption></table></div>
-    </section>
+@media(max-width:480px) { .hist-heat-row { grid-template-columns:minmax(72px,1.5fr) repeat(8,minmax(23px,1fr)); font-size:.65rem; } }
+@media(prefers-reduced-motion:reduce) { .history-main * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+.hist-table { overflow-x:auto; }
+.hist-table table { width:100%; border-collapse:collapse; font-size:.8rem; }
+.hist-table td,.hist-table th { padding:6px; text-align:left; border-bottom:1px solid var(--line); }
+@media(max-width:240px) {
+  .hist-heat-row { grid-template-columns:minmax(65px,1fr) repeat(4,minmax(23px,1fr)); }
+  .hist-heat-row > :first-child { grid-row:span 2; }
+}
 
-    <section aria-labelledby="daily-title">
-      <div class="section-title" id="daily-title">每日最高使用率</div>
-      <p class="note">每條柱＝當日（香港時間）該 AI 最高嘅使用百分比；虛線＝80%。滑鼠或 Tab 移到柱上可睇數值。</p>
-      <div class="multiples" id="multiples"></div>
-    </section>
+.hist-heat-large .hist-heat-row { grid-template-columns:minmax(65px,1fr) repeat(4,minmax(23px,1fr)); font-size:.65rem; }
+.hist-heat-large .hist-heat-row > :first-child { grid-row:span 2; }
 
-    <section aria-labelledby="heat-title">
-      <div class="section-title" id="heat-title">一日之中幾時用得多</div>
-      <p class="note">按收集時間（香港時間，每小時一格）計嘅平均使用百分比；顏色按下面圖例由低至高，空格代表冇紀錄。</p>
-      <div class="panel table-wrap"><div class="heat" id="heat"></div><div class="heat-legend" id="heat-legend"></div></div>
-    </section>
+.history-main { --heat-ink-dark:#0e1116; --heat-ink-light:#fff; }
+.history-header { flex-wrap:wrap; }
+.history-actions { flex-wrap:wrap; }
+.history-actions .theme-toggle { white-space:nowrap; }
+.hist-heat-row > :first-child { overflow-wrap:anywhere; min-width:0; }
+@media(max-width:480px) {
+  .hist-range { flex-wrap:wrap; overflow:visible; }
+}
 
-    <section aria-labelledby="week-title">
-      <div class="section-title" id="week-title">每週比較</div>
-      <div class="panel table-wrap">
-        <p class="note">每幅圖以香港時間星期一 00:00 至星期日 24:00 為 X 軸；每點優先代表 5 小時窗口完結前 5 分鐘的讀數，缺少時採該窗口最後讀數，放在窗口開始時間。本週只畫至目前時間。空白表示該時段沒有 5 小時讀數。</p>
-        <div class="weekly-charts" id="weekly-charts"></div>
-        <div class="week-nav"><button type="button" id="week-prev" aria-label="上一週">‹</button><span id="week-label"></span><button type="button" id="week-next" aria-label="下一週">›</button></div>
-        <table id="week"></table>
-      </div>
-    </section>
-
-    <section aria-labelledby="records-title">
-      <div class="section-title" id="records-title">窗口讀數</div>
-      <p class="note">5 小時窗口優先列完結前 5 分鐘讀數；沒有該筆時改列窗口最後讀數，並標示採用方式。按來源的 five_hour 重設時間分組；缺少重設時間時，按 reset 標記或相隔 5 小時的觀測切分，該窗口邊界屬估算。帳號分界另作一列，不會合併分界前後的窗口。Grok Bot 每週用量按每次觀測逐筆列出，並顯示重設時間。</p>
-      <div class="filters" style="position:static" role="group" aria-label="紀錄篩選">
-        <span>月份</span><select id="month"></select>
-        <span>AI</span><select id="provider-filter"></select>
-      </div>
-      <div class="panel window-table-wrap"><table id="records"></table><div class="pager" id="pager"></div></div>
-    </section>
-
-    <section aria-labelledby="antigravity-records-title">
-      <div class="section-title" id="antigravity-records-title">Antigravity 每週用量記錄</div>
-      <p class="note">Gemini 模型與 Claude／GPT 模型分開列出；只顯示每週已用百分比、觀測時間及重設時間。</p>
-      <div class="panel table-wrap"><table id="antigravity-records"></table></div>
-    </section>
-  </main>
-  <footer>Build 2026-12-22T10:00:00.000Z · 只含百分比、窗口重設時間、reset 標記、reset 前峰值及手動 reset 餘額</footer>
-  <div class="tooltip" id="tooltip" hidden></div>
-  <script>
-    'use strict';
-
-(function installQuotaView(root, factory) {
-  const api = factory();
-  if (typeof module === 'object' && module.exports) module.exports = api;
-  root.VirtualOfficeQuotaView = api;
-}(typeof globalThis !== 'undefined' ? globalThis : this, function createQuotaView() {
-  const HKT_OFFSET_MS = 8 * 60 * 60 * 1000;
-  const MINUTE_MS = 60 * 1000;
-  const FIVE_HOUR_WINDOW_MS = 5 * 60 * MINUTE_MS;
-  const WINDOW_END_READ_LEAD_MS = 5 * MINUTE_MS;
-  const DAY_MS = 24 * 60 * MINUTE_MS;
-  const WEEK_MS = 7 * DAY_MS;
-  // Week charts use Monday 00:00 Hong Kong time as their alignment point.
-  const WEEK_START_DAY_HKT = 1;
-  const LAST_WEEK_COLOUR = 'var(--week-last)';
-  const THIS_WEEK_COLOUR = 'var(--week-current)';
-
-  function toEpoch(value) {
-    if (value instanceof Date) return value.getTime();
-    if (typeof value === 'number') return value;
-    if (typeof value === 'string') return Date.parse(value);
-    return NaN;
+.hist-heat-head { color:var(--dim); text-align:center; }
+.hist-heat-row > :first-child { overflow-wrap:normal; }
+.hist-heat-name { display:flex; flex-direction:column; }
+.hist-heat-large .hist-heat-row > :first-child { grid-column:1 / -1; grid-row:auto; }
+.hist-heat-head > span { white-space:nowrap; font-size:.59rem; }
+</style></head><body>
+<header class="history-header"><div class="history-brand"><b aria-hidden="true">VO</b><h1>使用歷史</h1></div>
+<div class="history-actions"><a href="index.html">← 返回首頁</a><button type="button" class="theme-toggle" id="theme-toggle" aria-label="日夜模式：目前自動，下一步日間"><svg class="ti ti-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" style="fill:currentColor"/></svg><svg class="ti ti-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg><svg class="ti ti-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="theme-label">自動</span></button></div></header>
+<main class="history-main">
+<div class="hist-range" role="group" aria-label="統計期間">
+<button type="button" data-range="7">7日</button><button type="button" data-range="30">30日</button>
+<button type="button" data-range="90">90日</button><button type="button" data-range="0">全部</button></div>
+<p class="hist-note" id="hist-dates"></p><p class="hist-note">約每 3 小時採樣，可能漏記短峰</p>
+<div id="history-conclusion" role="status">讀取使用歷史中…</div>
+<p class="hist-note">排序：撞頂次數 → 達高位日數 → 最高值</p>
+<p class="hist-note">達高位 80–99% · 撞頂 100% · 數字為所選期間已採樣最高值</p>
+<div id="history-content"></div><div id="hist-accum"></div>
+<section><h2>時段熱圖</h2><p class="hist-note">— 無記錄 · 每格＝該時段最高值</p>
+<div id="hist-heat" class="hist-heat"></div></section>
+<details class="hist-detail"><summary>明細</summary><div id="hist-records"></div></details>
+<details class="hist-detail"><summary>方法區</summary>
+<p>有資料日：香港日期內至少一筆有效讀數；無資料日不當 0%。達高位日：當日任一已採樣讀數 ≥80%。</p>
+<p>撞頂：同服務、額度組及 5 小時重設時間的週期內，任一讀數達 100% 計一次；缺重設時間不計。只有其他窗口達 100% 時寫「曾達 100%」，排序及結論按至少一次計。採樣可能漏記短峰。</p>
+<p>觀測日中位以每日最高值計算。少於 7 個有資料日只列峰值。期間統計只計所選日期。</p>
+<p>同服務相隔不超過 10 分鐘的讀數視為同次收集。更新延遲門檻為最近 5 次收集間隔中位數的兩倍，最低 6 小時；少於 3 次間隔暫用 6 小時。少於 4 個三小時時段有採樣時標示部分觀測。</p></details>
+<details class="hist-detail"><summary id="hist-inactive">已停用／無近期資料</summary><p id="hist-inactive-list"></p></details>
+</main>
+<script>
+(function installHistoryDashboard(calc, disabled, actions, boundaries = []) {
+  const DAY=86400000;
+  const names={chatgpt:'ChatGPT',claude:'Claude','claude-2':'Claude（帳號 2）','claude-pc':'Claude（PC 帳號）',
+    gemini:'Gemini',minimax:'MiniMax',copilot:'GitHub Copilot',antigravity:'Antigravity','grok-bot':'Grok Bot','github-actions':'GitHub Actions'};
+  const el=(tag,cls='',text)=>{const n=document.createElement(tag); if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const svg=(tag,attrs)=>{const n=document.createElementNS(['http:','','www.w3.org','2000','svg'].join('/'),tag);
+    for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));return n;};
+  const date=(t,year=false)=>{const s=calc.day(t).replaceAll('-','/');return year?s:s.slice(5);};
+  const stamp=t=>date(t)+' '+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(t));
+  const pct=v=>Math.round(v)+'%';
+  const root=document.getElementById('history-content'), conclusion=document.getElementById('history-conclusion');
+  const buttons=[...document.querySelectorAll('[data-range]')];
+  let all=[], days=30, selected=null;
+  const allowed=[7,30,90,0];
+  function getDays() {
+    const query=new URL(location.href).searchParams.get('range');
+    let saved=null;try{saved=localStorage.getItem('vo-history-range');}catch{}
+    const n=Number(query??saved??30);return allowed.includes(n)?n:30;
   }
-
-  function formatHkt(value) {
-    const epoch = toEpoch(value);
-    if (!Number.isFinite(epoch)) return '時間未知';
-    return new Date(epoch).toLocaleString('zh-HK', {
-      timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  function saveDays(n) {
+    const url=new URL(location.href);url.searchParams.set('range',String(n));history.replaceState(null,'',url);
+    try{localStorage.setItem('vo-history-range',String(n));}catch{}
+  }
+  function jump(card) {
+    if(!card)return;
+    const parent=card.closest('details');if(parent)parent.open=true;
+    if(card.tagName==='DETAILS')card.open=true;
+    const target=card.querySelector('h3')||card;
+    target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+  }
+  function plot(card, rows, title, isFive, granularity) {
+    const label=el('p','hist-chart-label',title);card.append(label);
+    if(rows.length)card.append(el('p','hist-chart-label','最高 '+pct(Math.max(...rows.map(p=>p.value)))));
+    if(!rows.length){card.append(el('p','hist-muted','此段無可選點'));return;}
+    const read=el('div','hist-read','點圖查看採樣');read.setAttribute('aria-live','polite');
+    const scroll=el('div','hist-scroll'), width=rows.at(-1).time-rows[0].time>90*DAY?Math.max(320,rows.length*12):320;
+    const graph=svg('svg',{viewBox:'0 0 '+width+' 120',role:'img','aria-label':title+'，最高 '+pct(Math.max(...rows.map(p=>p.value)))});
+    graph.style.width=width>320?width+'px':'100%';graph.style.minWidth='100%';
+    for(const v of [50,80]) {
+      const y=104-v*.94;graph.append(svg('line',{x1:0,x2:width,y1:y,y2:y,class:'hist-guide'}));
+      const t=svg('text',{x:2,y:y-2,class:'hist-axis'});t.textContent=v+'%';graph.append(t);
+    }
+    const coords=[], first=rows[0].time, last=rows.at(-1).time;
+    const position=(p)=>8+(p.time-first)/Math.max(1,last-first)*(width-16);
+    const previous=new Map();
+    for(const [i,p] of rows.entries()) {
+      const x=position(p),y=104-p.value*.94;coords.push({x,y,p});
+      const prev=previous.get(p.bucket), series=p.bucket==='gemini-models'?' hist-gemini':'';
+      if(isFive) {
+        const w=Math.max(.5,Math.min(12,(width-16)/rows.length-.5));
+        graph.append(svg('rect',{x:x-w/2,y,width:w,height:Math.max(0,104-y),class:p.value===100?'hist-hit':'hist-bar'}));
+        graph.append(svg('line',{x1:x-w/2,x2:x+w/2,y1:104,y2:104,class:'hist-base'}));
+      } else {
+        if(prev && !p.reset && p.bucket===prev.p.bucket &&
+          Date.parse(p.date)-Date.parse(prev.p.date)===DAY &&
+          [...p.resets].join() === [...prev.p.resets].join())
+          graph.append(svg('line',{x1:prev.x,y1:prev.y,x2:x,y2:y,class:'hist-line'+series}));
+        graph.append(svg('circle',{cx:x,cy:y,r:2.5,class:'hist-dot'+series}));previous.set(p.bucket,{x,y,p});
+      }
+    }
+    const ring=svg('circle',{r:4,class:'hist-ring',visibility:'hidden'});graph.append(ring);
+    let current=-1;
+    const select=(i)=>{
+      if(i<0||i>=coords.length)return;
+      if(selected && selected!==clear)selected();
+      current=i;const {x,y,p}=coords[i];ring.setAttribute('cx',x);ring.setAttribute('cy',y);ring.setAttribute('visibility','visible');
+      read.textContent=stamp(p.peakTime??p.time)+' 採樣 · '+pct(p.value)+(p.complete===false?' · 部分觀測':'');
+      selected=clear;
+    };
+    function clear(){ring.setAttribute('visibility','hidden');read.textContent='點圖查看採樣';current=-1;}
+    graph.addEventListener('click',e=>{
+      const rect=graph.getBoundingClientRect(), x=(e.clientX-rect.left)/rect.width*width;
+      select(coords.reduce((best,c,i)=>Math.abs(c.x-x)<Math.abs(coords[best].x-x)?i:best,0));
     });
+    scroll.append(graph);card.append(read);
+    const peak=el('button','hist-peak','最高點');peak.type='button';
+    peak.addEventListener('click',()=>{
+      const max=Math.max(...rows.map(p=>p.value));
+      const i=rows.map((p,i)=>({p,i})).filter(x=>x.p.value===max)
+        .sort((a,b)=>(a.p.peakTime??a.p.time)-(b.p.peakTime??b.p.time))[0].i;
+      select(i);scroll.scrollLeft=Math.max(0,coords[i].x/width*graph.scrollWidth-scroll.clientWidth/2);
+    });
+    card.append(peak,scroll);
+    requestAnimationFrame(()=>{scroll.scrollLeft=scroll.scrollWidth;});
   }
-
-  function formatAgeLabel(observedAt, now = Date.now(), staleOverride = null, freshnessMs = null) {
-    const observed = toEpoch(observedAt);
-    const current = toEpoch(now);
-    if (!Number.isFinite(observed) || !Number.isFinite(current)) return '觀測時間未知';
-    const ageMs = current - observed;
-    if (ageMs < 0) return '觀測時間在未來';
-    const stale = typeof staleOverride === 'boolean'
-      ? staleOverride
-      : Number.isFinite(freshnessMs) && ageMs > freshnessMs;
-    const totalMinutes = Math.floor(ageMs / MINUTE_MS);
-    const hours = Math.floor(totalMinutes / 60);
-    const minutes = totalMinutes % 60;
-    const elapsed = hours > 0
-      ? `${hours} 小時${minutes ? ` ${minutes} 分鐘` : ''}前`
-      : totalMinutes > 0 ? `${totalMinutes} 分鐘前` : '不足 1 分鐘前';
-    return stale ? `已過期 · ${elapsed}` : `最近更新 · ${elapsed}`;
-  }
-
-  function weekStartHkt(value) {
-    const epoch = toEpoch(value);
-    if (!Number.isFinite(epoch)) return NaN;
-    const hktDate = new Date(epoch + HKT_OFFSET_MS);
-    const day = hktDate.getUTCDay();
-    const daysSinceStart = (day - WEEK_START_DAY_HKT + 7) % 7;
-    return Date.UTC(
-      hktDate.getUTCFullYear(), hktDate.getUTCMonth(), hktDate.getUTCDate() - daysSinceStart
-    ) - HKT_OFFSET_MS;
-  }
-
-  function makeWindow(record, startMs, endMs, splitMethod) {
-    const used = record.windows.five_hour;
-    return {
-      provider: record.provider,
-      bucket: record.bucket,
-      start_at: new Date(startMs).toISOString(),
-      end_at: new Date(endMs).toISOString(),
-      peak_pct: used,
-      peak_observed_at: record.observed_at,
-      latest_pct: used,
-      latest_observed_at: record.observed_at,
-      window_end_pct: null,
-      window_end_observed_at: null,
-      read_method: '最後讀數（沒有窗口完結讀數）',
-      split_method: splitMethod,
-      reset_detected: false,
-      reset_before_peaks: [],
-      _startMs: startMs,
-      _latestObservedMs: toEpoch(record.observed_at),
-      _accountSegment: Number.isSafeInteger(record.account_segment) && record.account_segment >= 0
-        ? record.account_segment : 0
+  function render() {
+    const now=Date.now(), records=calc.range(all,days,now);
+    for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.range)===days));
+    if(selected)selected();selected=null;
+    root.replaceChildren();
+    const ids=[...new Set(records.map(r=>r.provider))].filter(id=>names[id]&&!disabled.includes(id));
+    const entries=[], pending=[];
+    for(const id of ids) {
+      const full=all.filter(r=>r.provider===id), rows=records.filter(r=>r.provider===id);
+      const delay=calc.delay(full,now);
+      const window=rows.some(r=>Number.isFinite(r.windows?.seven_day))?'seven_day':
+        rows.some(r=>Number.isFinite(r.windows?.five_hour))?'five_hour':'monthly';
+      const data=calc.stats(rows,window,days,now);
+      // Five-hour hits always use five-hour reset boundaries, even for weekly cards.
+      data.hits=calc.windows(calc.points(rows,'five_hour')).filter(p=>p.value===100);
+      const entry={id,name:names[id],window,data,delay,rows};
+      if(data.accumulating)pending.push(entry);else entries.push(entry);
+    }
+    if(actions) {
+      const p={provider:'github-actions',bucket:'',observed_at:actions.observed_at,windows:{monthly:actions.used_pct}};
+      const data=calc.stats([p],'monthly',days,now);
+      if(data.peak&&calc.range([p],days,now).length)pending.push({id:'github-actions',name:names['github-actions'],window:'monthly',data,delay:{delayed:false},rows:[p]});
+    }
+    const weekly=entries.filter(e=>e.window==='seven_day').sort(calc.compare);
+    const five=entries.filter(e=>e.window==='five_hour').sort(calc.compare);
+    const monthly=entries.filter(e=>e.window==='monthly').sort(calc.compare);
+    const flip=!weekly.some(e=>e.data.peak?.value>=80)&&five.some(e=>calc.hitCount(e.data));
+    const ordered=[...(flip?five:weekly),...(flip?weekly:five),...monthly];
+    const normal=ordered.filter(e=>!e.delay.delayed);
+    const best=normal.every(e=>e.data.peak.value<80)
+      ? normal.slice().sort((a,b)=>b.data.peak.value-a.data.peak.value)[0] : normal[0];
+    const period=days?'近'+days+'日':'全部期間';
+    const from=records.length?Math.min(...records.map(r=>Date.parse(r.observed_at))):null;
+    document.getElementById('hist-dates').textContent=from===null?'未有資料':date(from,true)+'–'+date(Math.max(...records.map(r=>Date.parse(r.observed_at))),true);
+    conclusion.replaceChildren();
+    const btn=el('button','hist-conclusion-button');btn.type='button';
+    if(best) {
+      const d=best.data, max=d.peak.value;
+      let line=max<80?period+'全數未達 80% · 最高：'+best.name+' '+pct(max)+(ordered.filter(e=>!e.delay.delayed).every(e=>e.data.peak.value<50)?' · 均低於 50%':''):
+        period+'最緊：'+best.name+' · '+(calc.hitCount(d)?'撞頂至少 '+calc.hitCount(d)+' 次':' '+d.highDays.length+' 日達高位')+' · 最高 '+pct(max);
+      btn.append(el('span','',line),el('span','','▸'));btn.addEventListener('click',()=>jump(document.getElementById('hist-'+best.id)));
+      conclusion.append(btn);
+      const short=pending.filter(e=>e.data.peak?.value>=80).sort(calc.compare)[0];
+      const late=ordered.filter(e=>e.delay.delayed&&e.data.peak?.value>=80).sort((a,b)=>a.name.localeCompare(b.name,'zh-HK'))[0];
+      const others=ordered.filter(e=>e!==best&&!e.delay.delayed&&e.data.peak?.value>=80).length;
+      if(short)conclusion.append(el('p','hist-muted','資料不足 · '+short.name+' · 僅 '+short.data.days.length+'/7 日 · 最高 '+pct(short.data.peak.value)));
+      else if(late)conclusion.append(el('p','hist-muted','延遲 · '+late.name+' · 截至 '+stamp(late.delay.last)+' · '+(calc.hitCount(late.data)?'撞頂至少 '+calc.hitCount(late.data)+' 次':'最高 '+pct(late.data.peak.value))));
+      else if(others)conclusion.append(el('p','hist-muted','另 '+others+' 項達 80%'));
+    } else conclusion.append(el('p','hist-muted','此範圍未有正常服務資料。'));
+    for(const [group,list] of (flip?[['5 小時',five],['7 日',weekly]]:[['7 日',weekly],['5 小時',five]]).concat([['月度',monthly]])) {
+      if(!list.length)continue;
+      const section=el('section','hist-group');section.append(el('h2','',group));
+      const grid=el('div','hist-grid');
+      for(const e of list) {
+        const d=e.data, max=d.peak.value, card=el('article','hist-card');card.id='hist-'+e.id;
+        const head=el('div','hist-card-head'), h=el('h3','',e.name);h.tabIndex=-1;head.append(h);
+        if(max>=50)head.append(el('span',max===100?'hist-badge hist-hit-badge':max>=80?'hist-badge hist-high':'hist-badge hist-neutral',
+          max===100?'撞頂':max>=80?'達高位':'期間最高 '+pct(max)));
+        card.append(head);
+        if(e.delay.delayed)card.append(el('p','hist-muted','更新延遲 · '+stamp(e.delay.last)));
+        card.append(el('p','hist-metrics',d.insufficient?'有資料 '+d.days.length+'/'+d.span+' 日 · 最高 '+pct(max):
+          (d.hits.length?'撞頂至少 '+d.hits.length+' 次':max===100?'曾達 100%':'未見撞頂')+(d.highDays.length?' · '+d.highDays.length+' 日達高位':'')+' · 最高 '+pct(max)));
+        if(d.insufficient)card.append(el('span','hist-muted','僅 '+d.days.length+' 日資料'));
+        const primaryRows=calc.points(e.rows,e.window);
+        const buckets=[...new Set(primaryRows.map(p=>p.bucket))];
+        if(e.window!=='five_hour') {
+          const daily=buckets.flatMap(bucket=>calc.daily(primaryRows.filter(p=>p.bucket===bucket))).sort((a,b)=>a.time-b.time);
+          plot(card,daily,'每日最高（已採樣）',false);
+          if(buckets.length>1)card.append(el('p','hist-muted','實線：第三方 · 虛線：Gemini'));
+        }
+        const fiveRows=calc.points(e.rows,'five_hour');
+        if(fiveRows.length) {
+          const w=calc.windows(fiveRows), reliable=w.length>0&&fiveRows.every(p=>p.reset);
+          const useWindows=days!==0&&days<=30&&reliable;
+          const bars=useWindows?w:calc.daily(fiveRows);
+          plot(card,bars,useWindows?'每 5 小時最高（已採樣）':'每日最高（已採樣）',true);
+          card.append(el('p','hist-muted','底線＝有讀數'));
+        }
+        const detail=el('details','hist-detail');detail.append(el('summary','','卡片明細'));
+        detail.append(el('p','hist-metrics','期間最高 '+pct(max)+'（已採樣） · 有資料 '+d.days.length+'/'+d.span+' 日 · '+d.highDays.length+' 日達 80%'+(d.days.length<d.span?' · 無資料日不計':'')));
+        detail.append(el('p','hist-muted','觀測日中位 '+pct(d.median)));
+        if(d.concentrated!==null)detail.append(el('p','hist-muted',d.concentrated?'集中於 '+date(d.highDays[0].time)+'–'+date(d.highDays.at(-1).time):'分散'));
+        const events=el('ul');for(const p of d.hits)events.append(el('li','',stamp(p.time)+' 採樣 · '+pct(p.value)));
+        if(d.hits.length)detail.append(el('p','','撞頂事件'),events);
+        card.append(detail);grid.append(card);
+      }
+      section.append(grid);root.append(section);
+    }
+    const accum=document.getElementById('hist-accum');accum.replaceChildren();
+    if(pending.length) {
+      const det=el('details','hist-detail');det.append(el('summary','','資料累積中 · '+pending.length+' 項'));
+      for(const e of pending) {
+        const row=el('div','hist-pending');row.id='hist-'+e.id;row.tabIndex=-1;
+        const title=el('h3','',e.name);title.tabIndex=-1;
+        row.append(title,el('p','hist-muted','有資料 '+e.data.days.length+' 日 · 最高 '+pct(e.data.peak.value)));det.append(row);
+      }accum.append(det);
+    }
+    const heat=document.getElementById('hist-heat');heat.replaceChildren();
+    heat.classList.toggle('hist-heat-large',parseFloat(getComputedStyle(document.documentElement).fontSize)>=28);
+    const headings=el('div','hist-heat-row hist-heat-head');
+    headings.append(el('span','','香港時間'));
+    for(let i=0;i<8;i++)headings.append(el('span','',i*3+'–'+(i+1)*3));
+    heat.append(headings);
+    for(const e of ordered) for(const window of ['seven_day','five_hour','monthly']) {
+      const points=calc.points(e.rows,window);if(!points.length)continue;
+      const line=el('div','hist-heat-row'), name=el('span','hist-heat-name');
+      name.append(el('span','',e.name),el('span','',window==='seven_day'?'7日':window==='five_hour'?'5小時':'月度'));line.append(name);
+      for(const [i,v] of calc.heat(points).entries()) {
+        const cell=el('span','hist-heat-cell',v===null?'—':String(Math.round(v)));
+        if(v!==null)cell.style.background='var(--heat-'+Math.min(10,Math.floor(v/10)+1)+')';
+        cell.setAttribute('aria-label',e.name+' '+i*3+'–'+(i+1)*3+' 時 '+(v===null?'無記錄':pct(v)));line.append(cell);
+      }heat.append(line);
+    }
+    for(const cell of heat.querySelectorAll('.hist-heat-cell')) {
+      const rgb=getComputedStyle(cell).backgroundColor.match(/[\d.]+/g)?.map(Number);
+      if(rgb && rgb.length>=3) {
+        const c=rgb.slice(0,3).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});
+        const lum=.2126*c[0]+.7152*c[1]+.0722*c[2];
+        cell.style.color=lum>.179?'var(--heat-ink-dark)':'var(--heat-ink-light)';
+      }
+    }
+    const detail=document.getElementById('hist-records');detail.replaceChildren();
+    const table=el('table'), body=el('tbody');
+    const head=el('thead'), header=el('tr');
+    for(const text of ['服務','額度組','採樣','已用','重設'])header.append(el('th','',text));
+    head.append(header);table.append(head,body);
+    const pager=el('button','hist-peak','顯示更多');pager.type='button';
+    let limit=30;
+    const fill=()=>{body.replaceChildren();
+      for(const r of records.slice().sort((a,b)=>b.observed_at.localeCompare(a.observed_at)).slice(0,limit)){
+        for(const [key,value] of Object.entries(r.windows||{})){
+          const row=el('tr');for(const text of [names[r.provider]||r.provider,r.bucket,stamp(Date.parse(r.observed_at)),pct(value),
+            r.resets_at?.[key]?stamp(Date.parse(r.resets_at[key])):'—'])row.append(el('td','',text));body.append(row);
+        }
+      }
+      for(const boundary of boundaries) {
+        const at=Date.parse(boundary.effective_at);
+        if(!Number.isFinite(at)||(days&&at<calc.midnight(now)-(days-1)*DAY)||at>now)continue;
+        const row=el('tr');for(const text of [names[boundary.provider]||boundary.provider,boundary.bucket,
+          stamp(at),'帳號分界','—'])row.append(el('td','',text));body.append(row);
+      }
+      pager.hidden=limit>=records.length;
     };
+    pager.addEventListener('click',()=>{limit+=30;fill();});fill();
+    const wrap=el('div','hist-table');wrap.append(table);detail.append(wrap,pager);
+    const inactive=document.getElementById('hist-inactive');
+    const missing=Object.keys(names).filter(id=>id!=='github-actions'&&!disabled.includes(id)&&!ids.includes(id));
+    inactive.textContent='已停用／無近期資料 · '+([...disabled,...missing].length)+' 項';
+    document.getElementById('hist-inactive-list').textContent=[...disabled,...missing].map(id=>names[id]||id).join('、');
   }
-
-  function updatePeak(window, percent, observedAt, fromResetMarker = false) {
-    if (!Number.isInteger(percent) || percent < 0 || percent > 100) return;
-    const observedMs = toEpoch(observedAt);
-    if (percent > window.peak_pct || (percent === window.peak_pct && observedMs > toEpoch(window.peak_observed_at))) {
-      window.peak_pct = percent;
-      window.peak_observed_at = observedAt;
-      window.peak_from_reset_marker = fromResetMarker;
-    }
+  function loadError() {
+    conclusion.replaceChildren(el('span','','暫時未能讀取最新資料'));
+    const retry=el('button','hist-peak','重試');retry.type='button';retry.addEventListener('click',load);conclusion.append(retry);
   }
-
-  function aggregateFiveHourWindows(records) {
-    const scopes = new Map();
-    for (const record of Array.isArray(records) ? records : []) {
-      const observedMs = toEpoch(record?.observed_at);
-      const percent = record?.windows?.five_hour;
-      if (typeof record?.provider !== 'string' || typeof record?.bucket !== 'string'
-        || !Number.isFinite(observedMs) || !Number.isInteger(percent) || percent < 0 || percent > 100) continue;
-      const accountSegment = Number.isSafeInteger(record.account_segment) && record.account_segment >= 0
-        ? record.account_segment : 0;
-      const scopeKey = `${record.provider}\u0000${record.bucket}\u0000${accountSegment}`;
-      if (!scopes.has(scopeKey)) scopes.set(scopeKey, []);
-      scopes.get(scopeKey).push({ record, observedMs });
-    }
-
-    const allWindows = [];
-    for (const entries of scopes.values()) {
-      entries.sort((left, right) => left.observedMs - right.observedMs);
-      const knownWindows = new Map();
-      const scopeWindows = [];
-      const eventRows = [];
-      let fallbackWindow = null;
-
-      for (const entry of entries) {
-        const { record, observedMs } = entry;
-        const resetAtMs = toEpoch(record.resets_at?.five_hour);
-        const marker = record.reset_markers?.five_hour || {};
-        let window;
-        if (Number.isFinite(resetAtMs)) {
-          const key = String(resetAtMs);
-          window = knownWindows.get(key);
-          if (!window) {
-            window = makeWindow(record, resetAtMs - FIVE_HOUR_WINDOW_MS, resetAtMs, '來源重設時間');
-            knownWindows.set(key, window);
-            scopeWindows.push(window);
-          }
-          fallbackWindow = null;
-        } else {
-          const hasResetMarker = marker.detected === true;
-          const elapsedFiveHours = fallbackWindow
-            && observedMs - fallbackWindow._startMs >= FIVE_HOUR_WINDOW_MS;
-          if (!fallbackWindow || hasResetMarker || elapsedFiveHours) {
-            const method = hasResetMarker ? 'reset 標記'
-              : fallbackWindow ? '觀測間距（5 小時）' : '首筆觀測起算（5 小時）';
-            fallbackWindow = makeWindow(record, observedMs, observedMs + FIVE_HOUR_WINDOW_MS, method);
-            scopeWindows.push(fallbackWindow);
-          }
-          window = fallbackWindow;
-        }
-
-        updatePeak(window, record.windows.five_hour, record.observed_at);
-        if (observedMs >= window._latestObservedMs) {
-          window._latestObservedMs = observedMs;
-          window.latest_pct = record.windows.five_hour;
-          window.latest_observed_at = record.observed_at;
-        }
-        if (Number.isFinite(resetAtMs) && resetAtMs >= observedMs
-          && resetAtMs - observedMs <= WINDOW_END_READ_LEAD_MS
-          && (window.window_end_observed_at === null
-            || observedMs > toEpoch(window.window_end_observed_at))) {
-          window.window_end_pct = record.windows.five_hour;
-          window.window_end_observed_at = record.observed_at;
-        }
-        if (marker.detected === true) window.reset_detected = true;
-        eventRows.push({ entry, window, marker });
-      }
-
-      // Reset metadata carries the final known peak of the preceding window.
-      // Attach it to the closest earlier window where that window is present.
-      for (const { entry, window, marker } of eventRows) {
-        if (marker.detected !== true || !Number.isInteger(marker.pre_reset_peak_pct)
-          || typeof marker.pre_reset_observed_at !== 'string') continue;
-        const prior = scopeWindows
-          .filter((candidate) => candidate !== window
-            && candidate._accountSegment === window._accountSegment
-            && candidate._latestObservedMs < entry.observedMs)
-          .sort((left, right) => right._latestObservedMs - left._latestObservedMs)[0];
-        const resetPeak = {
-          used_pct: marker.pre_reset_peak_pct,
-          observed_at: marker.pre_reset_observed_at
-        };
-        if (prior) {
-          prior.reset_before_peaks.push(resetPeak);
-        } else {
-          window.reset_before_peaks.push(resetPeak);
-        }
-      }
-
-      for (const window of scopeWindows) {
-        if (window.window_end_pct !== null) {
-          window.peak_pct = window.window_end_pct;
-          window.peak_observed_at = window.window_end_observed_at;
-          window.read_method = '窗口完結讀數';
-        } else {
-          window.peak_pct = window.latest_pct;
-          window.peak_observed_at = window.latest_observed_at;
-        }
-      }
-      allWindows.push(...scopeWindows);
-    }
-
-    return allWindows
-      .sort((left, right) => left._startMs - right._startMs
-        || left.provider.localeCompare(right.provider) || left.bucket.localeCompare(right.bucket))
-      .map(({ _startMs, _endMs, _latestObservedMs, _accountSegment, ...window }) => {
-        if (_accountSegment !== 0) window.account_segment = _accountSegment;
-        return window;
-      });
+  async function load() {
+    try {const res=await fetch('history.json',{cache:'no-store'});if(!res.ok)throw Error();
+      const data=await res.json();if(!Array.isArray(data.records))throw Error();all=data.records;render();
+      if(location.hash.startsWith('#hist-'))jump(document.getElementById(location.hash.slice(1)));
+    }catch{loadError();}
   }
-
-  function buildWeeklySeries(windows, now = Date.now()) {
-    const nowMs = toEpoch(now);
-    const currentStart = weekStartHkt(nowMs);
-    if (!Number.isFinite(nowMs) || !Number.isFinite(currentStart)) {
-      return { previous: [], current: [], currentWeekStart: null, previousWeekStart: null, now: null };
-    }
-    const previousStart = currentStart - WEEK_MS;
-    const points = (Array.isArray(windows) ? windows : []).map((window) => ({
-      window,
-      startMs: toEpoch(window.start_at)
-    })).filter((item) => Number.isFinite(item.startMs));
-    const makePoints = (start, end) => points
-      .filter(({ startMs }) => startMs >= start && startMs < end)
-      .sort((left, right) => left.startMs - right.startMs)
-      .map(({ window, startMs }) => ({
-        x: (startMs - start) / WEEK_MS,
-        value: window.peak_pct,
-        start_at: window.start_at,
-        observed_at: window.peak_observed_at,
-        read_method: window.read_method,
-        account_segment: Number.isSafeInteger(window.account_segment) && window.account_segment >= 0
-          ? window.account_segment : 0
-      }));
-    return {
-      previous: makePoints(previousStart, currentStart),
-      current: makePoints(currentStart, Math.min(nowMs + 1, currentStart + WEEK_MS)),
-      currentWeekStart: new Date(currentStart).toISOString(),
-      previousWeekStart: new Date(previousStart).toISOString(),
-      now: new Date(nowMs).toISOString()
-    };
-  }
-
-  function escapeXml(value) {
-    return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
-  }
-
-  function renderWeeklySvg(label, windows, now = Date.now(), accountBoundaries = []) {
-    const series = buildWeeklySeries(windows, now);
-    const safePoints = (points) => points.filter((point) => Number.isFinite(point.x)
-      && point.x >= 0 && point.x <= 1
-      && Number.isInteger(point.value) && point.value >= 0 && point.value <= 100);
-    const previousPoints = safePoints(series.previous);
-    const currentPoints = safePoints(series.current);
-    const width = 370;
-    const height = 204;
-    const left = 36;
-    const right = 8;
-    const top = 34;
-    const bottom = 32;
-    const plotWidth = width - left - right;
-    const plotHeight = height - top - bottom;
-    const xFor = (ratio) => left + Math.max(0, Math.min(1, ratio)) * plotWidth;
-    const yFor = (percent) => top + (100 - Math.max(0, Math.min(100, percent))) / 100 * plotHeight;
-    const polyline = (points, colour, name) => {
-      if (!points.length) return '';
-      const groups = [];
-      for (const point of points) {
-        const segment = Number.isSafeInteger(point.account_segment) ? point.account_segment : 0;
-        let group = groups[groups.length - 1];
-        if (!group || group.segment !== segment) {
-          group = { segment, points: [] };
-          groups.push(group);
-        }
-        group.points.push(point);
-      }
-      return groups.map(({ segment, points: segmentPoints }) => {
-        const coordinates = segmentPoints.map((point) => `${xFor(point.x).toFixed(1)},${yFor(point.value).toFixed(1)}`);
-        const line = segmentPoints.length > 1
-          ? `<polyline data-series="${name}" data-account-segment="${segment}" fill="none" stroke="${colour}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${coordinates.join(' ')}"/>`
-          : '';
-        const dots = segmentPoints.map((point) => {
-          const time = escapeXml(formatHkt(point.start_at));
-          const observed = escapeXml(formatHkt(point.observed_at));
-          return `<circle data-series="${name}" data-account-segment="${segment}" cx="${xFor(point.x).toFixed(1)}" cy="${yFor(point.value).toFixed(1)}" r="2.7" fill="${colour}"><title>${name}：${point.value}% · ${escapeXml(point.read_method || '最後讀數')} · 窗口 ${time} · 觀測 ${observed}</title></circle>`;
-        }).join('');
-        return line + dots;
-      }).join('');
-    };
-    const boundaryMarks = (Array.isArray(accountBoundaries) ? accountBoundaries : []).map((boundary) => {
-      const boundaryMs = toEpoch(boundary?.effective_at);
-      const weekStart = weekStartHkt(boundaryMs);
-      const previousStart = toEpoch(series.previousWeekStart);
-      const currentStart = toEpoch(series.currentWeekStart);
-      if (!Number.isFinite(boundaryMs) || ![previousStart, currentStart].includes(weekStart)) return '';
-      const x = xFor((boundaryMs - weekStart) / WEEK_MS);
-      const anchor = x > width - right - 130 ? 'end' : 'start';
-      const labelX = x + (anchor === 'end' ? -4 : 4);
-      return `<line data-account-boundary="true" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${top}" y2="${height - bottom}" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="4 3"/><text data-account-boundary-label="true" x="${labelX.toFixed(1)}" y="29" fill="var(--amber)" font-size="9" text-anchor="${anchor}">轉用另一帳號 · ${escapeXml(formatHkt(boundary.effective_at))}</text>`;
-    }).join('');
-    const yAxis = [0, 50, 100].map((value) => {
-      const y = yFor(value).toFixed(1);
-      return `<line x1="${left}" x2="${width - right}" y1="${y}" y2="${y}" stroke="var(--svg-grid)" stroke-opacity=".16"/><text x="${left - 7}" y="${Number(y) + 3}" fill="var(--svg-muted)" font-size="10" text-anchor="end">${value}%</text>`;
-    }).join('');
-    const tickLabels = ['一', '二', '三', '四', '五', '六', '日'];
-    const xAxis = Array.from({ length: 8 }, (_, index) => {
-      const x = xFor(index / 7).toFixed(1);
-      const tick = `<line x1="${x}" x2="${x}" y1="${height - bottom}" y2="${height - bottom + 3}" stroke="var(--svg-muted)"/>`;
-      const text = tickLabels[index];
-      if (!text) return tick;
-      const anchor = index === 0 ? 'start' : 'middle';
-      return `${tick}<text x="${x}" y="${height - 8}" fill="var(--svg-muted)" font-size="10" text-anchor="${anchor}">${text}</text>`;
-    }).join('');
-    const safeLabel = escapeXml(label);
-    return `<svg role="img" aria-label="${safeLabel}：上週與本週 5 小時用量比較" viewBox="0 0 ${width} ${height}" width="100%" height="auto" preserveAspectRatio="xMidYMid meet">
-  <title>${safeLabel}：上週與本週 5 小時用量比較</title>
-  <rect width="${width}" height="${height}" rx="8" fill="var(--bg)"/>
-  <g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
-    <line x1="42" x2="57" y1="15" y2="15" stroke="${LAST_WEEK_COLOUR}" stroke-width="2.5"/><circle cx="49.5" cy="15" r="2.5" fill="${LAST_WEEK_COLOUR}"/><text x="62" y="18" fill="var(--ink-metric)" font-size="10">上週</text>
-    <line x1="111" x2="126" y1="15" y2="15" stroke="${THIS_WEEK_COLOUR}" stroke-width="2.5"/><circle cx="118.5" cy="15" r="2.5" fill="${THIS_WEEK_COLOUR}"/><text x="131" y="18" fill="var(--ink-metric)" font-size="10">本週</text>
-    ${yAxis}
-    ${xAxis}
-    ${boundaryMarks}
-    ${polyline(previousPoints, LAST_WEEK_COLOUR, '上週')}
-    ${polyline(currentPoints, THIS_WEEK_COLOUR, '本週')}
-  </g>
-</svg>`;
-  }
-
-  return Object.freeze({
-    DAY_MS,
-    FIVE_HOUR_WINDOW_MS,
-    HKT_OFFSET_MS,
-    WEEK_MS,
-    WEEK_START_DAY_HKT,
-    aggregateFiveHourWindows,
-    buildWeeklySeries,
-    formatAgeLabel,
-    formatHkt,
-    renderWeeklySvg,
-    weekStartHkt
+  days=getDays();
+  for(const b of buttons)b.addEventListener('click',()=>{
+    const y=window.scrollY;days=Number(b.dataset.range);saveDays(days);render();
+    requestAnimationFrame(()=>window.scrollTo(0,y));
   });
-}));
-
-    (() => {
-      const PROVIDERS = [
-        { id: 'chatgpt', label: 'ChatGPT' },
-        { id: 'claude', label: 'Claude' },
-        { id: 'claude-2', label: 'Claude（帳號 2）' },
-        { id: 'claude-pc', label: 'Claude（PC 帳號）' },
-        { id: 'gemini', label: 'Gemini' },
-        { id: 'minimax', label: 'MiniMax' },
-        { id: 'copilot', label: 'GitHub Copilot' },
-        { id: 'antigravity', label: 'Antigravity' },
-        { id: 'grok-bot', label: 'Grok Bot' }
-      ];
-      const WINDOW_LABELS = { five_hour: '5 小時', seven_day: '7 日', monthly: '本月' };
-      const BUCKET_LABELS = { antigravity: { 'gemini-models': 'Gemini 模型', 'third-party-models': 'Claude／GPT 模型' } };
-      const bucketName = (provider, bucket) => BUCKET_LABELS[provider]?.[bucket] || bucket || '用量';
-      const el = (tag, className, text) => {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined) node.textContent = text;
-        return node;
-      };
-      const clamp = (value) => Math.round(Math.max(0, Math.min(100, Number(value))) * 10) / 10;
-      const formatPct = (value) => Number.isInteger(value) ? String(value) : Number(value).toFixed(1);
-      const hkt = (iso, options) => new Date(iso).toLocaleString('zh-HK', { timeZone: 'Asia/Hong_Kong', ...options });
-      const meter = (label, value, resetsAt, resetMarker) => {
-        const row = el('div', 'metric-row');
-        row.append(el('span', 'metric-label', label));
-        const bar = el('div', 'metric-bar');
-        const fill = el('div', 'metric-fill');
-        fill.style.width = clamp(value) + '%';
-        // Meter colour follows usage: below 50 low, 50 to 79.9 mid, 80 and above high.
-        if (clamp(value) >= 80) fill.classList.add('metric-fill-high');
-        else if (clamp(value) >= 50) fill.classList.add('metric-fill-mid');
-        bar.setAttribute('role', 'meter');
-        bar.setAttribute('aria-label', label + ' 已用');
-        bar.setAttribute('aria-valuemin', '0');
-        bar.setAttribute('aria-valuemax', '100');
-        bar.setAttribute('aria-valuenow', String(clamp(value)));
-        bar.append(fill);
-        row.append(bar);
-        row.append(el('strong', 'metric-value', formatPct(clamp(value)) + '%'));
-        const annotations = [];
-        if (resetsAt) annotations.push('重設時間 · ' + hkt(resetsAt, { dateStyle: 'short', timeStyle: 'short' }));
-        if (resetMarker?.detected) {
-          let reset = resetMarker.manual ? '手動 reset' : 'reset';
-          if (Number.isFinite(resetMarker.pre_reset_peak_pct)) {
-            reset += ' 前最高 ' + formatPct(resetMarker.pre_reset_peak_pct) + '%';
-            if (resetMarker.pre_reset_observed_at) reset += '（' + hkt(resetMarker.pre_reset_observed_at, { dateStyle: 'short', timeStyle: 'short' }) + '）';
-          }
-          annotations.push(reset);
-        }
-        if (annotations.length) row.append(el('span', 'usage-window-meta', annotations.join(' · ')));
-        return row;
-      };
-      const QuotaView = window.VirtualOfficeQuotaView;
-      const DAY = 24 * 60 * 60 * 1000;
-      const HEAT_STEPS = ['var(--heat-1)', 'var(--heat-2)', 'var(--heat-3)', 'var(--heat-4)', 'var(--heat-5)', 'var(--heat-6)', 'var(--heat-7)', 'var(--heat-8)', 'var(--heat-9)', 'var(--heat-10)'];
-      const tooltip = document.getElementById('tooltip');
-      const state = { range: 30, weekOffset: 0, month: '', provider: '', page: 0 };
-      const ACCOUNT_BOUNDARIES = [{"provider":"claude","bucket":"account","effective_at":"2026-10-11T10:54:05Z"}];
-      let all = [];
-      let fiveHourWindows = [];
-
-      const hktParts = (iso) => {
-        const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' })
-          .formatToParts(new Date(iso)).reduce((acc, part) => ({ ...acc, [part.type]: part.value }), {});
-        return { day: parts.year + '-' + parts.month + '-' + parts.day, month: parts.year + '-' + parts.month, hour: Number(parts.hour) };
-      };
-      const WEEKLY_ANALYSIS_PROVIDERS = new Set(['grok-bot']);
-      // Keep existing providers on their five-hour or Copilot monthly metric.
-      const windowValue = (record, name) => record.windows?.[name];
-      const primary = (record) => WEEKLY_ANALYSIS_PROVIDERS.has(record.provider)
-        ? windowValue(record, 'seven_day')
-        : windowValue(record, 'five_hour') ?? windowValue(record, 'monthly');
-      const primaryLabel = (id) => id === 'copilot' ? '本月' : id === 'antigravity' || id === 'grok-bot' ? '每週' : '5 小時';
-      const mean = (values) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
-      const roundMetric = (value, id) => WEEKLY_ANALYSIS_PROVIDERS.has(id) ? Math.round(value * 10) / 10 : Math.round(value);
-      const fmt = (value, id) => value === null || value === undefined ? '—' : roundMetric(value, id) + '%';
-      const analysisRowsFor = (id, records, windows = fiveHourWindows) => {
-        const grouped = windows.filter((window) => window.provider === id);
-        if (grouped.length || (id !== 'copilot' && !WEEKLY_ANALYSIS_PROVIDERS.has(id))) {
-          return grouped.map((window) => ({
-            provider: id, value: window.peak_pct, observed_at: window.peak_observed_at,
-            start_at: window.start_at, source_window: true
-          }));
-        }
-        // Like Copilot's monthly fallback, count each weekly observation at its
-        // capture time, not as a completed reset period or daily consumption.
-        return records
-          .filter((record) => record.provider === id && primary(record) !== undefined)
-          .map((record) => ({ provider: id, value: primary(record), observed_at: record.observed_at, start_at: record.observed_at }));
-      };
-
-      const showTip = (target, value, label) => {
-        tooltip.replaceChildren(el('strong', '', value), el('span', '', label));
-        tooltip.hidden = false;
-        const box = target.getBoundingClientRect();
-        tooltip.style.left = Math.min(window.innerWidth - 180, Math.max(8, box.left + box.width / 2 - 70)) + 'px';
-        tooltip.style.top = (box.top < 130 ? box.bottom + 8 : box.top - 58) + 'px';
-      };
-      const hideTip = () => { tooltip.hidden = true; };
-      const hover = (node, value, label) => {
-        node.tabIndex = 0;
-        node.setAttribute('aria-label', label + '：' + value);
-        for (const type of ['pointerenter', 'focus']) node.addEventListener(type, () => showTip(node, value, label));
-        for (const type of ['pointerleave', 'blur']) node.addEventListener(type, hideTip);
-      };
-
-      const inRange = () => {
-        if (!all.length || !state.range) return all;
-        const latest = new Date(all[all.length - 1].observed_at).getTime();
-        return all.filter((record) => latest - new Date(record.observed_at).getTime() < state.range * DAY);
-      };
-
-      const renderSummary = (records, windows) => {
-        const table = document.getElementById('summary');
-        table.querySelectorAll('thead,tbody').forEach((node) => node.remove());
-        const head = el('thead');
-        const headRow = el('tr');
-        for (const [text, numeric] of [['AI', false], ['時段數', true], ['平均使用率', true], ['高用量時段', true], ['最高窗口讀數', true], ['平均 7 日', true], ['最近紀錄', false]]) {
-          headRow.append(el('th', numeric ? 'num' : '', text));
-        }
-        head.append(headRow);
-        const body = el('tbody');
-        for (const { id, label } of PROVIDERS) {
-          const rows = analysisRowsFor(id, records, windows);
-          const values = rows.map((record) => record.value);
-          const latest = records.filter((record) => record.provider === id).slice(-1)[0];
-          const weekly = records.filter((record) => record.provider === id)
-            .map((record) => windowValue(record, 'seven_day')).filter((value) => value !== undefined);
-          const high = values.filter((value) => value >= 80).length;
-          const tr = el('tr');
-          tr.dataset.provider = id;
-          const name = el('td');
-          name.append(el('span', 'key'), document.createTextNode(label + '（' + primaryLabel(id) + '）'));
-          tr.append(name,
-            el('td', 'num', String(rows.length)),
-            el('td', 'num', fmt(mean(values), id)),
-            el('td', 'num', rows.length ? high + '（' + Math.round(high / rows.length * 100) + '%）' : '—'),
-            el('td', 'num', values.length ? Math.max(...values) + '%' : '—'),
-            el('td', 'num', fmt(mean(weekly), id)),
-            el('td', '', latest ? hkt(latest.observed_at, { dateStyle: 'short', timeStyle: 'short' }) : '未有資料'));
-          body.append(tr);
-        }
-        table.append(head, body);
-      };
-
-      const renderMultiples = (records, windows) => {
-        const root = document.getElementById('multiples');
-        root.replaceChildren();
-        for (const { id, label } of PROVIDERS) {
-          const byDay = new Map();
-          const rows = analysisRowsFor(id, records, windows);
-          for (const record of rows) {
-            const day = hktParts(record.start_at).day;
-            byDay.set(day, Math.max(byDay.get(day) ?? 0, record.value));
-          }
-          const card = el('article', 'multiple');
-          card.dataset.provider = id;
-          const title = el('h3', '', label);
-          title.append(el('small', '', primaryLabel(id) + '・' + byDay.size + ' 日'));
-          card.append(title);
-          if (!byDay.size) {
-            card.append(el('p', 'empty', '呢個範圍未有資料'));
-          } else {
-            const days = [...byDay.keys()].sort();
-            const bars = el('div', 'bars');
-            for (const day of days) {
-              const hit = el('div', 'bar-hit');
-              const bar = el('div', 'bar');
-              bar.style.height = Math.max(2, byDay.get(day)) + '%';
-              hit.append(bar);
-              hover(hit, byDay.get(day) + '%', label + '・' + day);
-              bars.append(hit);
-            }
-            const axis = el('div', 'axis');
-            axis.append(el('span', '', days[0]), el('span', '', days[days.length - 1]));
-            card.append(bars, axis);
-          }
-          root.append(card);
-        }
-      };
-
-      const renderHeat = (records, windows) => {
-        const root = document.getElementById('heat');
-        root.replaceChildren(el('span', 'heat-hour', ''));
-        for (let hour = 0; hour < 24; hour += 1) root.append(el('span', 'heat-hour', hour % 3 === 0 ? String(hour) : ''));
-        for (const { id, label } of PROVIDERS) {
-          const buckets = Array.from({ length: 24 }, () => []);
-          for (const record of analysisRowsFor(id, records, windows)) {
-            buckets[hktParts(record.start_at).hour].push(record.value);
-          }
-          root.append(el('span', 'heat-label', label));
-          buckets.forEach((values, hour) => {
-            const cell = el('span', 'heat-cell');
-            const average = mean(values);
-            if (average !== null) {
-              cell.style.background = HEAT_STEPS[Math.min(9, Math.floor(average / 10))];
-              hover(cell, fmt(average, id), label + '・' + hour + ':00 平均（' + values.length + ' 次）');
-            }
-            root.append(cell);
-          });
-        }
-        const legend = document.getElementById('heat-legend');
-        legend.replaceChildren(el('span', '', '0%'));
-        for (const colour of HEAT_STEPS) {
-          const swatch = el('i');
-          swatch.style.background = colour;
-          legend.append(swatch);
-        }
-        legend.append(el('span', '', '100%'));
-      };
-
-      const renderWeeklyCharts = () => {
-        const root = document.getElementById('weekly-charts');
-        root.replaceChildren();
-        for (const { id, label } of PROVIDERS) {
-          const card = el('article', 'weekly-chart-card');
-          card.dataset.provider = id;
-          card.append(el('h3', '', label));
-          if (WEEKLY_ANALYSIS_PROVIDERS.has(id)) {
-            card.append(el('p', 'note', '呢個服務只有每週配額讀數；每日圖同下方比較表按每次觀測統計。'));
-            root.append(card);
-            continue;
-          }
-          const windows = fiveHourWindows.filter((window) => window.provider === id);
-          if (!windows.length) card.append(el('p', 'empty', '此服務目前沒有 5 小時用量數據。'));
-          const svg = el('div');
-          svg.innerHTML = QuotaView.renderWeeklySvg(label, windows, Date.now(), ACCOUNT_BOUNDARIES.filter((boundary) => boundary.provider === id));
-          card.append(svg);
-          root.append(card);
-        }
-      };
-
-      const weekStart = (time) => QuotaView.weekStartHkt(time);
-      const renderWeek = () => {
-        const table = document.getElementById('week');
-        table.replaceChildren();
-        if (!all.length) return;
-        const anchor = weekStart(new Date(all[all.length - 1].observed_at).getTime()) + state.weekOffset * 7 * DAY;
-        const weeks = [anchor - 7 * DAY, anchor, anchor + 7 * DAY];
-        const label = (start) => hkt(new Date(start).toISOString(), { month: 'numeric', day: 'numeric' });
-        document.getElementById('week-label').textContent = label(anchor) + ' 起嘅一週（同前後一週比較）';
-        const head = el('tr');
-        head.append(el('th', '', 'AI'));
-        for (const [index, start] of weeks.entries()) head.append(el('th', 'num', ['前一週', '本週', '後一週'][index] + '（' + label(start) + '）'));
-        head.append(el('th', 'num', '本週 vs 前一週'));
-        const thead = el('thead');
-        thead.append(head);
-        const body = el('tbody');
-        for (const { id, label: name } of PROVIDERS) {
-          const rows = analysisRowsFor(id, all);
-          const averages = weeks.map((start) => mean(rows
-            .filter((record) => { const time = new Date(record.start_at).getTime(); return time >= start && time < start + 7 * DAY; })
-            .map((record) => record.value)));
-          const tr = el('tr');
-          tr.dataset.provider = id;
-          const cell = el('td');
-          cell.append(el('span', 'key'), document.createTextNode(name));
-          tr.append(cell, ...averages.map((value) => el('td', 'num', fmt(value, id))));
-          const delta = averages[0] !== null && averages[1] !== null ? roundMetric(averages[1] - averages[0], id) : null;
-          tr.append(el('td', 'num ' + (delta > 0 ? 'delta-up' : delta < 0 ? 'delta-down' : ''), delta === null ? '—' : (delta > 0 ? '+' : '') + delta + ' 個百分點'));
-          body.append(tr);
-        }
-        table.append(thead, body);
-      };
-
-      const renderRecords = () => {
-        const table = document.getElementById('records');
-        const rows = [
-          ...fiveHourWindows.map((window) => ({ kind: 'window', provider: window.provider, bucket: window.bucket, start_at: window.start_at, window })),
-          ...all.filter((record) => WEEKLY_ANALYSIS_PROVIDERS.has(record.provider) && primary(record) !== undefined)
-            .map((record) => ({ kind: 'weekly_observation', provider: record.provider, start_at: record.observed_at, record })),
-          ...ACCOUNT_BOUNDARIES.map((boundary) => ({
-            kind: 'account_boundary', provider: boundary.provider, bucket: boundary.bucket,
-            start_at: boundary.effective_at, effective_at: boundary.effective_at
-          }))
-        ]
-          .filter((row) => !state.month || hktParts(row.start_at).month === state.month)
-          .filter((row) => !state.provider || row.provider === state.provider)
-          .sort((left, right) => right.start_at.localeCompare(left.start_at));
-        const pages = Math.max(1, Math.ceil(rows.length / 50));
-        state.page = Math.min(state.page, pages - 1);
-        const head = el('tr');
-        for (const [text, numeric] of [['窗口（香港時間）', false], ['AI', false], ['類別', false], ['窗口讀數', true], ['讀數觀測時間', false], ['窗口劃分', false]]) head.append(el('th', numeric ? 'num' : '', text));
-        const thead = el('thead');
-        thead.append(head);
-        const body = el('tbody');
-        const labels = new Map(PROVIDERS.map((provider) => [provider.id, provider.label]));
-        for (const row of rows.slice(state.page * 50, state.page * 50 + 50)) {
-          if (row.kind === 'weekly_observation') {
-            const record = row.record;
-            const tr = el('tr');
-            tr.dataset.provider = record.provider;
-            const name = el('td');
-            name.append(el('span', 'key'), document.createTextNode(labels.get(record.provider)));
-            const reset = record.resets_at?.seven_day;
-            tr.append(el('td', '', '每週配額 · ' + (reset
-              ? hkt(reset, { dateStyle: 'short', timeStyle: 'short' }) + ' 重設' : '未提供重設時間')),
-              name, el('td', '', record.bucket), el('td', 'num', fmt(primary(record), record.provider)),
-              el('td', '', hkt(record.observed_at, { dateStyle: 'short', timeStyle: 'short' })),
-              el('td', '', '每次觀測（7 日用量）'));
-            body.append(tr);
-            continue;
-          }
-          if (row.kind === 'account_boundary') {
-            const tr = el('tr', 'account-boundary-row');
-            tr.dataset.provider = row.provider;
-            const label = labels.get(row.provider) || row.provider;
-            const message = label + ' · 轉用另一帳號 · ' + hkt(row.effective_at, { dateStyle: 'short', timeStyle: 'short' });
-            const cell = el('td', '', message);
-            cell.colSpan = 6;
-            tr.append(cell);
-            body.append(tr);
-            continue;
-          }
-          const window = row.window;
-          const tr = el('tr');
-          tr.dataset.provider = window.provider;
-          const name = el('td');
-          name.append(el('span', 'key'), document.createTextNode(labels.get(window.provider) || window.provider));
-          const range = hkt(window.start_at, { dateStyle: 'short', timeStyle: 'short' })
-            + ' → ' + hkt(window.end_at, { dateStyle: 'short', timeStyle: 'short' });
-          const valueCell = el('td', 'num', fmt(window.peak_pct));
-          valueCell.append(el('small', 'window-reset', window.read_method || '最後讀數（沒有窗口完結讀數）'));
-          const resetNotes = [];
-          if (window.reset_detected) resetNotes.push('此窗口有 reset 標記');
-          for (const peak of window.reset_before_peaks || []) {
-            resetNotes.push('reset 前最高 ' + peak.used_pct + '% @ ' + hkt(peak.observed_at, { dateStyle: 'short', timeStyle: 'short' }));
-          }
-          if (resetNotes.length) valueCell.append(el('small', 'window-reset', resetNotes.join(' · ')));
-          tr.append(el('td', '', range), name, el('td', '', window.bucket), valueCell,
-            el('td', '', hkt(window.peak_observed_at, { dateStyle: 'short', timeStyle: 'short' })),
-            el('td', '', window.split_method));
-          body.append(tr);
-        }
-        if (!rows.length) {
-          const empty = el('tr');
-          const cell = el('td', 'empty', WEEKLY_ANALYSIS_PROVIDERS.has(state.provider)
-            ? '此範圍沒有每週用量記錄。' : '此範圍沒有 5 小時窗口數據。');
-          cell.colSpan = 6;
-          empty.append(cell);
-          body.append(empty);
-        }
-        table.replaceChildren(thead, body);
-        const pager = document.getElementById('pager');
-        const prev = el('button', '', '‹ 上頁');
-        const next = el('button', '', '下頁 ›');
-        prev.disabled = state.page === 0;
-        next.disabled = state.page >= pages - 1;
-        prev.addEventListener('click', () => { state.page -= 1; renderRecords(); });
-        next.addEventListener('click', () => { state.page += 1; renderRecords(); });
-        pager.replaceChildren(el('span', '', rows.length + ' 條紀錄・第 ' + (state.page + 1) + '／' + pages + ' 頁'), prev, next);
-      };
-
-      const renderAntigravityRecords = (rangeRecords = inRange()) => {
-        const table = document.getElementById('antigravity-records');
-        const rows = rangeRecords.filter((record) => record.provider === 'antigravity'
-          && record.windows?.seven_day !== undefined
-          && (!state.month || hktParts(record.observed_at).month === state.month)
-          && (!state.provider || state.provider === 'antigravity'))
-          .sort((left, right) => right.observed_at.localeCompare(left.observed_at));
-        const head = el('thead');
-        const header = el('tr');
-        for (const text of ['額度組別', '每週已用', '觀測時間（香港時間）', '重設時間（香港時間）']) header.append(el('th', '', text));
-        head.append(header);
-        const body = el('tbody');
-        for (const record of rows) {
-          const row = el('tr');
-          const bucket = BUCKET_LABELS.antigravity[record.bucket] || 'Antigravity 用量';
-          row.append(el('td', '', bucket), el('td', 'num', formatPct(record.windows.seven_day) + '%'),
-            el('td', '', hkt(record.observed_at, { dateStyle: 'short', timeStyle: 'short' })),
-            el('td', '', record.resets_at?.seven_day
-              ? hkt(record.resets_at.seven_day, { dateStyle: 'short', timeStyle: 'short' }) : '未提供'));
-          body.append(row);
-        }
-        if (!rows.length) {
-          const row = el('tr');
-          const empty = el('td', 'empty', '此範圍沒有 Antigravity 每週用量記錄。');
-          empty.colSpan = 4;
-          row.append(empty);
-          body.append(row);
-        }
-        table.replaceChildren(head, body);
-      };
-
-      const renderRanged = () => {
-        for (const button of document.querySelectorAll('[data-range]')) button.setAttribute('aria-pressed', String(Number(button.dataset.range) === state.range));
-        const records = inRange();
-        const latest = all.length ? new Date(all[all.length - 1].observed_at).getTime() : Date.now();
-        const cutoff = state.range ? latest - state.range * DAY : -Infinity;
-        const windows = fiveHourWindows.filter((window) => new Date(window.peak_observed_at).getTime() >= cutoff);
-        renderSummary(records, windows);
-        renderMultiples(records, windows);
-        renderHeat(records, windows);
-        renderAntigravityRecords(records);
-      };
-
-      const setup = (data) => {
-        all = (Array.isArray(data?.records) ? data.records : [])
-          .filter((record) => record && record.windows && record.observed_at)
-          .map((record) => ({
-            ...record,
-            account_segment: ACCOUNT_BOUNDARIES.filter((boundary) => boundary.provider === record.provider
-              && boundary.bucket === record.bucket && record.observed_at >= boundary.effective_at).length
-          }))
-          .sort((left, right) => left.observed_at.localeCompare(right.observed_at));
-        fiveHourWindows = QuotaView.aggregateFiveHourWindows(all);
-        const months = [...new Set(all.map((record) => hktParts(record.observed_at).month))].sort().reverse();
-        const monthSelect = document.getElementById('month');
-        monthSelect.replaceChildren(el('option', '', '全部月份'), ...months.map((month) => el('option', '', month)));
-        monthSelect.options[0].value = '';
-        monthSelect.addEventListener('change', () => { state.month = monthSelect.value; state.page = 0; renderRecords(); renderAntigravityRecords(); });
-        const providerSelect = document.getElementById('provider-filter');
-        providerSelect.replaceChildren(el('option', '', '全部'), ...PROVIDERS.map((provider) => {
-          const option = el('option', '', provider.label);
-          option.value = provider.id;
-          return option;
-        }));
-        providerSelect.options[0].value = '';
-        providerSelect.addEventListener('change', () => { state.provider = providerSelect.value; state.page = 0; renderRecords(); renderAntigravityRecords(); });
-        for (const button of document.querySelectorAll('[data-range]')) {
-          button.addEventListener('click', () => { state.range = Number(button.dataset.range); renderRanged(); });
-        }
-        document.getElementById('week-prev').addEventListener('click', () => { state.weekOffset -= 1; renderWeek(); });
-        document.getElementById('week-next').addEventListener('click', () => { state.weekOffset += 1; renderWeek(); });
-        renderRanged();
-        renderWeeklyCharts();
-        renderWeek();
-        renderRecords();
-        renderAntigravityRecords();
-      };
-
-      fetch('history.json?cache=' + Date.now(), { cache: 'no-store' })
-        .then((response) => response.ok ? response.json() : Promise.reject(new Error('unavailable')))
-        .then(setup)
-        .catch(() => {
-          document.getElementById('summary').replaceChildren(el('caption', 'note', '使用歷史暫時不可用。'));
-        });
-    })();
-  </script>
-  <script>
+  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#hist-'))jump(document.getElementById(location.hash.slice(1)));});
+  load();
+})((function historyStatistics() {
+  const DAY = 86400000, OFFSET = 8 * 3600000;
+  const day = (t) => new Date(t + OFFSET).toISOString().slice(0, 10);
+  const midnight = (t) => Date.parse(day(t) + 'T00:00:00+08:00');
+  const median = (a) => {
+    if (!a.length) return null;
+    const b = a.slice().sort((x,y) => x-y), m = Math.floor(b.length/2);
+    return b.length % 2 ? b[m] : (b[m-1]+b[m])/2;
+  };
+  function range(records, days, now) {
+    const start = days ? midnight(now) - (days-1)*DAY : -Infinity;
+    return records.filter(r => Number.isFinite(Date.parse(r.observed_at)) && Date.parse(r.observed_at) >= start && Date.parse(r.observed_at) <= now);
+  }
+  function points(records, window) {
+    return records.filter(r => Number.isFinite(r.windows?.[window]) && Number.isFinite(Date.parse(r.observed_at)))
+      .map(r => ({ time: Date.parse(r.observed_at), value:r.windows[window], bucket:r.bucket || '',
+        reset:r.resets_at?.[window] || null, marked:r.reset_markers?.[window]?.detected === true }))
+      .sort((a,b) => a.time-b.time);
+  }
+  function daily(rows) {
+    const map = new Map();
+    for (const p of rows) {
+      const date = day(p.time);
+      if (!map.has(date)) map.set(date, { date, time:p.time, value:p.value, bins:new Set(), resets:new Set(), peakTime:p.time });
+      const d = map.get(date);
+      d.bins.add(Math.floor(((p.time+OFFSET)%DAY)/(3*3600000)));
+      if (p.reset) d.resets.add(p.reset);
+      d.bucket=p.bucket;
+      if (p.value > d.value) { d.value=p.value; d.peakTime=p.time; }
+      if (p.marked) d.marked=true;
+    }
+    return [...map.values()].sort((a,b) => a.date.localeCompare(b.date))
+      .map(d => ({...d, complete:d.bins.size >= 4, reset: d.marked || d.resets.size > 1}));
+  }
+  function windows(rows) {
+    const map = new Map();
+    for (const p of rows) {
+      if (!p.reset || !Number.isFinite(Date.parse(p.reset))) continue;
+      const key = p.bucket + '\0' + p.reset;
+      if (!map.has(key) || p.value > map.get(key).value) map.set(key, p);
+    }
+    return [...map.values()].sort((a,b) => a.time-b.time);
+  }
+  function delay(records, now) {
+    const raw = [...new Set(records.map(r => Date.parse(r.observed_at)).filter(Number.isFinite))].sort((a,b)=>a-b);
+    const times = [];
+    for (const t of raw) {
+      if (times.length && t-times.at(-1)<=10*60000) times[times.length-1]=t;
+      else times.push(t);
+    }
+    if (!times.length) return { delayed:false, provisional:true };
+    const gaps = times.slice(1).map((t,i)=>t-times[i]).slice(-5);
+    const provisional = gaps.length < 3;
+    const threshold = Math.max(6*3600000, provisional ? 0 : median(gaps)*2);
+    return { delayed:now-times.at(-1)>threshold, last:times.at(-1), provisional, threshold };
+  }
+  function stats(records, window, days, now) {
+    const rows = points(records, window);
+    const allPoints = ['five_hour','seven_day','monthly'].flatMap(key=>points(records,key)).sort((a,b)=>a.time-b.time);
+    const daysList = daily(allPoints);
+    const peak = allPoints.length ? allPoints.reduce((a,b)=>b.value>a.value?b:a) : null;
+    const highDays = daysList.filter(d=>d.value>=80);
+    const periods = windows(points(records,'five_hour'));
+    const hits = periods.filter(p=>p.value===100);
+    const span = days || (daysList.length ? Math.round((midnight(daysList.at(-1).time)-midnight(daysList[0].time))/DAY)+1 : 0);
+    const concentrated = highDays.length<3 ? null :
+      midnight(highDays.at(-1).time)-midnight(highDays[0].time)<=7*DAY;
+    return {rows, days:daysList, peak, highDays, hits, span, concentrated,
+      median:median(daysList.map(d=>d.value)), insufficient:daysList.length*2<span,
+      accumulating:daysList.length<7};
+  }
+  const hitCount = d => d.hits.length || (d.peak?.value===100 ? 1 : 0);
+  function compare(a,b) {
+    return Number(a.delay.delayed)-Number(b.delay.delayed) ||
+      (a.delay.delayed && b.delay.delayed ? a.name.localeCompare(b.name,'zh-HK') :
+        hitCount(b.data)-hitCount(a.data) || b.data.highDays.length-a.data.highDays.length ||
+        (b.data.peak?.value??-1)-(a.data.peak?.value??-1) || a.name.localeCompare(b.name,'zh-HK'));
+  }
+  function heat(rows) {
+    const cells = Array(8).fill(null);
+    for (const p of rows) {
+      const i = Math.floor(((p.time+OFFSET)%DAY)/(3*3600000));
+      cells[i] = cells[i] === null ? p.value : Math.max(cells[i],p.value);
+    }
+    return cells;
+  }
+  return {day,midnight,median,range,points,daily,windows,delay,stats,hitCount,compare,heat};
+})(),
+["claude-2","grok-bot"], {"used_pct":13,"observed_at":"2026-12-22T10:05:44Z"},
+[{"provider":"claude","bucket":"account","effective_at":"2026-10-11T10:54:05Z"}]);
+</script><script>
     (() => {
       const button = document.getElementById('theme-toggle');
       if (!button) return;
@@ -1034,6 +559,4 @@
       });
       paint();
     })();
-  </script>
-</body>
-</html>
+  </script></body></html>
