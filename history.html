@@ -153,7 +153,8 @@
 .history-main { --heat-ink-dark:#0e1116; --heat-ink-light:#fff; }
 .history-header { flex-wrap:wrap; }
 .history-actions { flex-wrap:wrap; }
-.history-actions .theme-toggle { white-space:nowrap; }
+.history-actions .theme-toggle { white-space:nowrap; display:inline-flex; flex-wrap:nowrap; align-items:center; justify-content:center; min-height:44px; }
+.history-actions { flex-wrap:nowrap; }
 .hist-heat-row > :first-child { overflow-wrap:anywhere; min-width:0; }
 @media(max-width:480px) {
   .hist-range { flex-wrap:wrap; overflow:visible; }
@@ -182,7 +183,7 @@
 <details class="hist-detail"><summary>方法區</summary>
 <p>有資料日：香港日期內至少一筆有效讀數；無資料日不當 0%。達高位日：當日任一已採樣讀數 ≥80%。</p>
 <p>撞頂：同服務、額度組及 5 小時重設時間的週期內，任一讀數達 100% 計一次；缺重設時間不計。只有其他窗口達 100% 時寫「曾達 100%」，排序及結論按至少一次計。採樣可能漏記短峰。</p>
-<p>觀測日中位以每日最高值計算。少於 7 個有資料日只列峰值。期間統計只計所選日期。</p>
+<p>觀測日中位以每日最高值計算。服務全部歷史少於 7 個有資料日列為資料累積中。期間統計只計所選日期，無資料日不計。</p>
 <p>同服務相隔不超過 10 分鐘的讀數視為同次收集。更新延遲門檻為最近 5 次收集間隔中位數的兩倍，最低 6 小時；少於 3 次間隔暫用 6 小時。少於 4 個三小時時段有採樣時標示部分觀測。</p></details>
 <details class="hist-detail"><summary id="hist-inactive">已停用／無近期資料</summary><p id="hist-inactive-list"></p></details>
 </main>
@@ -287,7 +288,7 @@
       const delay=calc.delay(full,now);
       const window=rows.some(r=>Number.isFinite(r.windows?.seven_day))?'seven_day':
         rows.some(r=>Number.isFinite(r.windows?.five_hour))?'five_hour':'monthly';
-      const data=calc.stats(rows,window,days,now);
+      const data=calc.stats(rows,window,days,now,full);
       // Five-hour hits always use five-hour reset boundaries, even for weekly cards.
       data.hits=calc.windows(calc.points(rows,'five_hour')).filter(p=>p.value===100);
       const entry={id,name:names[id],window,data,delay,rows};
@@ -320,10 +321,10 @@
       const short=pending.filter(e=>e.data.peak?.value>=80).sort(calc.compare)[0];
       const late=ordered.filter(e=>e.delay.delayed&&e.data.peak?.value>=80).sort((a,b)=>a.name.localeCompare(b.name,'zh-HK'))[0];
       const others=ordered.filter(e=>e!==best&&!e.delay.delayed&&e.data.peak?.value>=80).length;
-      if(short)conclusion.append(el('p','hist-muted','資料不足 · '+short.name+' · 僅 '+short.data.days.length+'/7 日 · 最高 '+pct(short.data.peak.value)));
+      if(short)conclusion.append(el('p','hist-muted','資料不足 · '+short.name+' · 僅 '+short.data.historyDays+'/7 日 · 最高 '+pct(short.data.peak.value)));
       else if(late)conclusion.append(el('p','hist-muted','延遲 · '+late.name+' · 截至 '+stamp(late.delay.last)+' · '+(calc.hitCount(late.data)?'撞頂至少 '+calc.hitCount(late.data)+' 次':'最高 '+pct(late.data.peak.value))));
       else if(others)conclusion.append(el('p','hist-muted','另 '+others+' 項達 80%'));
-    } else conclusion.append(el('p','hist-muted','此範圍未有正常服務資料。'));
+    } else conclusion.append(el('p','hist-muted',calc.emptyMessage(ordered,pending)));
     for(const [group,list] of (flip?[['5 小時',five],['7 日',weekly]]:[['7 日',weekly],['5 小時',five]]).concat([['月度',monthly]])) {
       if(!list.length)continue;
       const section=el('section','hist-group');section.append(el('h2','',group));
@@ -498,7 +499,7 @@
     const threshold = Math.max(6*3600000, provisional ? 0 : median(gaps)*2);
     return { delayed:now-times.at(-1)>threshold, last:times.at(-1), provisional, threshold };
   }
-  function stats(records, window, days, now) {
+  function stats(records, window, days, now, historyRecords=records) {
     const rows = points(records, window);
     const allPoints = ['five_hour','seven_day','monthly'].flatMap(key=>points(records,key)).sort((a,b)=>a.time-b.time);
     const daysList = daily(allPoints);
@@ -509,11 +510,14 @@
     const span = days || (daysList.length ? Math.round((midnight(daysList.at(-1).time)-midnight(daysList[0].time))/DAY)+1 : 0);
     const concentrated = highDays.length<3 ? null :
       midnight(highDays.at(-1).time)-midnight(highDays[0].time)<=7*DAY;
-    return {rows, days:daysList, peak, highDays, hits, span, concentrated,
+    const historyDays=new Set(['five_hour','seven_day','monthly'].flatMap(key=>points(historyRecords,key)).map(p=>day(p.time))).size;
+    return {rows, days:daysList, peak, highDays, hits, span, concentrated, historyDays,
       median:median(daysList.map(d=>d.value)), insufficient:daysList.length*2<span,
-      accumulating:daysList.length<7};
+      accumulating:historyDays<7};
   }
   const hitCount = d => d.hits.length || (d.peak?.value===100 ? 1 : 0);
+  const emptyMessage = (ordered, pending) => ordered.length ? '各服務更新延遲，以下為最後讀數。' :
+    pending.length ? '現有資料仍在累積，以下為已採樣讀數。' : '此範圍未有正常服務資料。';
   function chartTitle(window, perWindow=false) {
     if(window==='five_hour') return '5 小時用量 · '+(perWindow?'每輪':'每日')+'最高（已採樣）';
     if(window==='seven_day') return '7 日用量 · 每日最高（已採樣）';
@@ -543,9 +547,9 @@
     }
     return cells;
   }
-  return {day,midnight,median,range,points,daily,windows,delay,stats,hitCount,chartTitle,bars,compare,heat};
+  return {day,midnight,median,range,points,daily,windows,delay,stats,hitCount,emptyMessage,chartTitle,bars,compare,heat};
 })(),
-["claude-2","grok-bot"], {"used_pct":14,"observed_at":"2026-12-22T14:16:10Z"},
+["claude-2","claude-pc","grok-bot"], {"used_pct":14,"observed_at":"2026-12-22T14:16:10Z"},
 [{"provider":"claude","bucket":"account","effective_at":"2026-10-11T10:54:05Z"}]);
 </script><script>
     (() => {
