@@ -68,10 +68,19 @@ function addExamples(card,label,values){
   for(const value of values){const item=document.createElement('li');item.textContent=value;list.append(item)}
   section.append(list);card.append(section);
 }
+function appendFormattedText(target,text){
+  const pattern=/(?<![\w*\\])\*([^*\s](?:[^*\n]*?[^*\s])?)\*(?![\w*])/g;let cursor=0,match;
+  while((match=pattern.exec(text))){
+    if(!/[\p{L}]/u.test(match[1]) || /[=+×÷^]/.test(match[1]))continue;
+    target.append(document.createTextNode(text.slice(cursor,match.index)));
+    const em=document.createElement('em');em.textContent=match[1];target.append(em);cursor=pattern.lastIndex;
+  }
+  target.append(document.createTextNode(text.slice(cursor)));
+}
 function appendLinkedText(target,text){
   const pattern=/\[([^\]]+)\]\((https:\/\/[^)]+)\)/g;let cursor=0,match;
-  while((match=pattern.exec(text))){target.append(document.createTextNode(text.slice(cursor,match.index)));const link=document.createElement('a');link.textContent=match[1];link.href=match[2];link.target='_blank';link.rel='noopener noreferrer';target.append(link);cursor=pattern.lastIndex}
-  target.append(document.createTextNode(text.slice(cursor)));
+  while((match=pattern.exec(text))){appendFormattedText(target,text.slice(cursor,match.index));const link=document.createElement('a');appendFormattedText(link,match[1]);link.href=match[2];link.target='_blank';link.rel='noopener noreferrer';target.append(link);cursor=pattern.lastIndex}
+  appendFormattedText(target,text.slice(cursor));
 }
 function render(){
   const selectedLevel=byId('level').value,selectedStage=byId('stage').value,selectedMedia=byId('media').value,query=byId('search').value.trim().toLocaleLowerCase();
