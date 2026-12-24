@@ -96,6 +96,7 @@
 .history-main > * { min-width:0; }
 .hist-range { display:flex; gap:6px; overflow-x:auto; }
 .hist-range button { flex:0 0 auto; }
+.hist-heat-controls { display:flex; flex-wrap:wrap; gap:8px 16px; }
 .hist-range button[aria-pressed="true"] { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
 .history-main :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
 .hist-conclusion-button { width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; border:1px solid var(--line-2); border-left:4px solid var(--meter-high); border-radius:8px; background:var(--card); color:var(--text); font:inherit; font-weight:650; padding:6px 10px; cursor:pointer; }
@@ -178,9 +179,13 @@
 <p class="hist-note">達高位 80–99% · 撞頂 100% · 數字為所選期間已採樣最高值</p>
 <div id="history-content"></div><div id="hist-accum"></div>
 <section><h2>時段熱圖</h2>
-<div class="hist-range" role="group" aria-label="熱圖統計方式">
+<div class="hist-heat-controls"><div class="hist-range" role="group" aria-label="熱圖統計方式">
 <button type="button" data-heat-mode="max" aria-pressed="true">最高</button>
 <button type="button" data-heat-mode="average" aria-pressed="false">平均</button></div>
+<div class="hist-range" role="group" aria-label="熱圖窗口">
+<button type="button" data-heat-window="all" aria-pressed="true">全部</button>
+<button type="button" data-heat-window="seven_day" aria-pressed="false">7日</button>
+<button type="button" data-heat-window="five_hour" aria-pressed="false">5小時</button></div></div>
 <p class="hist-note" id="hist-heat-note">— 無記錄 · 每格＝該時段最高值</p>
 <div id="hist-heat" class="hist-heat"></div></section>
 <details class="hist-detail"><summary>明細</summary><div id="hist-records"></div></details>
@@ -195,7 +200,7 @@
 <script>
 (function installHistoryDashboard(calc, disabled, actions, boundaries = []) {
   const DAY=86400000;
-  const names={chatgpt:'ChatGPT',claude:'Claude','claude-2':'Claude（帳號 2）','claude-pc':'Claude（PC 帳號）',
+  const names={chatgpt:'ChatGPT',claude:'Claude',
     gemini:'Gemini',minimax:'MiniMax',copilot:'GitHub Copilot',antigravity:'Antigravity','grok-bot':'Grok Bot','github-actions':'GitHub Actions'};
   const el=(tag,cls='',text)=>{const n=document.createElement(tag); if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const svg=(tag,attrs)=>{const n=document.createElementNS(['http:','','www.w3.org','2000','svg'].join('/'),tag);
@@ -206,7 +211,9 @@
   const root=document.getElementById('history-content'), conclusion=document.getElementById('history-conclusion');
   const buttons=[...document.querySelectorAll('[data-range]')];
   const heatButtons=[...document.querySelectorAll('[data-heat-mode]')];
-  let heatMode='max', heatEntries=[];
+  const heatWindowButtons=[...document.querySelectorAll('[data-heat-window]')];
+  let heatMode='max', heatWindow='all', heatEntries=[], heatReady=false;
+  try { const saved=localStorage.getItem('vo-history-heat-window');if(['all','seven_day','five_hour'].includes(saved))heatWindow=saved; } catch {}
   try { const saved=localStorage.getItem('vo-history-heat');if(['max','average'].includes(saved))heatMode=saved; } catch {}
   let all=[], days=30, selected=null;
   const allowed=[7,30,90,0];
@@ -286,6 +293,7 @@
   }
   function renderHeat() {
     for(const b of heatButtons)b.setAttribute('aria-pressed',String(b.dataset.heatMode===heatMode));
+    for(const b of heatWindowButtons)b.setAttribute('aria-pressed',String(b.dataset.heatWindow===heatWindow));
     const note=document.getElementById('hist-heat-note');
     if(note)note.textContent=heatMode==='average'?'— 無記錄 · 每格＝每日該時段最高值的平均':'— 無記錄 · 每格＝該時段最高值';
     const heat=document.getElementById('hist-heat');heat.replaceChildren();
@@ -294,8 +302,10 @@
     headings.append(el('span','','香港時間'));
     for(let i=0;i<8;i++)headings.append(el('span','',i*3+'–'+(i+1)*3));
     heat.append(headings);
-    for(const e of heatEntries) for(const window of ['seven_day','five_hour','monthly']) {
+    let rowCount=0;
+    for(const e of heatEntries) for(const window of calc.heatWindowKeys(heatWindow)) {
       const points=calc.points(e.rows,window);if(!points.length)continue;
+      rowCount++;
       const line=el('div','hist-heat-row'), name=el('span','hist-heat-name');
       name.append(el('span','',e.name),el('span','',window==='seven_day'?'7日':window==='five_hour'?'5小時':'月度'));line.append(name);
       for(const [i,v] of (heatMode==='average'?calc.heatAverage(points):calc.heat(points)).entries()) {
@@ -304,6 +314,8 @@
         cell.setAttribute('aria-label',e.name+' '+i*3+'–'+(i+1)*3+' 時 '+(heatMode==='average'?'平均 ':'最高 ')+(v===null?'無記錄':pct(v)));line.append(cell);
       }heat.append(line);
     }
+    const empty=heatReady && calc.heatWindowEmptyMessage(heatWindow,rowCount);
+    if(empty)heat.append(el('p','hist-note',empty));
     for(const cell of heat.querySelectorAll('.hist-heat-cell')) {
       const rgb=getComputedStyle(cell).backgroundColor.match(/[\d.]+/g)?.map(Number);
       if(rgb && rgb.length>=3) {
@@ -410,7 +422,7 @@
         row.append(title,el('p','hist-muted','有資料 '+e.data.days.length+' 日 · 最高 '+pct(e.data.peak.value)));det.append(row);
       }accum.append(det);
     }
-    heatEntries=ordered;renderHeat();
+    heatEntries=ordered;heatReady=true;renderHeat();
     const detail=document.getElementById('hist-records');detail.replaceChildren();
     const table=el('table'), body=el('tbody');
     const head=el('thead'), header=el('tr');
@@ -453,6 +465,10 @@
   for(const b of heatButtons)b.addEventListener('click',()=>{
     const mode=b.dataset.heatMode;if(!['max','average'].includes(mode))return;
     heatMode=mode;try{localStorage.setItem('vo-history-heat',mode);}catch{}renderHeat();
+  });
+  for(const b of heatWindowButtons)b.addEventListener('click',()=>{
+    const mode=b.dataset.heatWindow;if(!['all','seven_day','five_hour'].includes(mode))return;
+    heatWindow=mode;try{localStorage.setItem('vo-history-heat-window',mode);}catch{}renderHeat();
   });
   if(heatButtons.length)renderHeat();
   days=getDays();
@@ -575,9 +591,16 @@
     }
     return cells.map(dates=>dates.size ? [...dates.values()].reduce((a,b)=>a+b,0)/dates.size : null);
   }
-  return {day,midnight,median,range,points,daily,windows,delay,stats,hitCount,emptyMessage,chartTitle,bars,compare,heat,heatAverage};
+  function heatWindowKeys(mode) {
+    return mode==='seven_day' ? ['seven_day'] : mode==='five_hour' ? ['five_hour'] : ['seven_day','five_hour','monthly'];
+  }
+  function heatWindowEmptyMessage(mode, rowCount) {
+    if(rowCount || mode==='all')return '';
+    return mode==='seven_day' ? '此範圍未有 7 日讀數' : mode==='five_hour' ? '此範圍未有 5 小時讀數' : '';
+  }
+  return {day,midnight,median,range,points,daily,windows,delay,stats,hitCount,emptyMessage,chartTitle,bars,compare,heat,heatAverage,heatWindowKeys,heatWindowEmptyMessage};
 })(),
-["claude-2","claude-pc","grok-bot"], {"used_pct":16,"observed_at":"2026-12-23T14:46:37Z"},
+["grok-bot"], {"used_pct":16,"observed_at":"2026-12-23T14:46:37Z"},
 [{"provider":"claude","bucket":"account","effective_at":"2026-10-11T10:54:05Z"}]);
 </script><script>
     (() => {

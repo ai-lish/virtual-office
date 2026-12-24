@@ -198,8 +198,6 @@ footer span { font-family:var(--mono);}
 .usage-legend .lg-high { background:var(--meter-high);}
 [data-provider="chatgpt"] { --provider:var(--p-chatgpt);}
 [data-provider="claude"] { --provider:var(--p-claude);}
-[data-provider="claude-2"] { --provider:var(--p-claude);}
-[data-provider="claude-pc"] { --provider:var(--p-claude);}
 [data-provider="gemini"] { --provider:var(--p-gemini);}
 [data-provider="minimax"] { --provider:var(--p-minimax);}
 [data-provider="copilot"] { --provider:var(--p-copilot);}
@@ -830,17 +828,7 @@ small.level-high { color:var(--meter-high);}
 <footer>Build-time sanitized deployment · <span>2026-12-24T10:00:00.000Z</span></footer>
 <script>
 
-const PROVIDERS = [
-{ id: 'chatgpt', label: 'ChatGPT' },
-{ id: 'claude', label: 'Claude' },
-{ id: 'claude-2', label: 'Claude（帳號 2）' },
-{ id: 'claude-pc', label: 'Claude（PC 帳號）' },
-{ id: 'gemini', label: 'Gemini' },
-{ id: 'minimax', label: 'MiniMax' },
-{ id: 'copilot', label: 'GitHub Copilot' },
-{ id: 'antigravity', label: 'Antigravity' },
-{ id: 'grok-bot', label: 'Grok Bot' }
-];
+const PROVIDERS = [{"id":"chatgpt","label":"ChatGPT"},{"id":"claude","label":"Claude"},{"id":"gemini","label":"Gemini"},{"id":"minimax","label":"MiniMax"},{"id":"copilot","label":"GitHub Copilot"},{"id":"antigravity","label":"Antigravity"},{"id":"grok-bot","label":"Grok Bot"}];
 const WINDOW_LABELS = { five_hour: '5 小時', seven_day: '7 日', monthly: '本月' };
 const BUCKET_LABELS = { antigravity: { 'gemini-models': 'Gemini 模型', 'third-party-models': 'Claude／GPT 模型' } };
 const bucketName = (provider, bucket) => BUCKET_LABELS[provider]?.[bucket] || bucket || '用量';
@@ -1042,7 +1030,7 @@ window.addEventListener('offline', updateOnline);
 updateOnline();
 load();
 })({ PROVIDERS, WINDOW_LABELS, bucketName, el, clamp, formatPct, hkt,
-disabled: ["claude-2","claude-pc","grok-bot"], actions: {"minutes":482,"used_pct":16,"source":"estimate","observed_at":"2026-12-23T14:46:37Z","resets_at":"2027-01-01T00:00:00Z"},
+disabled: ["grok-bot"], actions: {"minutes":482,"used_pct":16,"source":"estimate","observed_at":"2026-12-23T14:46:37Z","resets_at":"2027-01-01T00:00:00Z"},
 homeUsageState: function homeUsageState(observed, rows, now) {
 const age = now - Date.parse(observed);
 if (!Number.isFinite(age) || age < 0) return 'expired';
