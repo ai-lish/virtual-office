@@ -87,6 +87,10 @@ const CLAUDE_PC_DEPLOYMENT_PROVIDER_IDS = new Set([
 const CLAUDE_2_DEPLOYMENT_PROVIDER_IDS = new Set([
   'chatgpt', 'claude', 'claude-2', 'gemini', 'minimax', 'copilot', 'antigravity'
 ]);
+// Accept the single-Claude provider output from private PR #117.
+const SINGLE_CLAUDE_DEPLOYMENT_PROVIDER_IDS = new Set([
+  'chatgpt', 'claude', 'gemini', 'minimax', 'copilot', 'antigravity', 'grok-bot'
+]);
 const ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS = new Set([
   'chatgpt', 'claude', 'gemini', 'minimax', 'copilot', 'antigravity'
 ]);
@@ -94,6 +98,7 @@ const ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS = new Set([
 const LEGACY_PUBLIC_PROVIDER_IDS = new Set(['chatgpt', 'claude', 'gemini', 'minimax', 'copilot']);
 const APPROVED_PROVIDER_SETS = [
   new Set(PUBLIC_PROVIDERS.keys()), CLAUDE_PC_DEPLOYMENT_PROVIDER_IDS, CLAUDE_2_DEPLOYMENT_PROVIDER_IDS,
+  SINGLE_CLAUDE_DEPLOYMENT_PROVIDER_IDS,
   ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS, LEGACY_PUBLIC_PROVIDER_IDS
 ];
 const PUBLIC_WINDOWS = new Set(['five_hour', 'seven_day', 'monthly']);
