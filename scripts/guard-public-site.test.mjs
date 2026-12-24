@@ -496,6 +496,17 @@ function grokBotProjection() {
   return { providers, history };
 }
 
+function singleClaudeProjection() {
+  const projection = grokBotProjection();
+  projection.providers.providers = projection.providers.providers.filter(
+    (provider) => provider.id !== 'claude-2' && provider.id !== 'claude-pc'
+  );
+  projection.history.records = projection.history.records.filter(
+    (record) => record.provider !== 'claude-2' && record.provider !== 'claude-pc'
+  );
+  return projection;
+}
+
 test('accepts the nine-provider deployment with Claude PC', async () => {
   const { providers, history } = grokBotProjection();
   addClaudePcProjection(providers, history);
@@ -511,6 +522,15 @@ test('keeps the current eight-provider deployment valid before Claude PC is publ
   assert.equal(providers.providers.some((provider) => provider.id === 'claude-pc'), false);
   assert.equal(history.records.some((record) => record.provider === 'claude-pc'), false);
   assert.equal(providers.providers.length, 8);
+  const result = await runGuard({ providers, history });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('accepts the seven-provider deployment with one Claude', async () => {
+  const { providers, history } = singleClaudeProjection();
+  assert.deepEqual(providers.providers.map((provider) => provider.id).sort(), [
+    'antigravity', 'chatgpt', 'claude', 'copilot', 'gemini', 'grok-bot', 'minimax'
+  ]);
   const result = await runGuard({ providers, history });
   assert.equal(result.status, 0, result.stderr);
 });
@@ -635,8 +655,16 @@ test('rejects Antigravity windows other than seven_day', async () => {
 
 test('keeps the provider allowlist closed during the transition', async () => {
   const { providers, history } = grokBotProjection();
-  providers.providers = providers.providers.filter((provider) => provider.id !== 'claude-2');
+  providers.providers = providers.providers.filter((provider) => provider.id !== 'copilot');
   let result = await runGuard({ providers, history });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /providers\.json must list exactly the approved providers/);
+
+  const withUnapprovedClaudePc = singleClaudeProjection();
+  addClaudePcProjection(withUnapprovedClaudePc.providers, withUnapprovedClaudePc.history);
+  assert.equal(withUnapprovedClaudePc.providers.providers.some((provider) => provider.id === 'claude-2'), false);
+  assert.equal(withUnapprovedClaudePc.providers.providers.some((provider) => provider.id === 'claude-pc'), true);
+  result = await runGuard(withUnapprovedClaudePc);
   assert.notEqual(result.status, 0);
   assert.match(result.stderr, /providers\.json must list exactly the approved providers/);
 
