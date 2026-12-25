@@ -368,6 +368,19 @@ small.level-high { color:var(--meter-high);}
 <div id="project-empty" hidden><span></span> <button id="clear-search" type="button">清除搜尋</button>
 <button id="clear-filter" type="button">清除分類</button></div>
 <div class="project-grid">
+<div class="project-entry" data-project-card data-category="virtual-office" data-project-id="virtual-office">
+<a class="project-card project-link" data-category="virtual-office" id="virtual-office" href="https://ai-lish.github.io/virtual-office/" target="_blank" rel="noreferrer">
+<div class="project-card-head"><span class="project-tile" aria-hidden="true">虛</span><div class="project-card-title"><h3>虛擬辦公室</h3><span class="project-category">virtual-office</span></div></div>
+<div class="project-card-meta"><span class="project-date">virtual-office · 12-25</span>
+</div>
+</a>
+<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-virtual-office" aria-label="查閱 虛擬辦公室 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
+<template id="project-intro-template-virtual-office">
+<p class="project-intro-usage">搜尋或篩選公開專案。</p>
+<ul class="project-intro-details"><li>適用對象：想查找 AI-Lish 公開專案入口的訪客。</li><li>開始：用搜尋框輸入名稱，或按分類篩選。</li><li>功能：提供專案、GAS 入口、AI 用量及 Skills 用途索引。</li><li>注意：只顯示頁面列出的公開入口及摘要。</li></ul>
+<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#virtual-office">全部使用簡介</a></div>
+</template>
+</div>
 <div class="project-entry" data-project-card data-category="tools" data-project-id="local-tools">
 <a class="project-card project-link" data-category="tools" id="local-tools" href="https://ai-lish.github.io/local-tools/" target="_blank" rel="noreferrer">
 <div class="project-card-head"><span class="project-tile" aria-hidden="true">L</span><div class="project-card-title"><h3>Local Tools</h3><span class="project-category">小工具</span></div></div>
@@ -405,19 +418,6 @@ small.level-high { color:var(--meter-high);}
 <p class="project-intro-usage">選年級或課題瀏覽數學內容。</p>
 <ul class="project-intro-details"><li>適用對象：按年級瀏覽數學學習內容的訪客。</li><li>開始：選擇中一至中六或 M2。</li><li>功能：按課題瀏覽互動材料，亦可開啟考試專區。</li><li>注意：材料依頁面分類提供。</li></ul>
 <div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#ai-learning">全部使用簡介</a></div>
-</template>
-</div>
-<div class="project-entry" data-project-card data-category="virtual-office" data-project-id="virtual-office">
-<a class="project-card project-link" data-category="virtual-office" id="virtual-office" href="https://ai-lish.github.io/virtual-office/" target="_blank" rel="noreferrer">
-<div class="project-card-head"><span class="project-tile" aria-hidden="true">虛</span><div class="project-card-title"><h3>虛擬辦公室</h3><span class="project-category">virtual-office</span></div></div>
-<div class="project-card-meta"><span class="project-date">virtual-office · 12-24</span>
-</div>
-</a>
-<button type="button" class="project-intro-trigger" data-project-intro-trigger data-template-id="project-intro-template-virtual-office" aria-label="查閱 虛擬辦公室 使用簡介" aria-expanded="false" aria-controls="project-intro-dialog-content"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14"/></svg></button>
-<template id="project-intro-template-virtual-office">
-<p class="project-intro-usage">搜尋或篩選公開專案。</p>
-<ul class="project-intro-details"><li>適用對象：想查找 AI-Lish 公開專案入口的訪客。</li><li>開始：用搜尋框輸入名稱，或按分類篩選。</li><li>功能：提供專案、GAS 入口、AI 用量及 Skills 用途索引。</li><li>注意：只顯示頁面列出的公開入口及摘要。</li></ul>
-<div class="project-intro-links"><a data-project-intro-open href="#">開啟專案</a><a href="/virtual-office/usage/#virtual-office">全部使用簡介</a></div>
 </template>
 </div>
 <div class="project-entry" data-project-card data-category="gas" data-project-id="gas-student-portal">
@@ -825,7 +825,7 @@ small.level-high { color:var(--meter-high);}
 <div class="project-intro-dialog-head"><h2 class="project-intro-dialog-title" id="project-intro-dialog-title">使用簡介</h2><button type="button" class="project-intro-close" data-project-intro-close aria-label="關閉使用簡介" autofocus>關閉</button></div>
 <div class="project-intro-dialog-content" id="project-intro-dialog-content"></div>
 </dialog>
-<footer>Build-time sanitized deployment · <span>2026-12-25T00:00:00.000Z</span></footer>
+<footer>Build-time sanitized deployment · <span>2026-12-25T03:00:00.000Z</span></footer>
 <script>
 
 const PROVIDERS = [{"id":"chatgpt","label":"ChatGPT"},{"id":"claude","label":"Claude"},{"id":"gemini","label":"Gemini"},{"id":"minimax","label":"MiniMax"},{"id":"copilot","label":"GitHub Copilot"},{"id":"antigravity","label":"Antigravity"},{"id":"grok-bot","label":"Grok Bot"}];
