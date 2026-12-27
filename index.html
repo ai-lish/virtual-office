@@ -34,7 +34,7 @@ color-scheme:dark;
 --chart-guide:rgba(255,255,255,.12);--chart-baseline:rgba(255,255,255,.25);
 --filter-selected:rgba(108,168,255,.2);--tooltip-edge:rgba(255,255,255,.2);
 --heat-empty:rgba(255,255,255,.04);--shadow:rgba(0,0,0,.4);
---p-chatgpt:#3987e5;--p-claude:#d95926;--p-gemini:#199e70;--p-minimax:#c98500;--p-copilot:#d55181;--p-antigravity:#a4d65e;--p-grok-bot:#a993ff;
+--p-chatgpt:#3987e5;--p-claude:#d95926;--p-gemini:#199e70;--p-minimax:#c98500;--p-copilot:#d55181;--p-antigravity:#a4d65e;--p-muse:#74d8c2;--p-grok-bot:#a993ff;
 --heat-1:#184f95;--heat-2:#1c5cab;--heat-3:#256abf;--heat-4:#2a78d6;--heat-5:#3987e5;
 --heat-6:#5598e7;--heat-7:#6da7ec;--heat-8:#86b6ef;--heat-9:#9ec5f4;--heat-10:#cde2fb;
 --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
@@ -57,7 +57,7 @@ color-scheme:light;
 --chart-guide:rgba(22,33,62,.18);--chart-baseline:rgba(22,33,62,.25);
 --filter-selected:rgba(31,111,178,.2);--tooltip-edge:rgba(22,33,62,.2);
 --heat-empty:#eef0f4;--shadow:rgba(15,33,62,.16);
---p-chatgpt:#3987e5;--p-claude:#d95926;--p-gemini:#199e70;--p-minimax:#b37600;--p-copilot:#d55181;--p-antigravity:#204020;--p-grok-bot:#5b3fd1;
+--p-chatgpt:#3987e5;--p-claude:#d95926;--p-gemini:#199e70;--p-minimax:#b37600;--p-copilot:#d55181;--p-antigravity:#204020;--p-muse:#0a7165;--p-grok-bot:#5b3fd1;
 --heat-1:#d4e4f9;--heat-2:#bcd5f5;--heat-3:#a1c3f0;--heat-4:#83afe9;--heat-5:#6599e0;
 --heat-6:#4a83d4;--heat-7:#356dc2;--heat-8:#285aa9;--heat-9:#1e498e;--heat-10:#163a73;
 }
@@ -78,7 +78,7 @@ color-scheme:light;
 --chart-guide:rgba(22,33,62,.18);--chart-baseline:rgba(22,33,62,.25);
 --filter-selected:rgba(31,111,178,.2);--tooltip-edge:rgba(22,33,62,.2);
 --heat-empty:#eef0f4;--shadow:rgba(15,33,62,.16);
---p-chatgpt:#3987e5;--p-claude:#d95926;--p-gemini:#199e70;--p-minimax:#b37600;--p-copilot:#d55181;--p-antigravity:#204020;--p-grok-bot:#5b3fd1;
+--p-chatgpt:#3987e5;--p-claude:#d95926;--p-gemini:#199e70;--p-minimax:#b37600;--p-copilot:#d55181;--p-antigravity:#204020;--p-muse:#0a7165;--p-grok-bot:#5b3fd1;
 --heat-1:#d4e4f9;--heat-2:#bcd5f5;--heat-3:#a1c3f0;--heat-4:#83afe9;--heat-5:#6599e0;
 --heat-6:#4a83d4;--heat-7:#356dc2;--heat-8:#285aa9;--heat-9:#1e498e;--heat-10:#163a73;
 } }
@@ -202,6 +202,7 @@ footer span { font-family:var(--mono);}
 [data-provider="minimax"] { --provider:var(--p-minimax);}
 [data-provider="copilot"] { --provider:var(--p-copilot);}
 [data-provider="antigravity"] { --provider:var(--p-antigravity);}
+[data-provider="muse"] { --provider:var(--p-muse);}
 [data-provider="grok-bot"] { --provider:var(--p-grok-bot);}
 @media(max-width:400px) { .skill-list li { grid-template-columns:minmax(0,1fr);} }
 main { width:min(1200px,100%);padding:12px 16px 32px;gap:22px;}
@@ -838,10 +839,10 @@ small.level-high { color:var(--meter-high);}
 <div class="project-intro-dialog-head"><h2 class="project-intro-dialog-title" id="project-intro-dialog-title">使用簡介</h2><button type="button" class="project-intro-close" data-project-intro-close aria-label="關閉使用簡介" autofocus>關閉</button></div>
 <div class="project-intro-dialog-content" id="project-intro-dialog-content"></div>
 </dialog>
-<footer>Build-time sanitized deployment · <span>2026-12-27T20:00:00.000Z</span></footer>
+<footer>Build-time sanitized deployment · <span>2026-12-27T23:00:00.000Z</span></footer>
 <script>
 
-const PROVIDERS = [{"id":"chatgpt","label":"ChatGPT"},{"id":"claude","label":"Claude"},{"id":"gemini","label":"Gemini"},{"id":"minimax","label":"MiniMax"},{"id":"copilot","label":"GitHub Copilot"},{"id":"antigravity","label":"Antigravity"},{"id":"grok-bot","label":"Grok Bot"}];
+const PROVIDERS = [{"id":"chatgpt","label":"ChatGPT"},{"id":"claude","label":"Claude"},{"id":"gemini","label":"Gemini"},{"id":"minimax","label":"MiniMax"},{"id":"copilot","label":"GitHub Copilot"},{"id":"antigravity","label":"Antigravity"},{"id":"muse","label":"Muse"},{"id":"grok-bot","label":"Grok Bot"}];
 const WINDOW_LABELS = { five_hour: '5 小時', seven_day: '7 日', monthly: '本月' };
 const BUCKET_LABELS = { antigravity: { 'gemini-models': 'Gemini 模型', 'third-party-models': 'Claude／GPT 模型' } };
 const bucketName = (provider, bucket) => BUCKET_LABELS[provider]?.[bucket] || bucket || '用量';
