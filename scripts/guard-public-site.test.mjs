@@ -379,6 +379,98 @@ test('accepts Antigravity seven-day percentages and reset peaks with one decimal
   assert.equal(result.status, 0, result.stderr);
 });
 
+test('accepts the existing exact provider set and the same set with Muse', async () => {
+  let providers = projectProvidersV2(legacyProviders);
+  let history = projectHistoryV2(legacyHistory);
+  let result = await runGuard({ providers, history });
+  assert.equal(result.status, 0, result.stderr);
+
+  ({ providers, history } = addMuseProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  ));
+  result = await runGuard({ providers, history });
+  assert.equal(result.status, 0, result.stderr);
+
+  const emptyMuse = projectProvidersV2(legacyProviders);
+  emptyMuse.providers.push({ id: 'muse', label: 'Muse', observed_at: null, buckets: [] });
+  result = await runGuard({ providers: emptyMuse, history: projectHistoryV2(legacyHistory) });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('does not accept a partial known provider set with Muse', async () => {
+  const projection = addMuseProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  );
+  projection.providers.providers = projection.providers.providers.filter((provider) => provider.id !== 'copilot');
+  const result = await runGuard(projection);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /providers\.json must list exactly the approved providers/);
+});
+
+test('Muse accepts only an integer seven_day window in providers and history', async () => {
+  for (const source of ['providers', 'history']) {
+    const projection = addMuseProjection(
+      projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+    );
+    const target = source === 'providers'
+      ? projection.providers.providers.find((provider) => provider.id === 'muse').buckets[0]
+      : projection.history.records.find((record) => record.provider === 'muse');
+    target.windows.five_hour = 1;
+    target.resets_at.five_hour = null;
+    target.reset_markers.five_hour = {
+      detected: false,
+      manual: false,
+      pre_reset_peak_pct: null,
+      pre_reset_observed_at: null
+    };
+    const result = await runGuard(projection);
+    assert.notEqual(result.status, 0);
+    assert.match(result.stderr, new RegExp(`${source}\\.json Muse records must contain only the seven_day window`));
+  }
+});
+
+test('Muse rejects fractional percentages and private reset_date metadata', async () => {
+  let projection = addMuseProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  );
+  projection.providers.providers.find((provider) => provider.id === 'muse').buckets[0].windows.seven_day = 11.5;
+  let result = await runGuard(projection);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /window values must be integers between 0 and 100/);
+
+  projection = addMuseProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  );
+  projection.history.records.find((record) => record.provider === 'muse').windows.seven_day = 11.5;
+  result = await runGuard(projection);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /window values must be integers between 0 and 100/);
+
+  projection = addMuseProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  );
+  projection.history.records.find((record) => record.provider === 'muse').reset_markers.seven_day.pre_reset_peak_pct = 11.5;
+  result = await runGuard(projection);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /reset peak is invalid/);
+
+  projection = addMuseProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  );
+  projection.providers.providers.find((provider) => provider.id === 'muse').buckets[0].reset_date = '2026-12-31';
+  result = await runGuard(projection);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /providers\.json bucket contains unknown or missing keys/);
+
+  projection = addMuseProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  );
+  projection.history.records.find((record) => record.provider === 'muse').reset_date = '2026-12-31';
+  result = await runGuard(projection);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /history\.json record contains unknown or missing keys/);
+});
+
 test('accepts the separate Claude account 2 provider with the neutral label', async () => {
   const providers = projectProvidersV2(legacyProviders);
   const history = projectHistoryV2(legacyHistory);
@@ -450,6 +542,41 @@ function addGrokBotProjection(providers, history, sevenDay = 2.2) {
     reset_markers: { seven_day: { ...marker } },
     manual_resets_remaining: null
   });
+}
+
+function addMuseProjection(providers, history, sevenDay = 11) {
+  providers.providers = providers.providers.filter((provider) => provider.id !== 'muse');
+  history.records = history.records.filter((record) => record.provider !== 'muse');
+  const observedAt = '2026-12-28T02:50:00Z';
+  const marker = {
+    detected: false,
+    manual: false,
+    pre_reset_peak_pct: null,
+    pre_reset_observed_at: null
+  };
+  providers.providers.push({
+    id: 'muse',
+    label: 'Muse',
+    observed_at: observedAt,
+    buckets: [{
+      bucket: 'account',
+      manual_resets_remaining: null,
+      windows: { seven_day: sevenDay },
+      resets_at: { seven_day: null },
+      reset_markers: { seven_day: { ...marker } }
+    }]
+  });
+  history.records.push({
+    provider: 'muse',
+    bucket: 'account',
+    period: 'native',
+    observed_at: observedAt,
+    windows: { seven_day: sevenDay },
+    resets_at: { seven_day: null },
+    reset_markers: { seven_day: { ...marker } },
+    manual_resets_remaining: null
+  });
+  return { providers, history };
 }
 
 function addClaude2Projection(providers) {

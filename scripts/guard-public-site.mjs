@@ -76,9 +76,15 @@ const PUBLIC_PROVIDERS = new Map([
   ['minimax', 'MiniMax'],
   ['copilot', 'GitHub Copilot'],
   ['antigravity', 'Antigravity'],
+  ['muse', 'Muse'],
   ['grok-bot', 'Grok Bot']
 ]);
 const FRACTIONAL_PERCENT_PROVIDERS = new Set(['antigravity', 'grok-bot']);
+// Freeze the pre-Muse full provider set so adding Muse does not implicitly
+// approve any other combination of known providers.
+const ALL_PRE_MUSE_PROVIDER_IDS = new Set([
+  'chatgpt', 'claude', 'claude-2', 'claude-pc', 'gemini', 'minimax', 'copilot', 'antigravity', 'grok-bot'
+]);
 // Keep the exact current deployment valid until private #102 publishes Claude PC.
 const CLAUDE_PC_DEPLOYMENT_PROVIDER_IDS = new Set([
   'chatgpt', 'claude', 'claude-2', 'gemini', 'minimax', 'copilot', 'antigravity', 'grok-bot'
@@ -96,10 +102,14 @@ const ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS = new Set([
 ]);
 // Keep the exact current deployment valid until private #38 publishes Antigravity.
 const LEGACY_PUBLIC_PROVIDER_IDS = new Set(['chatgpt', 'claude', 'gemini', 'minimax', 'copilot']);
-const APPROVED_PROVIDER_SETS = [
-  new Set(PUBLIC_PROVIDERS.keys()), CLAUDE_PC_DEPLOYMENT_PROVIDER_IDS, CLAUDE_2_DEPLOYMENT_PROVIDER_IDS,
+const EXISTING_APPROVED_PROVIDER_SETS = [
+  ALL_PRE_MUSE_PROVIDER_IDS, CLAUDE_PC_DEPLOYMENT_PROVIDER_IDS, CLAUDE_2_DEPLOYMENT_PROVIDER_IDS,
   SINGLE_CLAUDE_DEPLOYMENT_PROVIDER_IDS,
   ANTIGRAVITY_DEPLOYMENT_PROVIDER_IDS, LEGACY_PUBLIC_PROVIDER_IDS
+];
+const APPROVED_PROVIDER_SETS = [
+  ...EXISTING_APPROVED_PROVIDER_SETS,
+  ...EXISTING_APPROVED_PROVIDER_SETS.map((ids) => new Set([...ids, 'muse']))
 ];
 const PUBLIC_WINDOWS = new Set(['five_hour', 'seven_day', 'monthly']);
 const BUCKET_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._ *-]{0,63}$/;
@@ -169,6 +179,9 @@ function assertWindows(windows, name, provider) {
   }
   if (provider === 'grok-bot' && JSON.stringify(names) !== JSON.stringify(['seven_day'])) {
     throw new Error(`${name} Grok Bot records must contain only the seven_day window`);
+  }
+  if (provider === 'muse' && JSON.stringify(names) !== JSON.stringify(['seven_day'])) {
+    throw new Error(`${name} Muse records must contain only the seven_day window`);
   }
   for (const window of names) {
     if (!isValidPercent(windows[window], FRACTIONAL_PERCENT_PROVIDERS.has(provider))) {
