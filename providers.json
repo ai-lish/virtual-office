@@ -1,21 +1,21 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-27T13:00:00.000Z",
+  "generated_at": "2026-12-27T16:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-27T12:29:29Z",
+      "observed_at": "2026-12-27T16:34:26Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 4,
-            "seven_day": 17
+            "five_hour": 25,
+            "seven_day": 20
           },
           "resets_at": {
-            "five_hour": "2026-12-27T13:33:48Z",
+            "five_hour": "2026-12-27T19:26:52Z",
             "seven_day": "2027-01-03T03:03:11Z"
           },
           "reset_markers": {
@@ -38,17 +38,17 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-26T19:41:30Z",
+      "observed_at": "2026-12-27T16:34:37Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 75,
-            "seven_day": 79
+            "five_hour": 9,
+            "seven_day": 98
           },
           "resets_at": {
-            "five_hour": "2026-12-26T20:20:00Z",
+            "five_hour": "2026-12-27T19:20:00Z",
             "seven_day": "2026-12-28T18:00:00Z"
           },
           "reset_markers": {
@@ -71,25 +71,25 @@
     {
       "id": "gemini",
       "label": "Gemini",
-      "observed_at": "2026-12-26T19:41:16Z",
+      "observed_at": "2026-12-27T14:30:44Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 2,
-            "seven_day": 3
+            "five_hour": 0,
+            "seven_day": 4
           },
           "resets_at": {
-            "five_hour": "2026-12-26T20:22:00Z",
+            "five_hour": "2026-12-27T16:22:00Z",
             "seven_day": "2026-12-29T04:22:00Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 2,
+              "pre_reset_observed_at": "2026-12-26T19:41:16Z"
             },
             "seven_day": {
               "detected": false,
@@ -104,7 +104,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-27T10:25:49Z",
+      "observed_at": "2026-12-27T16:53:21Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -113,14 +113,14 @@
             "five_hour": 0
           },
           "resets_at": {
-            "five_hour": "2026-12-27T15:00:00Z"
+            "five_hour": "2026-12-27T20:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
               "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": 11,
-              "pre_reset_observed_at": "2026-12-27T07:15:55Z"
+              "pre_reset_peak_pct": 0,
+              "pre_reset_observed_at": "2026-12-27T10:25:49Z"
             }
           }
         }
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-27T12:33:12Z",
+      "observed_at": "2026-12-27T16:35:08Z",
       "buckets": [
         {
           "bucket": "third-party-models",
@@ -178,7 +178,7 @@
           "bucket": "gemini-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 71.3
+            "seven_day": 72.2
           },
           "resets_at": {
             "seven_day": "2026-12-31T15:37:05Z"
