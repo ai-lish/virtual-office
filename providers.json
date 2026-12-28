@@ -1,18 +1,18 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-27T23:00:00.000Z",
+  "generated_at": "2026-12-28T00:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-27T22:52:05Z",
+      "observed_at": "2026-12-27T23:54:03Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 7,
-            "seven_day": 27
+            "five_hour": 11,
+            "seven_day": 28
           },
           "resets_at": {
             "five_hour": "2026-12-28T00:34:28Z",
@@ -104,7 +104,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-27T23:40:34Z",
+      "observed_at": "2026-12-27T23:54:12Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-27T22:52:49Z",
+      "observed_at": "2026-12-27T23:54:43Z",
       "buckets": [
         {
           "bucket": "third-party-models",
@@ -197,8 +197,27 @@
     {
       "id": "muse",
       "label": "Muse",
-      "observed_at": null,
-      "buckets": []
+      "observed_at": "2026-12-27T18:50:00Z",
+      "buckets": [
+        {
+          "bucket": "account",
+          "manual_resets_remaining": null,
+          "windows": {
+            "seven_day": 11
+          },
+          "resets_at": {
+            "seven_day": null
+          },
+          "reset_markers": {
+            "seven_day": {
+              "detected": false,
+              "manual": false,
+              "pre_reset_peak_pct": null,
+              "pre_reset_observed_at": null
+            }
+          }
+        }
+      ]
     },
     {
       "id": "grok-bot",
