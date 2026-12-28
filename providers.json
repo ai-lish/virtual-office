@@ -1,29 +1,29 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-28T12:00:00.000Z",
+  "generated_at": "2026-12-28T14:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-28T10:19:35Z",
+      "observed_at": "2026-12-28T13:26:59Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 0,
-            "seven_day": 31
+            "five_hour": 71,
+            "seven_day": 42
           },
           "resets_at": {
-            "five_hour": "2026-12-28T15:19:34Z",
+            "five_hour": "2026-12-28T15:51:37Z",
             "seven_day": "2027-01-04T00:12:42Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": true,
+              "detected": false,
               "manual": false,
-              "pre_reset_peak_pct": 65,
-              "pre_reset_observed_at": "2026-12-28T09:16:44Z"
+              "pre_reset_peak_pct": null,
+              "pre_reset_observed_at": null
             },
             "seven_day": {
               "detected": false,
@@ -71,7 +71,7 @@
     {
       "id": "gemini",
       "label": "Gemini",
-      "observed_at": "2026-12-28T10:19:51Z",
+      "observed_at": "2026-12-28T13:27:17Z",
       "buckets": [
         {
           "bucket": "account",
@@ -81,7 +81,7 @@
             "seven_day": 4
           },
           "resets_at": {
-            "five_hour": "2026-12-28T12:22:00Z",
+            "five_hour": "2026-12-28T17:22:00Z",
             "seven_day": "2026-12-29T04:22:00Z"
           },
           "reset_markers": {
@@ -89,7 +89,7 @@
               "detected": true,
               "manual": false,
               "pre_reset_peak_pct": 0,
-              "pre_reset_observed_at": "2026-12-28T04:05:40Z"
+              "pre_reset_observed_at": "2026-12-28T10:19:51Z"
             },
             "seven_day": {
               "detected": false,
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-28T12:25:30Z",
+      "observed_at": "2026-12-28T13:27:53Z",
       "buckets": [
         {
           "bucket": "third-party-models",
