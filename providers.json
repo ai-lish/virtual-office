@@ -1,18 +1,18 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-29T10:00:00.000Z",
+  "generated_at": "2026-12-29T14:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-29T09:20:58Z",
+      "observed_at": "2026-12-29T13:32:02Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 49,
-            "seven_day": 23
+            "five_hour": 100,
+            "seven_day": 31
           },
           "resets_at": {
             "five_hour": "2026-12-29T13:44:05Z",
@@ -20,10 +20,10 @@
           },
           "reset_markers": {
             "five_hour": {
-              "detected": true,
+              "detected": false,
               "manual": false,
-              "pre_reset_peak_pct": 68,
-              "pre_reset_observed_at": "2026-12-29T08:18:34Z"
+              "pre_reset_peak_pct": null,
+              "pre_reset_observed_at": null
             },
             "seven_day": {
               "detected": false,
@@ -38,14 +38,14 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-29T09:21:23Z",
+      "observed_at": "2026-12-29T13:32:30Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 16,
-            "seven_day": 15
+            "five_hour": 89,
+            "seven_day": 24
           },
           "resets_at": {
             "five_hour": "2026-12-29T13:50:00Z",
@@ -71,25 +71,25 @@
     {
       "id": "gemini",
       "label": "Gemini",
-      "observed_at": "2026-12-29T09:21:12Z",
+      "observed_at": "2026-12-29T13:32:21Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 2,
-            "seven_day": 0
+            "five_hour": 0,
+            "seven_day": 1
           },
           "resets_at": {
-            "five_hour": "2026-12-29T13:22:00Z",
+            "five_hour": "2026-12-29T18:22:00Z",
             "seven_day": "2027-01-05T04:22:00Z"
           },
           "reset_markers": {
             "five_hour": {
               "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": 1,
-              "pre_reset_observed_at": "2026-12-29T08:18:47Z"
+              "pre_reset_peak_pct": 20,
+              "pre_reset_observed_at": "2026-12-29T10:24:37Z"
             },
             "seven_day": {
               "detected": false,
@@ -104,7 +104,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-29T08:19:05Z",
+      "observed_at": "2026-12-29T11:27:19Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -113,14 +113,14 @@
             "five_hour": 0
           },
           "resets_at": {
-            "five_hour": "2026-12-29T10:00:00Z"
+            "five_hour": "2026-12-29T15:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 0,
+              "pre_reset_observed_at": "2026-12-29T05:05:58Z"
             }
           }
         }
@@ -154,16 +154,16 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-29T09:21:58Z",
+      "observed_at": "2026-12-29T13:33:00Z",
       "buckets": [
         {
           "bucket": "third-party-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 0
+            "seven_day": 50
           },
           "resets_at": {
-            "seven_day": null
+            "seven_day": "2027-01-05T11:55:32Z"
           },
           "reset_markers": {
             "seven_day": {
@@ -178,7 +178,7 @@
           "bucket": "gemini-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 13.7
+            "seven_day": 20.8
           },
           "resets_at": {
             "seven_day": "2026-12-31T15:37:05Z"
