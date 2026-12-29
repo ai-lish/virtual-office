@@ -1,21 +1,21 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-29T14:00:00.000Z",
+  "generated_at": "2026-12-29T17:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-29T13:32:02Z",
+      "observed_at": "2026-12-29T16:39:53Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 100,
-            "seven_day": 31
+            "five_hour": 12,
+            "seven_day": 33
           },
           "resets_at": {
-            "five_hour": "2026-12-29T13:44:05Z",
+            "five_hour": "2026-12-29T18:46:15Z",
             "seven_day": "2027-01-05T03:43:55Z"
           },
           "reset_markers": {
@@ -38,17 +38,17 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-29T13:32:30Z",
+      "observed_at": "2026-12-29T16:41:15Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 89,
-            "seven_day": 24
+            "five_hour": 35,
+            "seven_day": 29
           },
           "resets_at": {
-            "five_hour": "2026-12-29T13:50:00Z",
+            "five_hour": "2026-12-29T18:50:00Z",
             "seven_day": "2027-01-04T18:00:00Z"
           },
           "reset_markers": {
@@ -104,7 +104,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-29T11:27:19Z",
+      "observed_at": "2026-12-29T14:35:30Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -117,10 +117,10 @@
           },
           "reset_markers": {
             "five_hour": {
-              "detected": true,
+              "detected": false,
               "manual": false,
-              "pre_reset_peak_pct": 0,
-              "pre_reset_observed_at": "2026-12-29T05:05:58Z"
+              "pre_reset_peak_pct": null,
+              "pre_reset_observed_at": null
             }
           }
         }
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-29T13:33:00Z",
+      "observed_at": "2026-12-29T16:41:50Z",
       "buckets": [
         {
           "bucket": "third-party-models",
@@ -178,7 +178,7 @@
           "bucket": "gemini-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 20.8
+            "seven_day": 22.9
           },
           "resets_at": {
             "seven_day": "2026-12-31T15:37:05Z"
