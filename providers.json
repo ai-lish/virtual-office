@@ -1,35 +1,35 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-30T01:00:00.000Z",
+  "generated_at": "2026-12-30T05:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-30T01:02:51Z",
+      "observed_at": "2026-12-30T04:11:24Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
             "five_hour": 0,
-            "seven_day": 50
+            "seven_day": 0
           },
           "resets_at": {
-            "five_hour": "2026-12-30T06:02:51Z",
-            "seven_day": "2027-01-05T03:43:55Z"
+            "five_hour": "2026-12-30T08:08:46Z",
+            "seven_day": "2027-01-06T03:08:46Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": true,
-              "manual": false,
-              "pre_reset_peak_pct": 100,
-              "pre_reset_observed_at": "2026-12-29T21:54:28Z"
-            },
-            "seven_day": {
               "detected": false,
               "manual": false,
               "pre_reset_peak_pct": null,
               "pre_reset_observed_at": null
+            },
+            "seven_day": {
+              "detected": true,
+              "manual": false,
+              "pre_reset_peak_pct": 50,
+              "pre_reset_observed_at": "2026-12-29T21:54:28Z"
             }
           }
         }
@@ -38,7 +38,7 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2026-12-29T23:59:32Z",
+      "observed_at": "2026-12-30T03:07:59Z",
       "buckets": [
         {
           "bucket": "account",
@@ -53,10 +53,10 @@
           },
           "reset_markers": {
             "five_hour": {
-              "detected": true,
+              "detected": false,
               "manual": false,
-              "pre_reset_peak_pct": 69,
-              "pre_reset_observed_at": "2026-12-29T22:57:15Z"
+              "pre_reset_peak_pct": null,
+              "pre_reset_observed_at": null
             },
             "seven_day": {
               "detected": false,
@@ -71,7 +71,7 @@
     {
       "id": "gemini",
       "label": "Gemini",
-      "observed_at": "2026-12-29T22:57:02Z",
+      "observed_at": "2026-12-30T02:05:17Z",
       "buckets": [
         {
           "bucket": "account",
@@ -81,15 +81,15 @@
             "seven_day": 1
           },
           "resets_at": {
-            "five_hour": "2026-12-29T23:22:00Z",
+            "five_hour": "2026-12-30T04:22:00Z",
             "seven_day": "2027-01-05T04:22:00Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 0,
+              "pre_reset_observed_at": "2026-12-29T19:49:21Z"
             },
             "seven_day": {
               "detected": false,
@@ -104,7 +104,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-30T01:16:44Z",
+      "observed_at": "2026-12-30T03:08:08Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -117,10 +117,10 @@
           },
           "reset_markers": {
             "five_hour": {
-              "detected": true,
+              "detected": false,
               "manual": false,
-              "pre_reset_peak_pct": 0,
-              "pre_reset_observed_at": "2026-12-29T20:52:32Z"
+              "pre_reset_peak_pct": null,
+              "pre_reset_observed_at": null
             }
           }
         }
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-30T01:03:29Z",
+      "observed_at": "2026-12-30T04:12:04Z",
       "buckets": [
         {
           "bucket": "third-party-models",
@@ -197,7 +197,7 @@
     {
       "id": "muse",
       "label": "Muse",
-      "observed_at": "2026-12-29T01:58:55Z",
+      "observed_at": "2026-12-30T02:05:49Z",
       "buckets": [
         {
           "bucket": "account",
