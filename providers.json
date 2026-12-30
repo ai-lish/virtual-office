@@ -5,25 +5,25 @@
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2026-12-29T23:59:21Z",
+      "observed_at": "2026-12-30T01:02:51Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 100,
+            "five_hour": 0,
             "seven_day": 50
           },
           "resets_at": {
-            "five_hour": "2026-12-30T00:24:36Z",
+            "five_hour": "2026-12-30T06:02:51Z",
             "seven_day": "2027-01-05T03:43:55Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 100,
+              "pre_reset_observed_at": "2026-12-29T21:54:28Z"
             },
             "seven_day": {
               "detected": false,
@@ -104,7 +104,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2026-12-29T23:59:41Z",
+      "observed_at": "2026-12-30T01:16:44Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -113,14 +113,14 @@
             "five_hour": 0
           },
           "resets_at": {
-            "five_hour": "2026-12-30T00:00:00Z"
+            "five_hour": "2026-12-30T05:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 0,
+              "pre_reset_observed_at": "2026-12-29T20:52:32Z"
             }
           }
         }
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2026-12-30T00:00:19Z",
+      "observed_at": "2026-12-30T01:03:29Z",
       "buckets": [
         {
           "bucket": "third-party-models",
