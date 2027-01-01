@@ -819,6 +819,25 @@ test('rejects Antigravity windows outside five_hour and seven_day', async () => 
   assert.match(result.stderr, /providers\.json Antigravity records must contain only five_hour and\/or seven_day windows/);
 });
 
+test('rejects an unsupported Antigravity history window when providers are valid', async () => {
+  const projection = addAntigravityProjection(
+    projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+  );
+  setAntigravityWindows(projection.providers, projection.history, ['five_hour', 'seven_day']);
+  const record = projection.history.records.find((entry) => entry.provider === 'antigravity');
+  record.windows.monthly = 1;
+  record.resets_at.monthly = null;
+  record.reset_markers.monthly = {
+    detected: false,
+    manual: false,
+    pre_reset_peak_pct: null,
+    pre_reset_observed_at: null
+  };
+  const result = await runGuard(projection);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /history\.json Antigravity records must contain only five_hour and\/or seven_day windows/);
+});
+
 test('keeps the provider allowlist closed during the transition', async () => {
   const { providers, history } = grokBotProjection();
   providers.providers = providers.providers.filter((provider) => provider.id !== 'copilot');
