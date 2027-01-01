@@ -1,29 +1,29 @@
 {
   "schema_version": "2",
-  "generated_at": "2027-01-01T16:00:00.000Z",
+  "generated_at": "2027-01-01T20:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2027-01-01T15:44:05Z",
+      "observed_at": "2027-01-01T17:49:09Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 100,
+            "five_hour": 0,
             "seven_day": 37
           },
           "resets_at": {
-            "five_hour": "2027-01-01T17:20:03Z",
+            "five_hour": "2027-01-01T22:49:07Z",
             "seven_day": "2027-01-08T02:08:16Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 100,
+              "pre_reset_observed_at": "2027-01-01T14:42:17Z"
             },
             "seven_day": {
               "detected": false,
@@ -38,7 +38,7 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2027-01-01T15:44:33Z",
+      "observed_at": "2027-01-01T18:50:50Z",
       "buckets": [
         {
           "bucket": "account",
@@ -71,17 +71,17 @@
     {
       "id": "gemini",
       "label": "Gemini",
-      "observed_at": "2027-01-01T15:44:21Z",
+      "observed_at": "2027-01-01T19:52:46Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 1,
+            "five_hour": 0,
             "seven_day": 1
           },
           "resets_at": {
-            "five_hour": "2027-01-01T16:22:00Z",
+            "five_hour": "2027-01-01T21:22:00Z",
             "seven_day": "2027-01-05T04:22:00Z"
           },
           "reset_markers": {
@@ -104,7 +104,7 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2027-01-01T13:40:42Z",
+      "observed_at": "2027-01-01T19:52:55Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
@@ -113,7 +113,7 @@
             "five_hour": 0
           },
           "resets_at": {
-            "five_hour": "2027-01-01T15:00:00Z"
+            "five_hour": "2027-01-01T20:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2027-01-01T15:45:10Z",
+      "observed_at": "2027-01-01T19:53:31Z",
       "buckets": [
         {
           "bucket": "third-party-models",
@@ -178,7 +178,7 @@
           "bucket": "gemini-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 63.9
+            "seven_day": 71.5
           },
           "resets_at": {
             "seven_day": "2027-01-07T15:37:05Z"
