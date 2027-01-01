@@ -9,10 +9,10 @@ import test from 'node:test';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicFiles = ['index.html', 'history.html', 'providers.json', 'history.json', 'robots.txt', 'status.json', 'usage/index.html', 'pedagogy/index.html', 'pedagogy/pedagogy.json'];
 const legacyProviders = JSON.parse(await readFile(path.join(repoRoot, 'providers.json'), 'utf8'));
-// Keep historical fixtures independent of the currently deployed PC provider.
-legacyProviders.providers = legacyProviders.providers.filter((provider) => provider.id !== 'claude-pc');
+// Keep base fixtures independent of optional providers; their tests add each one explicitly.
+legacyProviders.providers = legacyProviders.providers.filter((provider) => !['claude-pc', 'muse'].includes(provider.id));
 const legacyHistory = JSON.parse(await readFile(path.join(repoRoot, 'history.json'), 'utf8'));
-legacyHistory.records = legacyHistory.records.filter((record) => record.provider !== 'claude-pc');
+legacyHistory.records = legacyHistory.records.filter((record) => !['claude-pc', 'muse'].includes(record.provider));
 
 function projectProvidersV2(source) {
   return {
@@ -128,6 +128,33 @@ function addAntigravityProjection(providers, history) {
     manual_resets_remaining: null
   });
   return { providers, history };
+}
+
+function setAntigravityWindows(providers, history, windowNames) {
+  const valueByWindow = { five_hour: 31.2, seven_day: 26.6 };
+  const resetByWindow = { five_hour: '2026-10-17T05:00:00Z', seven_day: '2026-10-23T18:52:05Z' };
+  const markerByWindow = {
+    five_hour: {
+      detected: false,
+      manual: false,
+      pre_reset_peak_pct: null,
+      pre_reset_observed_at: null
+    },
+    seven_day: {
+      detected: true,
+      manual: false,
+      pre_reset_peak_pct: 88.8,
+      pre_reset_observed_at: '2026-10-16T18:52:05Z'
+    }
+  };
+  const applyWindows = (entry) => {
+    entry.windows = Object.fromEntries(windowNames.map((window) => [window, valueByWindow[window]]));
+    entry.resets_at = Object.fromEntries(windowNames.map((window) => [window, resetByWindow[window]]));
+    entry.reset_markers = Object.fromEntries(windowNames.map((window) => [window, markerByWindow[window]]));
+  };
+  const provider = providers.providers.find((entry) => entry.id === 'antigravity');
+  for (const bucket of provider.buckets) applyWindows(bucket);
+  for (const record of history.records.filter((entry) => entry.provider === 'antigravity')) applyWindows(record);
 }
 
 async function runGuard({ providers = legacyProviders, history = legacyHistory, overrides = {} } = {}) {
@@ -377,6 +404,17 @@ test('accepts Antigravity seven-day percentages and reset peaks with one decimal
   );
   const result = await runGuard({ providers, history });
   assert.equal(result.status, 0, result.stderr);
+});
+
+test('accepts only five_hour and/or seven_day windows for Antigravity', async () => {
+  for (const windowNames of [['five_hour'], ['seven_day'], ['five_hour', 'seven_day']]) {
+    const projection = addAntigravityProjection(
+      projectProvidersV2(legacyProviders), projectHistoryV2(legacyHistory)
+    );
+    setAntigravityWindows(projection.providers, projection.history, windowNames);
+    const result = await runGuard(projection);
+    assert.equal(result.status, 0, `${windowNames.join(', ')}: ${result.stderr}`);
+  }
 });
 
 test('accepts the existing exact provider set and the same set with Muse', async () => {
@@ -754,14 +792,14 @@ test('rejects fractional percentages for every other provider', async () => {
   assert.notEqual(result.status, 0);
 });
 
-test('rejects Antigravity windows other than seven_day', async () => {
+test('rejects Antigravity windows outside five_hour and seven_day', async () => {
   const providers = projectProvidersV2(legacyProviders);
   const history = projectHistoryV2(legacyHistory);
   const { providers: withAntigravity, history: withAntigravityHistory } = addAntigravityProjection(providers, history);
   const providerBucket = withAntigravity.providers.at(-1).buckets[0];
-  providerBucket.windows.five_hour = 1;
-  providerBucket.resets_at.five_hour = null;
-  providerBucket.reset_markers.five_hour = {
+  providerBucket.windows.monthly = 1;
+  providerBucket.resets_at.monthly = null;
+  providerBucket.reset_markers.monthly = {
     detected: false,
     manual: false,
     pre_reset_peak_pct: null,
@@ -778,6 +816,7 @@ test('rejects Antigravity windows other than seven_day', async () => {
   };
   const result = await runGuard({ providers: withAntigravity, history: withAntigravityHistory });
   assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /providers\.json Antigravity records must contain only five_hour and\/or seven_day windows/);
 });
 
 test('keeps the provider allowlist closed during the transition', async () => {

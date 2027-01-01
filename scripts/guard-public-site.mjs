@@ -112,6 +112,7 @@ const APPROVED_PROVIDER_SETS = [
   ...EXISTING_APPROVED_PROVIDER_SETS.map((ids) => new Set([...ids, 'muse']))
 ];
 const PUBLIC_WINDOWS = new Set(['five_hour', 'seven_day', 'monthly']);
+const ANTIGRAVITY_PUBLIC_WINDOWS = new Set(['five_hour', 'seven_day']);
 const BUCKET_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._ *-]{0,63}$/;
 const HOUR_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:00:00\.000Z$/;
 const PUBLIC_TIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
@@ -174,8 +175,8 @@ function assertWindows(windows, name, provider) {
   if (names.length === 0 || names.some((window) => !PUBLIC_WINDOWS.has(window))) {
     throw new Error(`${name} contains unknown or empty windows`);
   }
-  if (provider === 'antigravity' && JSON.stringify(names) !== JSON.stringify(['seven_day'])) {
-    throw new Error(`${name} Antigravity records must contain only the seven_day window`);
+  if (provider === 'antigravity' && names.some((window) => !ANTIGRAVITY_PUBLIC_WINDOWS.has(window))) {
+    throw new Error(`${name} Antigravity records must contain only five_hour and/or seven_day windows`);
   }
   if (provider === 'grok-bot' && JSON.stringify(names) !== JSON.stringify(['seven_day'])) {
     throw new Error(`${name} Grok Bot records must contain only the seven_day window`);
