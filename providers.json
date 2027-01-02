@@ -1,18 +1,18 @@
 {
   "schema_version": "2",
-  "generated_at": "2027-01-02T15:00:00.000Z",
+  "generated_at": "2027-01-02T16:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
       "label": "ChatGPT",
-      "observed_at": "2027-01-02T14:32:12Z",
+      "observed_at": "2027-01-02T16:38:47Z",
       "buckets": [
         {
           "bucket": "account",
           "manual_resets_remaining": 0,
           "windows": {
-            "five_hour": 7,
-            "seven_day": 59
+            "five_hour": 11,
+            "seven_day": 60
           },
           "resets_at": {
             "five_hour": "2027-01-02T17:42:13Z",
@@ -104,23 +104,23 @@
     {
       "id": "minimax",
       "label": "MiniMax",
-      "observed_at": "2027-01-02T14:32:56Z",
+      "observed_at": "2027-01-02T16:51:08Z",
       "buckets": [
         {
           "bucket": "MiniMax-M*",
           "manual_resets_remaining": null,
           "windows": {
-            "five_hour": 0
+            "five_hour": 8
           },
           "resets_at": {
-            "five_hour": "2027-01-02T15:00:00Z"
+            "five_hour": "2027-01-02T20:00:00Z"
           },
           "reset_markers": {
             "five_hour": {
-              "detected": false,
+              "detected": true,
               "manual": false,
-              "pre_reset_peak_pct": null,
-              "pre_reset_observed_at": null
+              "pre_reset_peak_pct": 0,
+              "pre_reset_observed_at": "2027-01-02T11:26:17Z"
             }
           }
         }
@@ -154,14 +154,14 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2027-01-02T14:33:35Z",
+      "observed_at": "2027-01-02T16:39:32Z",
       "buckets": [
         {
           "bucket": "third-party-models",
           "manual_resets_remaining": null,
           "windows": {
             "seven_day": 100,
-            "five_hour": 10.4
+            "five_hour": 0
           },
           "resets_at": {
             "seven_day": "2027-01-05T11:55:32Z",
@@ -186,8 +186,8 @@
           "bucket": "gemini-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 50.3,
-            "five_hour": 78.8
+            "seven_day": 55.6,
+            "five_hour": 100
           },
           "resets_at": {
             "seven_day": "2027-01-07T15:37:05Z",
