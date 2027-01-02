@@ -15,9 +15,7 @@ if (saved === 'light' || saved === 'dark' || saved === 'auto') mode = saved;
 document.documentElement.dataset.mode = mode;
 })();
 </script>
-<style>
-
-:root {
+<style>:root {
 color-scheme:dark;
 --bg:#0e1116;--bar:#0e1116;--card:#161b22;--surface-2:#1c222b;
 --surface-panel:#161b22;--surface-usage:#161b22;--surface-muted:#1c222b;
@@ -89,7 +87,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible {
 .ti-auto { display:block;}
 :root[data-mode="light"] .ti-auto, :root[data-mode="dark"] .ti-auto { display:none;}
 :root[data-mode="light"] .ti-light, :root[data-mode="dark"] .ti-dark { display:block;}
-
 .sprite { position:absolute;width:0;height:0;overflow:hidden;}
 .ico { flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .site-header { display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px clamp(16px,4vw,44px);background:var(--bar);border-bottom:1px solid var(--line-2);}
@@ -169,7 +166,7 @@ main > section { display:flex;flex-direction:column;gap:14px;min-width:0;scroll-
 .skill-list li:first-child { padding-top:0;border-top:0;}
 .skill-list strong { color:var(--text);font-family:var(--mono);font-size:.8rem;font-weight:600;overflow-wrap:anywhere;}
 footer { padding:12px 16px 32px;color:var(--ink-footer);text-align:center;font-size:.72rem;}
-footer span { font-family:var(--mono);}/* Shared compact window chart. Its geometry is 8px track with 14px marker. */
+footer span { font-family:var(--mono);}
 :root {
 --energy-week: #9fcaff;
 --energy-five: #ffb075;
@@ -193,11 +190,14 @@ footer span { font-family:var(--mono);}/* Shared compact window chart. Its geome
 .energy-group { display:flex;flex-direction:column;gap:3px;min-width:0;margin:6px 0;}
 .energy-head, .energy-lower { display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;min-width:0;}
 .energy-label { flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;}
-.energy-dates, .energy-numbers { display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-variant-numeric:tabular-nums;}
+.energy-dates, .energy-numbers { display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+.energy-separator { flex:none;padding-inline:3px;letter-spacing:0;}
 .energy-dates { font-size:12px;justify-content:flex-end;margin-left:auto;}
+.energy-reset-symbol { flex:none;color:var(--dim);font-size:11px;}
 .energy-date { white-space:nowrap;}
-.energy-numbers { font-size:12px;justify-content:flex-end;margin-left:auto;font-weight:650;}
-.energy-value.quota-window { display:inline-flex;align-items:center;gap:2px;margin:0;font-size:12px;white-space:normal;}
+.energy-date-pair { display:inline-flex;align-items:center;flex:none;white-space:nowrap;}
+.energy-numbers { font-size:12px;justify-content:flex-end;margin-left:auto;font-weight:650;gap:2px;}
+.energy-value.quota-window { display:inline-flex;align-items:center;gap:3px;margin:0;font-size:12px;white-space:normal;}
 .energy-value-text { overflow-wrap:anywhere;}
 .energy-graph.home-meter { flex:1 1 80px;min-width:45px;position:relative;display:block;height:14px;overflow:visible;border-radius:0;margin:0 3px;background:none;}
 .energy-graph.home-meter::after { content:none;}
@@ -213,14 +213,12 @@ footer span { font-family:var(--mono);}/* Shared compact window chart. Its geome
 .energy-symbol { font-weight:700;}
 .energy-value.quota-window-stale { opacity:.85;}
 @media(max-width:639px) { .energy-head,.energy-lower { gap:4px 6px;} }
-
-.energy-graph.home-meter.energy-no-data .energy-track { background:transparent;border:1px dashed var(--energy-track);}
+.energy-graph.home-meter.energy-no-data .energy-track { background:transparent;border:1px dashed var(--dim);}
 .energy-sr-prefix { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 #quotas.quota-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}
 .energy-dates,.energy-numbers { max-width:100%;min-width:0;}
 .energy-value.quota-window { min-width:0;max-width:100%;}
 .energy-value-text { min-width:0;}
-
 .usage-body { display:flex;flex-direction:column;gap:12px;}
 .usage-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:stretch;}
 .usage-card { display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid var(--line-2);border-radius:14px;background:var(--surface-usage);}
@@ -317,11 +315,19 @@ small.level-mid,small.level-high { background:none;color:var(--amber);}
 @media(max-width:639px) {
 .site-header { position:static;}
 .page-nav,.header-time { display:none;}
-.home-usage-grid { grid-template-columns:repeat(2,minmax(0,1fr));}
+.home-usage-grid { grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;}
 .project-grid { grid-template-columns:minmax(0,1fr);}
 .project-card { flex-direction:row;}
 .project-intro-dialog { margin:auto auto 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;}
 .project-intro-dialog::before { content:"";display:block;width:36px;height:4px;border-radius:4px;background:var(--dim);margin:0 auto 12px;}
+}
+@media(max-width:639px) {
+.energy-group.energy-agy { margin:0;gap:1px;}
+.energy-group.energy-agy .energy-lower { display:grid;grid-template-columns:minmax(0,1fr);gap:1px;}
+.energy-group.energy-agy .energy-graph.home-meter { width:100%;min-width:0;flex:none;margin:0;}
+.energy-group.energy-agy .energy-numbers { width:100%;justify-content:flex-start;margin-left:0;flex-wrap:nowrap;gap:2px;white-space:nowrap;}
+.energy-group.energy-agy .energy-value.quota-window { white-space:nowrap;}
+.energy-group.energy-agy .energy-marker { width:5px;box-shadow:0 0 0 2px var(--energy-halo);}
 }
 @media(max-width:359px) { .home-usage-grid { grid-template-columns:minmax(0,1fr);} }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important;} }
@@ -343,7 +349,6 @@ small.level-mid,small.level-high { background:none;color:var(--amber);}
 .site-header .theme-toggle { padding:0 8px;}
 }
 .section-head > div { flex:none;}
-
 .home-window > span { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 small.level-high { color:var(--meter-high);}
 .project-card-meta .project-date { font-size:12px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -365,7 +370,6 @@ small.level-high { color:var(--meter-high);}
 --meter-low:#1f6fb2;--meter-mid:#b26a00;--meter-high:#c62f1e;
 }
 }
-
 #recent-projects[hidden] { display:none;}
 #recent-projects a::before { content:attr(data-initial);display:grid;place-items:center;width:22px;height:22px;border-radius:5px;background:var(--surface-2);margin-right:5px;}
 .home-legend { white-space:nowrap;overflow-x:auto;}
@@ -378,22 +382,47 @@ small.level-high { color:var(--meter-high);}
 #usage-collapsed summary::-webkit-details-marker { display:none;}
 #usage-collapsed summary::after { content:"▸";}
 #usage-collapsed[open] summary::after { content:"▾";}
-
-/* Paired resets need room;keep one readable quota card per mobile row. */
-@media(max-width:639px) { .home-usage-grid { grid-template-columns:minmax(0,1fr);} }
 .home-legend.energy-legend { white-space:normal;overflow:visible;}
-
 @media(min-width:1024px) { .home-usage-grid { grid-template-columns:repeat(4,minmax(0,1fr));} }
 @media(min-width:640px) and (max-width:1023px) { .home-usage-grid { grid-template-columns:repeat(3,minmax(0,1fr));} }
-/* Container-responsive columns also reflow at high browser zoom. */
 .home-usage-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));}
-/* At 200% enlarged content the header can become wider than its viewport
-before a media breakpoint changes;allow its existing controls to wrap. */
+@media(min-width:390px) and (max-width:639px) {
+.home-usage-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}
+.home-usage-card { padding:4px 6px;}
+.home-usage-head { gap:2px;}
+.home-usage-head small { font-size:11px;}
+.home-usage-card[data-provider="antigravity"] { grid-column:1 / -1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:start;}
+.home-usage-card[data-provider="antigravity"] > .home-usage-head,
+.home-usage-card[data-provider="antigravity"] > small { grid-column:1 / -1;}
+.energy-group { gap:1px;margin:2px 0;}
+.energy-head,.energy-lower { gap:2px 4px;}
+.energy-dates { gap:3px;font-size:11px;}
+.energy-lower { flex-wrap:nowrap;}
+.energy-graph.home-meter { flex:1 1 40px;min-width:32px;}
+.energy-numbers { flex:0 1 auto;min-width:0;flex-wrap:wrap;gap:2px;font-size:12px;white-space:normal;}
+.energy-value.quota-window { font-size:12px;}
+.energy-value.quota-window-stale { white-space:nowrap;}
+.energy-group.energy-stale-pair { margin:1px 0;gap:1px;}
+.energy-group.energy-stale-pair .energy-lower { display:grid;grid-template-columns:minmax(0,1fr);gap:0;}
+.energy-group.energy-stale-pair .energy-graph.home-meter { width:100%;min-width:0;flex:none;margin:0;}
+.energy-group.energy-stale-pair .energy-numbers { width:100%;justify-content:flex-start;margin-left:0;flex-wrap:nowrap;gap:0;font-size:11.5px;white-space:nowrap;}
+.energy-group.energy-stale-pair .energy-value.quota-window { gap:3px;font-size:11.5px;white-space:nowrap;}
+.energy-group.energy-stale-pair .energy-value-text { white-space:nowrap;overflow-wrap:normal;}
+.energy-window-tag { font-size:10.5px;line-height:1;font-weight:750;white-space:nowrap;}
+.home-usage-card .energy-paired .energy-lower { display:grid;grid-template-columns:minmax(0,1fr);gap:1px;}
+.home-usage-card .energy-paired .energy-graph.home-meter { width:100%;min-width:0;flex:none;margin:0 0 1px;}
+.home-usage-card .energy-paired .energy-track { right:3px;}
+.home-usage-card .energy-paired .energy-numbers { width:100%;justify-content:flex-start;margin-left:0;flex-wrap:nowrap;gap:0;white-space:nowrap;}
+.energy-dates { font-size:10.5px;}
+.home-usage-card .energy-paired .energy-label { display:none;}
+.energy-dates-paired { flex:1 1 100%;width:100%;justify-content:flex-start;margin-left:0;flex-wrap:wrap;white-space:normal;align-content:flex-start;}
+.energy-dates-paired > .energy-date-pair { flex:0 0 100%;}
+.energy-dates-paired .energy-date,.energy-dates-paired .energy-separator { flex:none;}
+}
+@media(max-width:389px){.home-usage-grid{grid-template-columns:minmax(0,1fr)}.energy-lower{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}.energy-graph.home-meter{min-width:0;margin:0}#usage .energy-track{right:3px}.energy-numbers{justify-content:flex-start;margin-left:0}}
 .site-header { flex-wrap:wrap;}
 .site-header .header-actions,.site-header .page-nav { flex-wrap:wrap;min-width:0;}
-@media(max-width:760px) { .site-header { position:static;} }
-
-</style>
+@media(max-width:760px) { .site-header { position:static;} }</style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false"><defs>
@@ -418,7 +447,7 @@ before a media breakpoint changes;allow its existing controls to wrap. */
 <div class="section-head"><h2 class="section-title" id="usage-title">AI 用量</h2>
 <div><a class="usage-link" href="history.html">歷史</a> <button type="button" class="usage-link" id="usage-help">？</button></div>
 </div>
-<p class="home-legend energy-legend"><span>已用：<b class="energy-seven_day">■ 7 日</b> / <b class="energy-five_hour">│ 5 小時</b> · HKT</span><span>50–79% 留意 · ≥80% 高 · ↻ 距重設見詳情</span></p>
+<p class="home-legend energy-legend"><span><b class="energy-seven_day">■ 7 日</b> / <b class="energy-five_hour">│ 5 小時</b> · HKT</span><span>50–79% 留意 · ≥80% 高 · ↻ 重設時刻</span></p>
 <div id="usage-cards" class="home-usage-grid"></div>
 <details id="usage-collapsed" hidden><summary></summary><div id="usage-mini"></div></details>
 </section>
@@ -915,7 +944,7 @@ before a media breakpoint changes;allow its existing controls to wrap. */
 <div class="project-intro-dialog-head"><h2 class="project-intro-dialog-title" id="project-intro-dialog-title">使用簡介</h2><button type="button" class="project-intro-close" data-project-intro-close aria-label="關閉使用簡介" autofocus>關閉</button></div>
 <div class="project-intro-dialog-content" id="project-intro-dialog-content"></div>
 </dialog>
-<footer>Build-time sanitized deployment · <span>2027-01-02T12:00:00.000Z</span></footer>
+<footer>Build-time sanitized deployment · <span>2027-01-02T13:00:00.000Z</span></footer>
 <script>
 
 const PROVIDERS = [{"id":"chatgpt","label":"ChatGPT"},{"id":"claude","label":"Claude"},{"id":"gemini","label":"Gemini"},{"id":"minimax","label":"MiniMax"},{"id":"copilot","label":"GitHub Copilot"},{"id":"antigravity","label":"Antigravity"},{"id":"muse","label":"Muse"},{"id":"grok-bot","label":"Grok Bot"}];
@@ -1021,151 +1050,14 @@ if (timing === 'reset') return 'reset';
 if (!Number.isFinite(age) || age < 0 || !Number.isFinite(ttl) || age > 2 * ttl) return 'expired';
 return age > ttl ? 'older' : 'current';
 };
-(function installHomeUsage({ PROVIDERS, WINDOW_LABELS, bucketName, el, clamp, formatPct, hkt, disabled, actions, homeUsageState, homeWindowState, homeWindowReset, homeAgeText, homeWorst, renderQuotaEnergy }) {
-const root = document.getElementById('usage-cards');
-const summary = document.getElementById('usage-summary');
-const collapsed = document.getElementById('usage-collapsed');
-const mini = document.getElementById('usage-mini');
-const dialog = document.getElementById('project-intro-dialog');
-const title = document.getElementById('project-intro-dialog-title');
-const content = document.getElementById('project-intro-dialog-content');
-let opener = null;
-let lastUpdated = null;
-dialog.addEventListener('close', () => {
-if (opener?.isConnected) opener.focus();
-opener = null;
-});
-function show(button, label, lines) {
-if (dialog.open) return;
-opener = button;
-title.textContent = label;
-content.replaceChildren(...lines.map((line) => el('p', 'usage-detail-line', line)));
-const link = el('a', 'usage-link', '查看使用歷史');
-link.href = 'history.html';
-content.append(link);
-dialog.showModal();
-}
-function render(snapshot) {
-const headerTime = document.getElementById('header-time');
-if (headerTime && Number.isFinite(Date.parse(snapshot.generated_at))) {
-headerTime.textContent = '頁面 ' + hkt(snapshot.generated_at, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' 更新';
-}
-lastUpdated = snapshot.generated_at;
-const now = Date.now();
-const byId = new Map((snapshot.providers || []).map((p) => [p.id, p]));
-const attention = [];
-let normal = 0, missing = 0, off = 0;
-root.replaceChildren();
-mini.replaceChildren();
-for (const { id, label } of [...PROVIDERS, { id: 'github-actions', label: 'GitHub Actions' }]) {
-const p = byId.get(id);
-const isActions = id === 'github-actions';
-const buckets = isActions && actions ? [{
-windows: { monthly: actions.used_pct }, resets_at: { monthly: actions.resets_at },
-reset_markers: {}, manual_resets_remaining: null
-}] : (p?.buckets || []);
-const observed = isActions ? actions?.observed_at : p?.observed_at;
-const rows = [];
-for (const bucket of buckets) {
-for (const [key, value] of Object.entries(bucket.windows || {})) {
-if (!(key in WINDOW_LABELS) || (id === 'antigravity' && key !== 'seven_day')) continue;
-const valid = Number.isFinite(value) && value >= 0 && value <= 100;
-const group = id === 'antigravity' && buckets.length > 1
-? ({ 'gemini-models': 'Gemini', 'third-party-models': '第三方' }[bucket.bucket] || bucketName(id, bucket.bucket))
-: null;
-rows.push({ key, value: valid ? value : null, bucketKey: bucket.bucket || "account", reset: bucket.resets_at?.[key], marker: bucket.reset_markers?.[key],
-manual: bucket.manual_resets_remaining,
-detailLabel: id === 'antigravity' ? ({ 'gemini-models': 'Gemini 模型', 'third-party-models': 'Claude／GPT 模型' }[bucket.bucket] || null) : null,
-label: group || (buckets.length > 1 ? bucketName(id, bucket.bucket) + ' · ' : '') + WINDOW_LABELS[key] });
-}
-}
-const state = homeUsageState(observed, rows, now);
-const expired = state === 'expired';
-const older = state === 'older';
-const isOff = disabled.includes(id);
-if (isOff || expired) {
-if (isOff) off++; else missing++;
-const line = el('p', 'usage-mini', label + ' · ' + (isOff ? '已停用' : '無最新讀數') +
-(Number.isFinite(parseQuotaInstant(observed)) && parseQuotaInstant(observed) <= now ? ' · ' + hkt(observed, { dateStyle: 'short', timeStyle: 'short' }) : observed ? ' · 觀測時間無效或矛盾' : ''));
-line.dataset.provider = id;
-mini.append(line);
-continue;
-}
-const usable = r => Number.isFinite(r.value) && ['current', 'older'].includes(homeWindowState(observed, r, now));
-const worst = homeWorst(rows.filter(usable), now);
-if (worst?.value >= 50) attention.push({ label, row: worst });
-else if (worst) normal++;
-const card = el('button', 'home-usage-card' + (older ? ' slightly-old' : ''));
-card.type = 'button';
-card.dataset.provider = id;
-const head = el('span', 'home-usage-head');
-head.append(el('strong', '', label));
-if (older) head.append(el('small', 'freshness-older', '稍舊'));
-if (worst?.value >= 50) head.append(el('small', worst.value >= 80 ? 'level-high' : 'level-mid', worst.value >= 80 ? '高' : '留意'));
-head.append(el('span', 'card-chevron', '›'));
-card.append(head);
-card.append(el('small', '', homeAgeText(now - parseQuotaInstant(observed)) + ' 前讀取'));
-for (const key of new Set(rows.map(row => row.bucketKey))) {
-const bucketRows = rows.filter(row => row.bucketKey === key);
-const groupLabel = buckets.length > 1 ? bucketRows[0].label.split(' · ')[0] : '已用';
-for (const kind of ['dual', 'monthly']) {
-const groupRows = bucketRows.filter(row => (row.key === 'monthly') === (kind === 'monthly'));
-if (groupRows.length) card.append(renderQuotaEnergy(document,
-groupRows.map(row => ({ ...row, state: Number.isFinite(row.value) ? homeWindowState(observed, row, now) : 'unknown', observed })),
-buckets.length > 1 ? groupLabel : (groupRows.length === 1 ? WINDOW_LABELS[groupRows[0].key] : '已用')));
-}
-}
-if (isActions) card.append(el('small', '', (actions.source === 'estimate' ? '估算' : '賬單數據') +
-' · 剩 ' + Math.max(0, Math.ceil((Date.parse(actions.resets_at) - now) / 86400000)) + ' 日'));
-card.addEventListener('click', () => {
-const lines = rows.map((r) => (r.detailLabel ? r.detailLabel + ' · ' + WINDOW_LABELS[r.key] : r.label) + ' · ' + (homeWindowState(observed, r, now) === 'invalid' ? '時間無效或矛盾 · 待更新' : homeWindowReset(r, now) ? '已重設 · 待更新' : !usable(r) ? '待更新' : formatPct(r.value) + '%') +
-(Number.isFinite(parseQuotaInstant(r.reset)) ? ' · 重設 ' + hkt(r.reset, { dateStyle: 'short', timeStyle: 'short' }) + (usable(r) ? ' · ↻ 距重設 ' + homeAgeText(parseQuotaInstant(r.reset) - now) : '') : '') +
-(usable(r) && Number.isFinite(r.marker?.pre_reset_peak_pct) ? ' · reset 前最高 ' + r.marker.pre_reset_peak_pct + '%' : '') +
-(Number.isInteger(r.manual) ? ' · 手動 reset 餘額 ' + r.manual : ''));
-lines.push('最後讀數 · ' + hkt(observed, { dateStyle: 'short', timeStyle: 'short' }));
-if (isActions) lines.push((actions.source === 'estimate' ? '估算' : '賬單數據') + ' · 已用 ' + actions.minutes + ' / 3,000 分鐘');
-show(card, label, lines);
-});
-root.append(card);
-}
-collapsed.hidden = missing + off === 0;
-collapsed.querySelector('summary').textContent = [missing ? missing + ' 個無最新讀數' : '', off ? off + ' 個已停用' : ''].filter(Boolean).join(' · ');
-attention.sort((a, b) => b.row.value - a.row.value);
-const lead = attention[0];
-const message = lead ? lead.label + ' ' + lead.row.label + ' ' + formatPct(lead.row.value) + '% ' +
-(lead.row.value >= 80 ? '高' : '留意') : normal ? normal + ' 個 AI 正常' : '等待窗口更新';
-summary.textContent = (lead ? (lead.row.value >= 80 ? '■ ' : '▲ ') : '● ') + message +
-(lead && normal ? ' · 其餘 ' + normal + ' 個正常' : '') +
-(missing ? ' · ' + missing + ' 個無最新讀數' : '');
-if (Number.isFinite(Date.parse(snapshot.generated_at))) {
-summary.append(el('span', 'summary-time', ' · 頁面 ' + hkt(snapshot.generated_at,
-{ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' 更新'));
-}
-}
-const load = () => {
-summary.textContent = '讀取用量中…';
-root.replaceChildren(...Array.from({ length: 6 }, () => el('div', 'home-skeleton')));
-fetch('providers.json?cache=' + Date.now(), { cache: 'no-store' })
-.then((r) => r.ok ? r.json() : Promise.reject())
-.then(render).catch(() => {
-const retry = el('button', '', '重試');
-retry.type = 'button';
-retry.addEventListener('click', load);
-root.replaceChildren(el('p', '', '讀不到用量資料'), retry);
-summary.textContent = '讀不到用量資料';
-});
-};
-const offline = document.getElementById('offline-note');
-const updateOnline = () => {
-offline.hidden = navigator.onLine;
-offline.textContent = !lastUpdated ? '目前離線，未有可用資料。'
-: '目前離線，顯示 ' + hkt(lastUpdated, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' 資料';
-};
-window.addEventListener('online', updateOnline);
-window.addEventListener('offline', updateOnline);
-updateOnline();
-load();
-})({ PROVIDERS, WINDOW_LABELS, bucketName, el, clamp, formatPct, hkt,
+(function installHomeUsage({PROVIDERS,WINDOW_LABELS,bucketName,el,clamp,formatPct,hkt,disabled,actions,homeUsageState,homeWindowState,homeWindowReset,homeAgeText,homeWorst,renderQuotaEnergy}){const root=document.getElementById('usage-cards');const summary=document.getElementById('usage-summary');const collapsed=document.getElementById('usage-collapsed');const mini=document.getElementById('usage-mini');const dialog=document.getElementById('project-intro-dialog');const title=document.getElementById('project-intro-dialog-title');const content=document.getElementById('project-intro-dialog-content');let opener=null;let lastUpdated=null;dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus();opener=null;});function show(button,label,lines){if(dialog.open)return;opener=button;title.textContent=label;content.replaceChildren(...lines.map((line)=>el('p','usage-detail-line',line)));const link=el('a','usage-link','查看使用歷史');link.href='history.html';content.append(link);dialog.showModal();}function render(snapshot){const headerTime=document.getElementById('header-time');if(headerTime&& Number.isFinite(Date.parse(snapshot.generated_at))){headerTime.textContent='頁面 '+hkt(snapshot.generated_at,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' 更新';}lastUpdated=snapshot.generated_at;const now=Date.now();const byId=new Map((snapshot.providers||[]).map((p)=>[p.id,p]));const attention=[];let high=0,watch=0,normal=0,pending=0,windowInvalid=0,missing=0,invalid=0,off=0;const cardReadings=[];root.replaceChildren();mini.replaceChildren();for(const{id,label}of[...PROVIDERS,{id:'github-actions',label:'GitHub Actions'}]){const p=byId.get(id);const isActions=id==='github-actions';const buckets=isActions&& actions?[{windows:{monthly:actions.used_pct},resets_at:{monthly:actions.resets_at},reset_markers:{},manual_resets_remaining:null}]:(p?.buckets||[]);const observed=isActions? actions?.observed_at:p?.observed_at;const rows=[];for(const bucket of buckets){for(const[key,value]of Object.entries(bucket.windows||{})){if(!(key in WINDOW_LABELS))continue;const valid=Number.isFinite(value)&& value>=0&& value<=100;const group=id==='antigravity'?({'gemini-models':'Gemini','third-party-models':'第三方'}[bucket.bucket]||bucketName(id,bucket.bucket)):null;const reset=bucket.resets_at?.[key];const missingThirdPartyFiveHourReset=id==='antigravity'&& bucket.bucket==='third-party-models'&& key==='five_hour'&&(reset===null||reset===undefined);rows.push({key,value:valid? value:null,bucketKey:bucket.bucket||"account",reset,marker:bucket.reset_markers?.[key],manual:bucket.manual_resets_remaining,shortLabel:id==='antigravity'?({seven_day:'7日',five_hour:'5h'}[key]||null):null,displayLabel:({seven_day:'7日',five_hour:'5h',monthly:'本月'}[key]||null),resetMissingText:missingThirdPartyFiveHourReset?'重設不詳':null,resetMissingLabel:missingThirdPartyFiveHourReset?'5 小時重設時間未提供':null,detailLabel:id==='antigravity'?({'gemini-models':'Gemini 模型','third-party-models':'Claude／GPT 模型'}[bucket.bucket]||null):null,label:group||(buckets.length>1? bucketName(id,bucket.bucket)+' · ':'')+WINDOW_LABELS[key]});}}const state=homeUsageState(observed,rows,now);const expired=state==='expired';const older=state==='older';const isOff=disabled.includes(id);const observedInstant=parseQuotaInstant(observed);const invalidObserved=Boolean(observed)&&(!Number.isFinite(observedInstant)||observedInstant>now);if(isOff||expired){if(isOff)off++;else if(invalidObserved)invalid++;else missing++;const line=el('p','usage-mini',label+' · '+(isOff?'已停用':invalidObserved?'讀取時間異常':'無最新讀數')+
+(Number.isFinite(observedInstant)&& observedInstant<=now?' · '+hkt(observed,{dateStyle:'short',timeStyle:'short'}):observed&& isOff?' · 觀測時間無效或矛盾':''));line.dataset.provider=id;mini.append(line);continue;}const usable=r=>Number.isFinite(r.value)&&['current','older'].includes(homeWindowState(observed,r,now));const worst=homeWorst(rows.filter(usable),now);const rowStates=rows.map(row=>row.value==null?'unknown':homeWindowState(observed,row,now));const hasInvalidWindow=rowStates.includes('invalid');const hasPendingWindow=rowStates.some(windowState=>['reset','expired','unknown'].includes(windowState));if(hasInvalidWindow)windowInvalid++;else if(hasPendingWindow)pending++;if(worst?.value>=80){attention.push({label,row:worst});high++;}else if(worst?.value>=50){attention.push({label,row:worst});watch++;}else if(worst)normal++;const card=el('button','home-usage-card'+(older?' slightly-old':''));card.type='button';card.dataset.provider=id;const head=el('span','home-usage-head');head.append(el('strong','',label));if(older)head.append(el('small','freshness-older','稍舊'));if(hasInvalidWindow||rowStates.some(state=>['reset','expired','unknown'].includes(state)))head.append(el('small',hasInvalidWindow?'level-high':'level-mid',hasInvalidWindow?'時間異常':'待更新'));if(worst?.value>=50)head.append(el('small',worst.value>=80?'level-high':'level-mid',worst.value>=80?'高':'留意'));head.append(el('span','card-chevron','›'));card.append(head);const observedAt=parseQuotaInstant(observed);const ageText=homeAgeText(now-observedAt);const cardReadTime=el('small','home-card-read-time',ageText+' 前讀取');cardReadings.push([observedAt,ageText,card,cardReadTime]);for(const key of new Set(rows.map(row=>row.bucketKey))){const bucketRows=rows.filter(row=>row.bucketKey===key);const groupLabel=buckets.length>1||id==='antigravity'? bucketRows[0].label.split(' · ')[0]:'已用';for(const kind of['dual','monthly']){const groupRows=bucketRows.filter(row=>(row.key==='monthly')===(kind==='monthly'));if(groupRows.length){const groupStates=new Map(groupRows.map(row=>[row,Number.isFinite(row.value)? homeWindowState(observed,row,now):'unknown']));const compactStalePair=groupRows.length>1&& groupRows.some(row=>
+['reset','invalid','expired','unknown'].includes(groupStates.get(row)));const compactStatusLabels={reset:'重設待更新',invalid:'時間異常',expired:'逾期待更新',unknown:'資料待更新'};const energyLabel=id==='antigravity'? groupLabel+(groupRows.length===1?' · '+WINDOW_LABELS[groupRows[0].key]:''):buckets.length>1? groupLabel:(groupRows.length===1? WINDOW_LABELS[groupRows[0].key]:'已用');const energy=renderQuotaEnergy(document,groupRows.map(row=>({...row,state:groupStates.get(row),compactStatusText:compactStalePair? compactStatusLabels[groupStates.get(row)]||null:null,compactLabel:compactStalePair?({seven_day:'7日',five_hour:'5h'}[row.key]||null):null,observed})),energyLabel);if(compactStalePair)energy.classList.add('energy-stale-pair');if(id!=='antigravity'&& buckets.length===1&& groupRows.length>1){energy.classList.add('energy-paired');energy.children?.[0]?.children?.[0]?.setAttribute('aria-hidden','true');}card.append(energy);}}}if(isActions)card.append(el('small','',(actions.source==='estimate'?'估算':'賬單數據')+' · 剩 '+Math.max(0,Math.ceil((Date.parse(actions.resets_at)-now)/86400000))+' 日'));card.addEventListener('click',()=>{const lines=rows.map((r)=>(r.detailLabel? r.detailLabel+' · '+WINDOW_LABELS[r.key]:r.label)+' · '+(homeWindowState(observed,r,now)==='invalid'?'時間無效或矛盾 · 待更新':homeWindowReset(r,now)?'已重設 · 待更新':!usable(r)?'待更新':formatPct(r.value)+'%')+
+(Number.isFinite(parseQuotaInstant(r.reset))?' · 重設 '+hkt(r.reset,{dateStyle:'short',timeStyle:'short'})+(usable(r)?' · ↻ 距重設 '+homeAgeText(parseQuotaInstant(r.reset)-now):''):r.resetMissingLabel?' · '+r.resetMissingLabel:'')+
+(usable(r)&& Number.isFinite(r.marker?.pre_reset_peak_pct)?' · reset 前最高 '+r.marker.pre_reset_peak_pct+'%':'')+
+(Number.isInteger(r.manual)?' · 手動 reset 餘額 '+r.manual:''));lines.push('最後讀數 · '+hkt(observed,{dateStyle:'short',timeStyle:'short'}));if(isActions)lines.push((actions.source==='estimate'?'估算':'賬單數據')+' · 已用 '+actions.minutes+' / 3,000 分鐘');show(card,label,lines);});root.append(card);}const sameAgeText=cardReadings.length>1&& cardReadings.every(entry=>entry[1]===cardReadings[0][1]);const readCounts=new Map();for(const[observedAt]of cardReadings)readCounts.set(observedAt,(readCounts.get(observedAt)||0)+1);const leaders=[...readCounts].sort((a,b)=>b[1]-a[1]);const sharedReadAt=leaders[0]?.[1]>=2&&(leaders[1]?.[1]||0)<leaders[0][1]? leaders[0][0]:null;const sharedRead=sameAgeText||sharedReadAt!==null;if(!sharedRead)for(const[,,card,time]of cardReadings)card.insertBefore(time,card.children[1]);else if(!sameAgeText&& sharedReadAt!==null)for(const[observedAt,,card,time]of cardReadings)if(observedAt!==sharedReadAt)card.insertBefore(time,card.children[1]);collapsed.hidden=missing+invalid+off===0;collapsed.querySelector('summary').textContent=[missing? missing+' 個無最新讀數':'',invalid? invalid+' 個讀取時間異常':'',off? off+' 個已停用':''].filter(Boolean).join(' · ');attention.sort((a,b)=>b.row.value-a.row.value);const lead=attention[0];const message=lead? lead.label+' '+lead.row.label+' '+formatPct(lead.row.value)+'% '+
+(lead.row.value>=80?'高':'留意'):windowInvalid?'窗口時間異常':pending?'等待窗口更新':'服務狀態';const counts=[['高',high],['留意',watch],['正常',normal],['待更新',pending],['時間異常',windowInvalid],['無最新讀數',missing],['讀取時間異常',invalid],['已停用',off]].filter(([,count])=>count>0).map(([name,count])=>name+' '+count).join(' · ');summary.textContent=(lead?(lead.row.value>=80?'■ ':'▲ '):'● ')+message+
+(counts?' · '+counts:'')+(sharedRead?' · 共同讀數 '+(sharedReadAt===null? cardReadings[0][1]:cardReadings.find(entry=>entry[0]===sharedReadAt)[1])+' 前':'');if(Number.isFinite(Date.parse(snapshot.generated_at))){summary.append(el('span','summary-time',' · 頁面 '+hkt(snapshot.generated_at,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' 更新'));}}const load=()=>{summary.textContent='讀取用量中…';root.replaceChildren(...Array.from({length:6},()=>el('div','home-skeleton')));fetch('providers.json?cache='+Date.now(),{cache:'no-store'}).then((r)=>r.ok? r.json():Promise.reject()).then(render).catch(()=>{const retry=el('button','','重試');retry.type='button';retry.addEventListener('click',load);root.replaceChildren(el('p','','讀不到用量資料'),retry);summary.textContent='讀不到用量資料';});};const offline=document.getElementById('offline-note');const updateOnline=()=>{offline.hidden=navigator.onLine;offline.textContent=!lastUpdated?'目前離線，未有可用資料。':'目前離線，顯示 '+hkt(lastUpdated,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' 資料';};window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);updateOnline();load();})({ PROVIDERS, WINDOW_LABELS, bucketName, el, clamp, formatPct, hkt,
 disabled: ["grok-bot"], actions: null,
 homeUsageState: function homeUsageState(observed, rows, now) {
 const age = now - parseQuotaInstant(observed);
@@ -1186,98 +1078,9 @@ return hours + 'h';
 }, homeWorst: function homeWorst(rows, now) {
 return rows.filter((r) => !homeWindowReset(r, now))
 .reduce((a, b) => !a || b.value > a.value ? b : a, null);
-}, renderQuotaEnergy: function renderQuotaEnergy(document, rows, label, now = Date.now()) {
-const labels = { seven_day: '7 日', five_hour: '5 小時', monthly: '本月' };
-const sorted = ['seven_day', 'five_hour', 'monthly'].map(key => rows.find(row => row.key === key)).filter(Boolean);
-const el = (tag, cls, text) => {
-const node = document.createElement(tag);
-if (cls) node.className = cls;
-if (text !== undefined) node.textContent = text;
-return node;
-};
-const percent = value => Number.isInteger(value) ? String(value) : String(Number(value.toFixed(1)));
-const resetText = row => {
-if (row.reset !== null && row.reset !== undefined && Number.isFinite(parseQuotaInstant(row.reset))) {
-const parts = new Intl.DateTimeFormat('en-GB', {
-timeZone: 'Asia/Hong_Kong', year: 'numeric', day: 'numeric', month: 'short', hour: '2-digit',
-minute: '2-digit', hourCycle: 'h23'
-}).formatToParts(new Date(parseQuotaInstant(row.reset)));
-const get = type => parts.find(p => p.type === type)?.value || '';
-return get('day') + ' ' + get('month') + (get('year') !== quotaHktDate(now).slice(0, 4) ? ' ' + get('year') : '') + ' ' + get('hour') + ':' + get('minute');
-}
-if ((row.reset === null || row.reset === undefined) && quotaCalendarDate(row.resetOn)) {
-const date = new Date(row.resetOn + 'T00:00:00Z');
-const suffix = row.resetOn.slice(0, 4) !== quotaHktDate(now).slice(0, 4) ? ' ' + row.resetOn.slice(0, 4) : '';
-return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short' }).format(date) + suffix;
-}
-return '—';
-};
-const valid = row => Number.isFinite(row.value) && row.value >= 0;
-const usable = row => valid(row) && ['current', 'older', 'disabled'].includes(row.state) && (row.state !== 'disabled' || !row.resetPassed);
-const display = row => {
-if (row.state === 'reset') return '已重設 · 待更新';
-if (row.state === 'invalid') return '時間無效或矛盾 · 待更新';
-if (row.state === 'disabled' && valid(row)) return '最後讀數 ' + percent(row.value) + '% · 已停用';
-if (row.state === 'expired' && valid(row) && row.keepLast) return '最後讀數 ' + percent(row.value) + '% · 已過期' + (row.resetPassed ? ' · 待更新' : '');
-if (row.state === 'expired') return '待更新';
-if (!valid(row)) return '— 未知';
-if (!usable(row)) return '— 未知';
-return '已用 ' + percent(row.value) + '%' + (row.value > 100 ? ' · 超額' : '') + (row.state === 'older' ? ' · 稍舊' : '');
-};
-const group = el('span', 'energy-group');
-const head = el('span', 'energy-head');
-const name = el('span', 'energy-label', label);
-name.setAttribute('title', label);
-head.append(name);
-const dates = el('span', 'energy-dates');
-for (const [i, row] of sorted.entries()) {
-if (i) dates.append(el('span', 'energy-separator', '/'));
-dates.append(el('span', 'energy-date energy-' + row.key, resetText(row)));
-}
-head.append(dates);
-group.setAttribute('role', 'group');
-group.setAttribute('aria-label', label + ' 用量及重設時間');
-group.append(head);
-const lower = el('span', 'energy-lower');
-const graph = el('span', 'energy-graph home-meter' + (sorted.some(usable) ? '' : ' energy-no-data'));
-graph.setAttribute('aria-hidden', 'true');
-const track = el('span', 'energy-track');
-for (const row of sorted) {
-if (!usable(row)) continue;
-const geometry = Math.min(100, row.value);
-if (row.key === 'five_hour') {
-const marker = el('span', 'energy-marker');
-marker.style.left = geometry + '%';
-marker.dataset.window = row.key;
-track.append(marker);
-} else {
-const fill = el('span', 'energy-fill energy-' + row.key);
-fill.style.width = geometry + '%';
-fill.dataset.window = row.key;
-track.append(fill);
-}
-}
-graph.append(track);
-const numbers = el('span', 'energy-numbers');
-for (const [i, row] of sorted.entries()) {
-if (i) numbers.append(el('span', 'energy-separator', '/'));
-const item = el('span', 'quota-window energy-value energy-' + row.key + (['expired','reset','invalid'].includes(row.state) ? ' quota-window-stale' : ''));
-// Each window has explicit textual identity, independently of the colours.
-const prefix = row.key === 'seven_day' ? '■' : row.key === 'five_hour' ? '│' : '月';
-const displayText = display(row);
-item.append(el('span', 'energy-symbol', prefix));
-if (displayText.startsWith('已用 ')) {
-item.append(el('span', 'energy-sr-prefix', '已用'), el('span', 'energy-value-text', displayText.slice(3)));
-} else item.append(el('span', 'energy-value-text', displayText));
-item.setAttribute('role', 'group');
-item.setAttribute('aria-label', labels[row.key] + ' ' + display(row) + '，重設 ' + resetText(row) + (resetText(row) !== '—' ? ' HKT' : '') +
-(row.observed ? '，觀測時間 ' + row.observed : ''));
-numbers.append(item);
-}
-lower.append(graph, numbers);
-group.append(lower);
-return group;
-} });
+}, renderQuotaEnergy: function renderQuotaEnergy(document,rows,label,now=Date.now()){const labels={seven_day:'7 日',five_hour:'5 小時',monthly:'本月'};const sorted=['seven_day','five_hour','monthly'].map(key=>rows.find(row=>row.key===key)).filter(Boolean);const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};const percent=value=>Number.isInteger(value)? String(value):String(Number(value.toFixed(1)));const resetText=row=>{if(row.reset!==null&& row.reset!==undefined&& Number.isFinite(parseQuotaInstant(row.reset))){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Hong_Kong',year:'numeric',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(parseQuotaInstant(row.reset)));const get=type=>parts.find(p=>p.type===type)?.value||'';return get('day')+' '+get('month')+(get('year')!==quotaHktDate(now).slice(0,4)?' '+get('year'):'')+' '+get('hour')+':'+get('minute');}if(row.reset===null||row.reset===undefined){if(quotaCalendarDate(row.resetOn)){const date=new Date(row.resetOn+'T00:00:00Z');const suffix=row.resetOn.slice(0,4)!==quotaHktDate(now).slice(0,4)?' '+row.resetOn.slice(0,4):'';return new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'numeric',month:'short'}).format(date)+suffix;}return row.resetMissingText||'重設不詳';}return row.resetMissingText||'—';};const valid=row=>Number.isFinite(row.value)&& row.value>=0;const usable=row=>valid(row)&&['current','older','disabled'].includes(row.state)&&(row.state!=='disabled'||!row.resetPassed);const display=row=>{if(row.state==='reset')return'已重設 · 待更新';if(row.state==='invalid')return'時間無效或矛盾 · 待更新';if(row.state==='disabled'&& valid(row))return'最後讀數 '+percent(row.value)+'% · 已停用';if(row.state==='expired'&& valid(row)&& row.keepLast)return'最後讀數 '+percent(row.value)+'% · 已過期'+(row.resetPassed?' · 待更新':'');if(row.state==='expired')return'待更新';if(!valid(row))return'— 未知';if(!usable(row))return'— 未知';return'已用 '+percent(row.value)+'%'+(row.value>100?' · 超額':'')+(row.state==='older'?' · 稍舊':'');};const group=el('span','energy-group');if(sorted.some(row=>row.shortLabel))group.classList.add('energy-agy');const head=el('span','energy-head');const name=el('span','energy-label',label);name.setAttribute('title',label);head.append(name);const dates=el('span','energy-dates');if(sorted.length>1)dates.classList.add('energy-dates-paired');const hasReset=sorted.some(row=>Number.isFinite(parseQuotaInstant(row.reset))||quotaCalendarDate(row.resetOn));for(const[i,row]of sorted.entries()){const datePair=el('span','energy-date-pair');if(i)datePair.append(el('span','energy-separator','/'));else if(hasReset){const resetSymbol=el('span','energy-reset-symbol','↻');resetSymbol.setAttribute('aria-hidden','true');datePair.append(resetSymbol);}const windowLabel=row.displayLabel||row.shortLabel;datePair.append(el('span','energy-date energy-'+row.key,
+(windowLabel? windowLabel+' ':'')+resetText(row)));dates.append(datePair);}head.append(dates);group.setAttribute('role','group');group.setAttribute('aria-label',label+' 用量及重設時間');group.append(head);const lower=el('span','energy-lower');const graph=el('span','energy-graph home-meter'+(sorted.some(usable)?'':' energy-no-data'));graph.setAttribute('aria-hidden','true');const track=el('span','energy-track');for(const row of sorted){if(!usable(row))continue;const geometry=Math.min(100,row.value);if(row.key==='five_hour'){const marker=el('span','energy-marker');marker.style.left=geometry+'%';marker.dataset.window=row.key;track.append(marker);}else{const fill=el('span','energy-fill energy-'+row.key);fill.style.width=geometry+'%';fill.dataset.window=row.key;track.append(fill);}}graph.append(track);const numbers=el('span','energy-numbers');for(const[i,row]of sorted.entries()){if(i)numbers.append(el('span','energy-separator','/'));const item=el('span','quota-window energy-value energy-'+row.key+(['expired','reset','invalid'].includes(row.state)?' quota-window-stale':''));const displayText=display(row);const visibleText=row.compactStatusText||displayText;const windowTag=row.displayLabel||row.shortLabel||row.compactLabel;if(windowTag)item.append(el('span','energy-window-tag energy-'+row.key,windowTag));else{const prefix=row.key==='seven_day'?'■':row.key==='five_hour'?'│':'月';item.append(el('span','energy-symbol',prefix));}if(visibleText.startsWith('已用 ')){item.append(el('span','energy-sr-prefix','已用'),el('span','energy-value-text',visibleText.slice(3)));}else item.append(el('span','energy-value-text',visibleText));item.setAttribute('role','group');const missingReset=(row.reset===null||row.reset===undefined)&&!quotaCalendarDate(row.resetOn);const spokenReset=row.resetMissingLabel||(missingReset?'時間不詳':resetText(row));const resetZone=resetText(row)!=='—'&&!row.resetMissingLabel&&!missingReset?' HKT':'';item.setAttribute('aria-label',labels[row.key]+' '+display(row)+'，重設 '+spokenReset+resetZone+
+(row.observed?'，觀測時間 '+row.observed:''));numbers.append(item);}lower.append(graph,numbers);group.append(lower);return group;} });
 </script>
 <script>(function installHomeProjects() {
 const input = document.getElementById('project-search');
