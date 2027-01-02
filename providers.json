@@ -1,6 +1,6 @@
 {
   "schema_version": "2",
-  "generated_at": "2027-01-02T00:00:00.000Z",
+  "generated_at": "2027-01-02T01:00:00.000Z",
   "providers": [
     {
       "id": "chatgpt",
@@ -38,7 +38,7 @@
     {
       "id": "claude",
       "label": "Claude",
-      "observed_at": "2027-01-01T21:57:29Z",
+      "observed_at": "2027-01-02T01:04:22Z",
       "buckets": [
         {
           "bucket": "account",
@@ -154,7 +154,7 @@
     {
       "id": "antigravity",
       "label": "Antigravity",
-      "observed_at": "2027-01-01T23:00:57Z",
+      "observed_at": "2027-01-02T01:04:55Z",
       "buckets": [
         {
           "bucket": "third-party-models",
@@ -178,17 +178,17 @@
           "bucket": "gemini-models",
           "manual_resets_remaining": null,
           "windows": {
-            "seven_day": 0.8
+            "seven_day": 1.7
           },
           "resets_at": {
             "seven_day": "2027-01-07T15:37:05Z"
           },
           "reset_markers": {
             "seven_day": {
-              "detected": true,
+              "detected": false,
               "manual": false,
-              "pre_reset_peak_pct": 71.5,
-              "pre_reset_observed_at": "2027-01-01T18:51:27Z"
+              "pre_reset_peak_pct": null,
+              "pre_reset_observed_at": null
             }
           }
         }
